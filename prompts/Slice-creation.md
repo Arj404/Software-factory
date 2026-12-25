@@ -17,7 +17,7 @@ A Vertical Slice represents an independently implementable, testable, reviewable
  - {{SLICE_PLAN_PATH}}
 
 4. [UPSTREAM TECHNICAL CONTEXT]:
- - {{PRD_PATH}}
+ - {{REQUIREMENTS_PATH}}
  - {{HIGH_LEVEL_DESIGN_PATH}}
  - {{LOW_LEVEL_DESIGN_PATH}}
  - {{ADR_INDEX_PATH}}
@@ -42,7 +42,7 @@ Before generating the final slice document, execute and explicitly display the o
 - Identify all affected system layers (Database, Domain/Application, API/Async Messaging, UI/Client, Tests).
 
 #### PHASE 2: Requirement & Capability Tracing
-- Map the specific PRD requirements, L3 capabilities, and state machine transitions delivered by this slice.
+- Map the specific requirements, L3 capabilities, and state machine transitions delivered by this slice.
 - Verification Check: Confirm that this slice does NOT contain horizontal gaps (e.g., missing API endpoint for DB schema or missing tests) and strictly stays within the 3–8 candidate ticket scope.
 
 #### PHASE 3: Technical Context Promotion

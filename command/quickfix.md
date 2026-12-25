@@ -7,7 +7,7 @@ The **spec_id or task name** is: `$ARGUMENTS`
 
 This is a **quick fix** — combine plan, code, and test in one step.
 
-- If `$ARGUMENTS` identifies a spec, read `artifact/$ARGUMENTS/spec.md`. Treat the canonical spec as authoritative when both exist.
+- If `$ARGUMENTS` identifies a spec, read the canonical spec from `docs/specs/` (`Spec-<NN>.md` for `SPEC-<NN>` IDs; `<spec_id>.md` for other IDs). Treat the canonical spec as authoritative when both exist.
 - Create a minimal inline plan (no separate file needed).
 - Implement the change with unit tests.
 - Run the test suite and report results.

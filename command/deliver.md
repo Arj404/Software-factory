@@ -18,10 +18,10 @@ If any Stage 0 check fails: stop before creating or modifying any file.
 
 ## Stage 0b — Preflight Required Inputs (fail-closed, before ANY write)
 
-Verify every path below exists (relative to the project root). If any is missing, record the blocking path in `artifact/<SPEC_ID>/worklog.md` **only if that worklog already exists** (never create the worklog just to record a preflight failure), report the missing path, and stop. Do not produce partial output.
+Verify every path below exists (relative to the project root). Where a legacy fallback is named, use the canonical path when present and the fallback otherwise. If any required path is missing, record the blocking path in `artifact/<SPEC_ID>/worklog.md` **only if that worklog already exists** (never create the worklog just to record a preflight failure), report the missing path, and stop. Do not produce partial output.
 
 - **Prompt templates:** `artifact/prompts/Slice-plan-creation.md`, `artifact/prompts/Slice-creation.md`, `artifact/prompts/Spec-code-review.md`
-- **Upstream context:** `docs/PRD/00-README.md`, `docs/architecture/high-level-design.md`, `docs/architecture/low-level-design.md`, `docs/adr/README.md`, `docs/state-machines/01-overview.md`, `docs/ubiquitous-language-dictionary.md`, `docs/event-storming.md`
+- **Upstream context:** `docs/requirements/requirements-catalog.md` (legacy fallback: `docs/PRD/00-README.md`), `docs/architecture/high-level-design.md`, `docs/architecture/low-level-design.md`, `docs/adr/README.md`, `docs/state-machines/01-overview.md`, `docs/glossary.md` (legacy fallback: `docs/ubiquitous-language-dictionary.md`), `docs/event-storming.md`
 - **Codebases:** `../legacy-app/` (legacy codebase, read-only reference) and `backend/` (greenfield codebase, Go module declared in `backend/go.mod`)
 
 ## Stage 0c — Resolve Path Variables and Announce State
@@ -36,12 +36,12 @@ Resolve these once and reuse everywhere. When submitting a prompt template, subs
 | `{{SPEC_TITLE}}` | the spec document's title (first `#` heading text) |
 | `{{SLICE_PLAN_PATH}}` | `docs/slices/<SPEC_ID>/slice-plan.md` |
 | `{{SLICE_DOCUMENTS_PATH}}` | `docs/slices/<SPEC_ID>/` |
-| `{{PRD_PATH}}` | `docs/PRD/00-README.md` |
+| `{{REQUIREMENTS_PATH}}` | resolved requirements catalog (`docs/requirements/requirements-catalog.md`; legacy fallback `docs/PRD/00-README.md`) |
 | `{{HIGH_LEVEL_DESIGN_PATH}}` | `docs/architecture/high-level-design.md` |
 | `{{LOW_LEVEL_DESIGN_PATH}}` | `docs/architecture/low-level-design.md` |
 | `{{ADR_INDEX_PATH}}` | `docs/adr/README.md` |
 | `{{STATE_MACHINE_OVERVIEW_PATH}}` | `docs/state-machines/01-overview.md` |
-| `{{DOMAIN_DICTIONARY_PATH}}` | `docs/ubiquitous-language-dictionary.md` |
+| `{{DOMAIN_DICTIONARY_PATH}}` | resolved domain glossary (`docs/glossary.md`; legacy fallback `docs/ubiquitous-language-dictionary.md`) |
 | `{{EVENT_STORMING_PATH}}` | `docs/event-storming.md` |
 | `{{LEGACY_REPO_PATH}}` | `../legacy-app/` |
 | `{{GREENFIELD_REPO_PATH}}` | `backend/` |

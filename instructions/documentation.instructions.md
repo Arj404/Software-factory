@@ -26,7 +26,8 @@ Every project MUST include a README with at minimum:
 
 ## Architecture Decision Records (ADRs)
 
-- Record significant architecture and technology decisions in the documentation path defined in `artifact/context/paths.md`
+- Record significant architecture and technology decisions in `docs/adr/` (or the documentation path defined in `artifact/context/paths.md`).
+- Keep canonical domain terms in `docs/glossary.md` when the project maintains a glossary.
 - Use a consistent template: Title, Status, Context, Decision, Consequences.
 - ADRs are immutable once accepted; supersede with a new ADR when decisions change.
 

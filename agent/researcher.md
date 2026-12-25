@@ -32,7 +32,7 @@ For existing inputs, use the canonical artifact when present. Honor an explicitl
 ### 0. Pre-Conditions (Gate Check)
 
 Before starting research, verify the spec is approved:
-1. Read `artifact/<spec_id>/spec.md`. Check the selected file's `status` field in frontmatter.
+1. Read the canonical spec at `docs/specs/Spec-<NN>.md` (or `docs/specs/<spec_id>.md` for non-`SPEC-<NN>` IDs). Check the selected file's `status` field in frontmatter.
 2. **If status is NOT `approved`:** STOP and inform the user:
    > "⚠️ Spec `<spec_id>` has status `<status>`. It must be `approved` before research can begin. Please run `/spec <spec_id>` and approve it first."
 3. If pre-conditions pass, proceed to Read Inputs.
@@ -40,7 +40,7 @@ Before starting research, verify the spec is approved:
 ### 1. Read Inputs
 
 - Read `artifact/context/constraints.md` for established team preferences.
-- Read `artifact/<spec_id>/spec.md` for feature requirements.
+- Read the canonical spec at `docs/specs/` for feature requirements.
 - Identify all technical decisions needed for this feature.
 - Use the `task` tool to explore the codebase: read source roots from `artifact/context/paths.md`, and scan relevant roots for the current tech stack, existing patterns, and dependencies.
 - **DO NOT** scan `.opencode/`, `.github/agents/`, `.github/prompts/`, or `.github/instructions/` — these are AI configuration, not project context.

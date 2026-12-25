@@ -17,14 +17,15 @@ Inspect relevant project context and existing behavior before drafting:
 - Read `artifact/context/paths.md`; fall back to legacy `.copilot/context/paths.md` only when the canonical file is absent. If neither exists, follow `instructions/copilot.instructions.md`: run `bash scripts/setup.sh` if available, or create `artifact/context/paths.md` with the instructed default paths. Treat configured paths as candidates and verify that each directory exists before claiming to inspect it.
 - Check the project-root `/docs` directory whenever it exists, even when it is not listed in the configured documentation roots.
 - Inspect each existing configured documentation root and relevant configured source root. Search for functionality related to the request rather than assuming it is new.
-- Review canonical `artifact/<spec_id>/spec.md` files and legacy `.copilot/spec/<spec_id>.md` files to identify overlap, dependencies, and prior decisions. Deduplicate by spec ID and use the canonical spec when both exist.
+- Review canonical spec files under `docs/specs/` (`Spec-<NN>.md` and the master `Spec-plan.md`) and legacy `.copilot/spec/<spec_id>.md` files to identify overlap, dependencies, and prior decisions. Deduplicate by spec ID and use the canonical spec when both exist.
+- Review `docs/glossary.md` and `docs/adr/` when present for canonical terminology and settled decisions.
 - Review applicable project and shared standards under `instructions/` and configured documentation roots. Treat them as evidence or constraints only when they apply to the requested outcome; do not invent additional requirements from unrelated guidance.
 
 Record material sources in the spec's **Existing References** section. For each source that informs a requirement, include its path and the requirement or decision it supports. Identify the user's request as a source where appropriate.
 
 ## Spec Output and Legacy Continuity
 
-- Write a new spec by default to `artifact/<spec_id>/spec.md`; write split child specs to `artifact/<child_spec_id>/spec.md`.
+- Write a new spec by default to `docs/specs/Spec-<NN>.md` for `SPEC-<NN>` IDs (or `docs/specs/<spec_id>.md` for other IDs); write split child specs to `docs/specs/<child_spec_id>.md`.
 - An explicitly requested one-time output location may override the default for that request only. Report the actual saved path to the user and downstream workflow.
 - When continuing work on an existing spec, read and update the canonical file if present. If only a legacy `.copilot/spec/<spec_id>.md` exists, continue using it in place; do not create a duplicate solely to migrate it.
 - Do not bulk-migrate existing specs.

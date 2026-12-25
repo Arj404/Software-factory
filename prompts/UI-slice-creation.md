@@ -33,9 +33,9 @@ Do not restate the parent UI Specification. Promote only the contracts and behav
    - UI implementation backlog: {{UI_BACKLOG_PATH}} (e.g., `docs-ui/implementation-backlog.md`)
 
 3. [BACKEND & DOMAIN CONTRACT]:
-   - PRD / Business Requirements: {{PRD_PATH}} (e.g., `docs/PRD/`)
+   - Requirements Catalog: {{REQUIREMENTS_PATH}} (e.g., `docs/requirements/requirements-catalog.md`)
    - Generated API contract: {{API_CONTRACT_PATH}} (e.g., `backend/docs/swagger.json`)
-   - Ubiquitous Language / Domain Dictionary: {{DOMAIN_DICTIONARY_PATH}} (e.g., `docs/ubiquitous-language-dictionary.md`)
+   - Ubiquitous Language / Domain Dictionary: {{DOMAIN_DICTIONARY_PATH}} (e.g., `docs/glossary.md`)
    - State Machine Specifications: {{STATE_MACHINE_OVERVIEW_PATH}} (e.g., `docs/state-machines/01-overview.md`)
 
 4. [INPUT VALIDATION BEFORE AUTHORING]:
@@ -81,7 +81,7 @@ Before generating the final slice document, execute and explicitly display the o
 #### 1. Overview & User Goal
 - Slice identity: `{{UI_SLICE_ID}} — {{UI_SLICE_NAME}}`.
 - User outcome: what the user can do or see at the end of this slice.
-- Business/UX value: why this increment matters and which UI spec capability or PRD requirement it advances.
+- Business/UX value: why this increment matters and which UI spec capability or requirement it advances.
 - Primary roles and demoability statement.
 - Success signal: the observable outcome that proves the slice works.
 

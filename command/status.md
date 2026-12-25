@@ -7,7 +7,7 @@ The **spec_id** is: `$ARGUMENTS`
 
 Show the current status of the specification and its artifacts.
 
-1. **Read the Spec**: Read `artifact/$ARGUMENTS/spec.md`. Extract `status` from the selected file's YAML frontmatter and report which path was used.
+1. **Read the Spec**: Read `docs/specs/Spec-<NN>.md` for a `SPEC-<NN>` ID (e.g. `SPEC-03` → `docs/specs/Spec-03.md`); for other IDs use `docs/specs/<spec_id>.md`. Extract `status` from the selected file's YAML frontmatter and report which path was used.
 2. **Check Artifacts**: Check canonical named files under `artifact/$ARGUMENTS/`:
    - `research.md`
    - `recommendation.md` (read its `Status` if present)

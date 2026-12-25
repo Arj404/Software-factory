@@ -18,11 +18,11 @@ If any Stage 0 check fails: stop before creating or modifying any file.
 
 ## Stage 0b — Preflight Required Inputs (fail-closed, before ANY write)
 
-Verify every path below exists (relative to the project root). If any is missing, record the blocking path in `artifact/<UISPEC_ID>/worklog.md` **only if that worklog already exists** (never create the worklog just to record a preflight failure), report the missing path, and stop. Do not produce partial output.
+Verify every path below exists (relative to the project root). Where a legacy fallback is named, use the canonical path when present and the fallback otherwise. If any required path is missing, record the blocking path in `artifact/<UISPEC_ID>/worklog.md` **only if that worklog already exists** (never create the worklog just to record a preflight failure), report the missing path, and stop. Do not produce partial output.
 
 - **Prompt templates:** `artifact/prompts/UI-slice-plan-creation.md`, `artifact/prompts/UI-slice-creation.md`, `artifact/prompts/UI-code-review.md`
 - **UI plan and docs:** `docs-ui/specs/ui-spec-plan.md`, `docs-ui/frontend-hld.md`, `docs-ui/frontend-lld.md`, `docs-ui/screen-specs/README.md`, `docs-ui/ui-component-catalog.md`, `docs-ui/ui-design-tokens.md`, `docs-ui/implementation-backlog.md`
-- **Backend & domain:** `backend/docs/swagger.json`, `docs/ubiquitous-language-dictionary.md`, `docs/state-machines/01-overview.md`, `docs/PRD/00-README.md`
+- **Backend & domain:** `backend/docs/swagger.json`, `docs/glossary.md` (legacy fallback: `docs/ubiquitous-language-dictionary.md`), `docs/state-machines/01-overview.md`, `docs/requirements/requirements-catalog.md` (legacy fallback: `docs/PRD/00-README.md`)
 
 `frontend/` may be absent. `../legacy-ui/` is an optional read-only reference; its absence is disclosed but not blocking.
 
@@ -48,7 +48,8 @@ Resolve these once and reuse everywhere. When submitting a prompt template, subs
 | `{{DESIGN_TOKENS_PATH}}` | `docs-ui/ui-design-tokens.md` |
 | `{{UI_BACKLOG_PATH}}` | `docs-ui/implementation-backlog.md` |
 | `{{API_CONTRACT_PATH}}` | `backend/docs/swagger.json` |
-| `{{DOMAIN_DICTIONARY_PATH}}` | `docs/ubiquitous-language-dictionary.md` |
+| `{{REQUIREMENTS_PATH}}` | resolved requirements catalog (`docs/requirements/requirements-catalog.md`; legacy fallback `docs/PRD/00-README.md`) |
+| `{{DOMAIN_DICTIONARY_PATH}}` | resolved domain glossary (`docs/glossary.md`; legacy fallback `docs/ubiquitous-language-dictionary.md`) |
 | `{{STATE_MACHINE_OVERVIEW_PATH}}` | `docs/state-machines/01-overview.md` |
 | `{{FRONTEND_REPO_PATH}}` | `frontend/` (may be absent on the first run) |
 | `{{LEGACY_UI_PATH}}` | `../legacy-ui/` (read-only reference) |

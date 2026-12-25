@@ -39,7 +39,7 @@ Cycle through these phases. This is iterative, not linear.
 ### 0. Pre-Conditions (Gate Check)
 
 Before planning, verify upstream artifacts are approved:
-1. Read `artifact/<spec_id>/spec.md` Check the selected file's `status` field in frontmatter.
+1. Read the canonical spec at `docs/specs/Spec-<NN>.md` (or `docs/specs/<spec_id>.md` for non-`SPEC-<NN>` IDs). Check the selected file's `status` field in frontmatter.
 2. **If status is NOT `approved`:** STOP and inform the user:
    > "⚠️ Spec `<spec_id>` has status `<status>`. It must be `approved` before planning can begin. Please review and update the spec status."
 3. If `artifact/<spec_id>/recommendation.md` exists, check its `Status` field.
@@ -54,7 +54,7 @@ Use the `task` tool to gather context and discover blockers or ambiguities.
 MANDATORY: Instruct the subagent to work autonomously:
 - Research the user's task comprehensively using read-only tools.
 - Start with high-level code searches before reading specific files.
-- Read the canonical spec from `artifact/<spec_id>/spec.md` Read canonical `research.md` and `recommendation.md` from `artifact/<spec_id>/`.
+- Read the canonical spec from `docs/specs/Spec-<NN>.md` (or `docs/specs/<spec_id>.md` for non-`SPEC-<NN>` IDs) and canonical `research.md` and `recommendation.md` from `artifact/<spec_id>/`.
 - Read source roots from `artifact/context/paths.md` and scan relevant roots for existing code patterns, module structure, and conventions.
 - Read relevant instruction files from `instructions/` for coding standards that affect the plan.
 - **DO NOT** scan `.opencode/`, `.github/agents/` or `.github/prompts/` — these are AI configuration, not project context.

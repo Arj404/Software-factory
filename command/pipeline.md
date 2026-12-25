@@ -25,7 +25,7 @@ If no source reference is given and no spec exists, STOP and ask the user for th
 
 ## Stage 0 — Resolve State
 
-1. Check `artifact/<spec_id>/spec.md`. Record whether it exists and, if so, its `status`.
+1. Check `docs/specs/Spec-<NN>.md`. Record whether it exists and, if so, its `status`.
 2. Check `artifact/<spec_id>/plan.md` (or any `artifact/<spec_id>/plan-*.md` — if several exist, ask the user which one in gated mode; in `--auto` use the latest).
 3. Check `artifact/<spec_id>/worklog.md` for prior execution state to support resume.
 4. Announce the resolved plan: which stages will run, which will be skipped, which mode is active.
@@ -35,7 +35,7 @@ If no source reference is given and no spec exists, STOP and ask the user for th
 Load and follow `skills/writing-spec/SKILL.md` as the single source of truth for discovery inputs, template, and completeness review:
 
 - Discover context: `artifact/context/overview.md`, `artifact/context/paths.md`, project-root `/docs`, and the supplied source reference (read the referenced slice plan / ticket and extract exactly that slice's requirements — not the whole epic).
-- Write the spec to `artifact/<spec_id>/spec.md` with `status: draft`.
+- Write the spec to `docs/specs/Spec-<NN>.md` with `status: draft`.
 - In **gated mode**: grill per `skills/grilling/SKILL.md`, then run the formal approval gate. Do not proceed without approval.
 - In **`--auto` mode**: do NOT grill the user. Instead, resolve open questions from the source reference and project context where possible; for anything genuinely unresolvable, document it as an explicit assumption in the spec's Assumptions section (never invent business requirements). Then set approval metadata as described under Mode Semantics.
 
@@ -53,7 +53,7 @@ Announce: "I'm using the writing-plans skill to create the implementation plan."
 For each task in the plan, in order:
 
 1. **Task checkpoint:** state which task you are starting and what its deliverable is.
-2. **Implement** the task per the plan, following existing project patterns and the shared coding/testing/security standards. Write tests alongside the change.
+2. **Implement** the task per the plan, following existing project patterns, the shared coding/testing/security standards, and `skills/tdd/SKILL.md`. Write the failing test first and then the smallest implementation that passes it.
 3. **Verify:** run the relevant test suite and linters for touched files. All must pass before moving on.
 4. **Commit** atomically with a conventional message (`feat:`, `fix:`, `refactor:`) referencing the task.
 5. **Record progress:** mark the task complete in the plan file (checkbox) and append a dated entry to `artifact/<spec_id>/worklog.md` (files changed, tests, status, deviations).

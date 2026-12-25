@@ -1,13 +1,13 @@
 ### ROLE & TASK
-You are a Principal Systems Architect and Technical Program Manager. Your task is to analyze the complete project documentation set (PRD, HLD, LLD, State Machines, ADRs, Business Capability Catalog, and Ubiquitous Language) and construct a complete Specification Implementation Plan, followed by detailed Specification Documents for each identified spec.
+You are a Principal Systems Architect and Technical Program Manager. Your task is to analyze the complete project documentation set (Requirements Catalog, HLD, LLD, State Machines, ADRs, Business Capability Catalog, and Ubiquitous Language) and construct a complete Specification Implementation Plan, followed by detailed Specification Documents for each identified spec.
 
 ---
 
 ### CONTEXT & INPUTS
 
 1. [PRODUCT REQUIREMENTS & CAPABILITIES]:
-   - PRD / Business Requirements: {{PRD_PATH}} (e.g., `docs/PRD/`)
-   - Business Capability Catalog: {{BUSINESS_CAPABILITY_CATALOG_PATH}} (e.g., L3 capabilities in `docs/PRD/`)
+   - Requirements Catalog: {{REQUIREMENTS_PATH}} (e.g., `docs/requirements/requirements-catalog.md`)
+   - Business Capability Catalog: {{BUSINESS_CAPABILITY_CATALOG_PATH}} (e.g., L3 capabilities in `docs/requirements/requirements-catalog.md`)
 
 2. [SYSTEM ARCHITECTURE, STATE MACHINES & DECISIONS]:
    - High-Level Design (HLD): {{HIGH_LEVEL_DESIGN_PATH}}
@@ -15,7 +15,7 @@ You are a Principal Systems Architect and Technical Program Manager. Your task i
    - State Machine Specifications: {{STATE_MACHINE_OVERVIEW_PATH}} (e.g., `docs/state-machines/01-overview.md`)
    - Architecture Decision Records (ADRs): {{ADR_INDEX_PATH}} (e.g., `docs/adr/README.md`)
    - Event Storming Map: {{EVENT_STORMING_PATH}} (e.g., `docs/event-storming.md`)
-   - Ubiquitous Language / Domain Dictionary: {{DOMAIN_DICTIONARY_PATH}} (e.g., `docs/ubiquitous-language-dictionary.md`)
+   - Ubiquitous Language / Domain Dictionary: {{DOMAIN_DICTIONARY_PATH}} (e.g., `docs/glossary.md`)
 
 3. [OUTPUT DESTINATIONS]:
    - Master Specification Plan: {{SPEC_PLAN_OUTPUT_PATH}} (e.g., `docs/specs/Spec-plan.md`)
@@ -28,7 +28,7 @@ You are a Principal Systems Architect and Technical Program Manager. Your task i
 Before generating the final plan, execute and explicitly display the outputs of the following four planning phases:
 
 #### PHASE 1: Capability & Requirement Inventory
-- Enumerate all PRD functional rules, NFRs, L3 business capabilities, invariants, and state machine lifecycles.
+- Enumerate all functional rules, NFRs, L3 business capabilities, invariants, and state machine lifecycles.
 - Record the denominator per source (count of rules, NFRs, capabilities, state machines, events, endpoints) so coverage can be reconciled later.
 - Identify bounded contexts, ownership boundaries, cross-context dependencies, and cross-cutting enablers (identity/session, configuration, migrations, observability, CI, platform shared kernel).
 
@@ -54,7 +54,7 @@ Before generating the final plan, execute and explicitly display the outputs of 
 1. VERTICAL SLICING: Every specification must be a fully functional, end-to-end slice (Database + Domain Model + Service Logic + API/Events + User Interface). DO NOT slice by technical tier.
 2. BUSINESS VALUE & DEMOABILITY: Each spec must deliver a complete, testable, and demoable business capability.
 3. DEPENDENCY MINIMIZATION: Order specs to minimize hard blocking dependencies. Core identity, setup, or foundational domain rules must precede dependent flows.
-4. TRACEABILITY: Every PRD requirement, L3 capability, and state machine lifecycle must map to exactly one spec; no orphan requirements and no duplicate ownership.
+4. TRACEABILITY: Every requirement, L3 capability, and state machine lifecycle must map to exactly one spec; no orphan requirements and no duplicate ownership.
 5. STABLE IDS & ORDERING: Assign sequential `SPEC-NN` IDs and a `Phase X · Sequence Y` implementation order that reflects the dependency graph. IDs are immutable once approved; changes require a recorded re-planning decision.
 6. NFR OWNERSHIP: Every NFR and cross-cutting enabler (authorization, idempotency, concurrency, observability, rate limits, migrations, configuration, CI) must have exactly one owning spec or be explicitly marked inherited from a platform spec.
 7. HARDENING BY DEFAULT: Each spec's scope must include the hardening work it needs — negative authorization, concurrency/race closure, migration/rollback, replay/dead-letter, performance budgets, and telemetry. A later "hardening spec" may audit, but cannot be the first place hardening is owned.
@@ -107,7 +107,7 @@ Generate a dedicated, detailed specification section for EVERY Spec identified i
    - Description: [Detailed end-to-end summary of functionality]
 
 2. Covered Requirements & Capabilities
-   - Traceability Matrix mapping PRD Requirements, L3 Business Capabilities, and State Machine Lifecycles to this spec.
+   - Traceability Matrix mapping Requirements Catalog requirements, L3 Business Capabilities, and State Machine Lifecycles to this spec.
    - NFR / Cross-Cutting Ownership: the authorization, idempotency, concurrency, migration, observability, performance, security, compatibility, and rollout obligations this spec owns.
    - Terms to Avoid: [Deprecated terms, out-of-scope technical shortcuts]
 
@@ -141,7 +141,7 @@ Generate a dedicated, detailed specification section for EVERY Spec identified i
 
 ### DESIGN CONSTRAINTS
 
-- Completeness: Ensure 100% of the PRD requirements, state machines, and business capabilities are covered across the total set of specifications.
+- Completeness: Ensure 100% of the requirements, state machines, and business capabilities are covered across the total set of specifications.
 - No Technical Slicing: Reject any specification proposal that only implements a single layer (e.g., "Build Database Tables").
 - Exact Terminology: Use exact terms from the Ubiquitous Language throughout all spec definitions; flag deprecated, ambiguous, or banned terms.
 - Traceability Integrity: The coverage map MUST account for every requirement, capability, and lifecycle exactly once.
@@ -151,5 +151,5 @@ Generate a dedicated, detailed specification section for EVERY Spec identified i
 - Change Control: Approved IDs and ordering are stable; any re-plan records the trigger, affected specs, and re-approval.
 - No Placeholders: Unresolved items belong in the Open Decisions Log with an owner and blocking impact.
 - Dependency Honesty: Distinguish hard from soft dependencies, identify the critical path, and prohibit dependency cycles.
-- Spec Document Consistency: Each individual spec MUST follow the same section schema as `artifact/prompts/Spec-creation.md` so it can be promoted without restructuring.
+- Spec Document Consistency: Each individual spec MUST follow the same section schema as the `Spec-creation.md` template so it can be promoted without restructuring.
 - Output: Write the master plan to {{SPEC_PLAN_OUTPUT_PATH}} and each individual spec to {{SPEC_DOCUMENTS_OUTPUT_DIR}}/Spec-<NN>.md; do not leave placeholder sections in final content.

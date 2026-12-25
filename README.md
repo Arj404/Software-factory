@@ -1,16 +1,16 @@
 # Software Factory
 
-A reusable configuration pack for AI-assisted software delivery in OpenCode. It provides specialized agents, commands, coding standards, prompt templates, and skills covering the workflow from specification through planning, implementation, review, and delivery.
+A reusable configuration pack for AI-assisted software delivery in OpenCode. It provides specialized agents, commands, coding standards, prompt templates, and skills covering the workflow from requirements and architecture through specification, planning, implementation, review, and delivery.
 
 ## Repository structure
 
 | Path | Purpose |
 | --- | --- |
-| `agent/` | Primary agent definitions (`default`, `developer`, `planner`, `product`, `researcher`). |
-| `command/` | Slash commands that drive the workflow, including `spec`, `plan`, `code`, `research`, `pipeline`, `deliver`, `deliver-ui`, `quickfix`, `resume`, `status`, and `registry`. |
+| `agent/` | Primary agent definitions (`default`, `developer`, `planner`, `product`, `researcher`, `reviewer`). |
+| `command/` | Slash commands that drive the workflow, including `blueprint`, `requirements`, `hld`, `lld`, `spec-plan`, `spec`, `plan`, `tdd`, `review`, `diagnose`, `restore-futures`, `retro`, `domain-model`, `code`, `research`, `pipeline`, `deliver`, `deliver-ui`, `quickfix`, `resume`, `status`, and `registry`. |
 | `instructions/` | Shared standards for language, architecture, testing, security, documentation, UI, DevOps, and more. |
 | `prompts/` | Reusable prompt templates for spec, slice, review, and design work. |
-| `skills/` | Reusable skill workflows (`grilling`, `writing-plan`, `writing-spec`, `stop-slop`). |
+| `skills/` | Reusable skill workflows (`blueprint`, `code-review`, `diagnosing-bugs`, `domain-modeling`, `grilling`, `restore-futures`, `retro`, `tdd`, `writing-plan`, `writing-spec`, `writing-spec-plan`, `stop-slop`). |
 
 ## Agents
 
@@ -19,19 +19,57 @@ A reusable configuration pack for AI-assisted software delivery in OpenCode. It 
 | `product` | Turns ideas, bugs, and spikes into structured specifications. |
 | `researcher` | Evaluates technical options and produces recommendations. |
 | `planner` | Researches the codebase and writes developer-ready implementation plans. |
-| `developer` | Implements changes with production-quality code and unit tests. |
+| `developer` | Implements changes test-first with production-quality code. |
+| `reviewer` | Independently reviews changes along Standards and Spec axes without editing code. |
 | `default` | General-purpose agent for explicitly selected documentation, research, and implementation tasks. |
+
+## Blueprint workflow
+
+Start every greenfield or existing project with the planning documents, in order:
+
+| Step | Command | Output |
+| --- | --- | --- |
+| Requirements | `/requirements` | `docs/requirements/requirements-catalog.md` |
+| High-level design | `/hld` | `docs/architecture/high-level-design.md` |
+| Low-level design | `/lld` | `docs/architecture/low-level-design.md` |
+| Spec plan + initial specs | `/spec-plan` | `docs/specs/Spec-plan.md`, `docs/specs/Spec-<NN>.md` |
+
+`/blueprint` runs the first three blueprint stages in order and resumes from the earliest incomplete stage. Each stage must be approved before the next one starts; `/spec-plan` then turns the approved documents into the spec plan and initial specs.
+
+- **Greenfield** projects start from the user brief and requirements discovery.
+- **Existing** projects derive the three documents from the actual code and documentation, with **as-is** behavior clearly separated from confirmed **to-be** intent.
+- At every stage the assistant asks clarifying questions in frontier rounds using the `grilling` skill, recommends answers, and waits for the user before writing. Facts are discovered from the repository; decisions belong to the user.
+
+Resolved questions, answers, decisions, assumptions, open questions, and reviewed sources are recorded in repository-root `work.md` before the stage document is written. See `skills/blueprint/SKILL.md` for the workflow and `skills/blueprint/references/` for the document and `work.md` templates.
+
+After the LLD is approved, create the spec plan with `/spec-plan`, then continue with the specification and delivery workflow.
+
+## Quality and learning loop
+
+The factory adds these loops on top of the delivery pipeline:
+
+| Command | Purpose |
+| --- | --- |
+| `/tdd <spec_id>` | Implement one vertical slice at a time test-first: failing test, then minimal implementation. |
+| `/review <fixed-point> [spec]` | Independent two-axis review: Standards and Spec, reported separately. |
+| `/diagnose <bug>` | Build a red-capable feedback loop, reproduce, minimize, fix the root cause, add a regression test. |
+| `/restore-futures <scope>` | Audit recent feature work for optionality loss and propose behavior-preserving refactors before the next feature. |
+| `/retro [scope]` | Turn recurring friction into better instructions, checks, and skills. |
+| `/domain-model <topic>` | Sharpen canonical terms in `docs/glossary.md` and record trade-offs as ADRs in `docs/adr/`. |
 
 ## Workflow
 
-1. **Specify** the work with `/spec <spec_id>` or `/pipeline <spec_id>`.
-2. **Research** technical choices with `/research <spec_id>` when needed.
-3. **Plan** the implementation with `/plan <spec_id>`.
-4. **Implement** with `/code <spec_id>`, `/quickfix <task>`, or `/pipeline <spec_id>`.
-5. **Deliver** the full flow in auto mode with `/deliver <spec_id>` or `/deliver-ui <spec_id>`.
-6. Check progress with `/status <spec_id>`, `/resume <spec_id>`, or `/registry`.
+1. **Document the project** with `/blueprint`, `/requirements`, `/hld`, and `/lld` (see [Blueprint workflow](#blueprint-workflow)).
+2. **Plan the specs** with `/spec-plan`.
+3. **Specify** the work with `/spec <spec_id>` or `/pipeline <spec_id>`.
+4. **Research** technical choices with `/research <spec_id>` when needed.
+5. **Plan** the implementation with `/plan <spec_id>`.
+6. **Implement** with `/tdd <spec_id>`, `/code <spec_id>`, `/quickfix <task>`, or `/pipeline <spec_id>`.
+7. **Deliver** the full flow in auto mode with `/deliver <spec_id>` or `/deliver-ui <spec_id>`.
+8. **Review** with `/review <fixed-point> [spec]` and recover optionality with `/restore-futures <scope>`.
+9. Check progress with `/status <spec_id>`, `/resume <spec_id>`, or `/registry`.
 
-Spec artifacts are written under `artifact/<spec_id>/` (for example `spec.md`, `research.md`, `recommendation.md`, `plan.md`, and `worklog.md`). Shared context lives under `artifact/context/`.
+Canonical planning documents live under `docs/` (`docs/requirements/`, `docs/architecture/`, `docs/specs/`, `docs/glossary.md`, `docs/adr/`). Supporting workflow artifacts live under `artifact/<spec_id>/` (such as `research.md`, `recommendation.md`, `plan.md`, and `worklog.md`) and shared context under `artifact/context/`.
 
 ## Usage
 

@@ -11,7 +11,7 @@ A **Slice** is an independently implementable, reviewable, testable, and demoabl
    - {{SPEC_PATH}}
 
 2. [UPSTREAM ARCHITECTURE & SYSTEM CONSTRAINTS]:
- - {{PRD_PATH}}
+ - {{REQUIREMENTS_PATH}}
  - {{HIGH_LEVEL_DESIGN_PATH}}
  - {{LOW_LEVEL_DESIGN_PATH}}
  - {{ADR_INDEX_PATH}}

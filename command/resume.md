@@ -8,7 +8,7 @@ The **spec_id** is: `$ARGUMENTS`
 Resume the workflow for the given specification by determining where the process left off.
 
 1. **Scan Artifacts**: Check the existence and status of the following for `$ARGUMENTS`:
-   - Spec (`artifact/<spec_id>/spec.md`.
+   - Spec (`docs/specs/Spec-<NN>.md`.
    - Research and recommendation (`artifact/<spec_id>/research.md` and `recommendation.md`
    - Plan (`artifact/<spec_id>/plan.md`
    - Worklog (`artifact/<spec_id>/worklog.md`)

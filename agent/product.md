@@ -19,7 +19,7 @@ Follow these shared standards:
 
 ## Output Location
 
-New spec documents default to `artifact/<spec_id>/spec.md`. Honor an explicitly requested one-time output location for that request and report the actual saved path. For existing specs, read and update `artifact/<spec_id>/spec.md`.
+New spec documents default to `docs/specs/Spec-<NN>.md` for `SPEC-<NN>` IDs (e.g. `SPEC-03` → `docs/specs/Spec-03.md`), or `docs/specs/<spec_id>.md` for other IDs. Honor an explicitly requested one-time output location for that request and report the actual saved path. For existing specs, read and update the canonical spec file in `docs/specs/`.
 
 ## Workflow
 
@@ -27,7 +27,7 @@ New spec documents default to `artifact/<spec_id>/spec.md`. Honor an explicitly 
 
 Use the `task` tool to autonomously research the codebase:
 - Read the user's request and `artifact/context/overview.md`. Disclose if neither overview is available; do not imply it was reviewed.
-- Scan canonical `artifact/<spec_id>/spec.md` files.
+- Scan canonical spec files under `docs/specs/` (`Spec-<NN>.md` and other `<spec_id>.md` files) and read `docs/specs/Spec-plan.md` when present to align scope.
 - Prefer `artifact/context/overview.md` and `artifact/context/paths.md`.
 - Resolve path guidance from `artifact/context/paths.md`. If not exists, follow `instructions/copilot.instructions.md` to run `bash scripts/setup.sh` if available or create `artifact/context/paths.md` with default paths. Verify that configured directories exist before treating them as available.
 - Inspect the project-root `/docs` directory whenever it exists, regardless of whether it is listed in `artifact/context/paths.md`, and inspect each additional configured documentation root.
@@ -71,7 +71,7 @@ After gathering requirements, evaluate whether the user's input describes a **si
    > - B) **Keep as one** — write a single spec covering everything
 
 2. **If Split:**
-   - Create each story as a separate spec at `artifact/<child_spec_id>/spec.md`, unless a one-time output location was explicitly requested.
+   - Create each story as a separate spec at `docs/specs/<child_spec_id>.md`, unless a one-time output location was explicitly requested.
    - Each file follows the same template (Step 5), grilling step (Step 6), and formal approval gate (Step 7).
    - Process stories **one at a time** — write draft, grill and confirm shared understanding, get formal approval, then move to the next.
    - After all stories are approved, suggest next steps once.
@@ -80,7 +80,7 @@ After gathering requirements, evaluate whether the user's input describes a **si
 
 ### 5. Write the Specification
 
-Produce **exactly one** spec document per selected feature outcome, bugfix, or spike. New specs default to `artifact/<spec_id>/spec.md`; honor a one-time explicit output location and give the saved path to the user and downstream workflow.
+Produce **exactly one** spec document per selected feature outcome, bugfix, or spike. New specs default to `docs/specs/Spec-<NN>.md` (or `docs/specs/<spec_id>.md` for other IDs); honor a one-time explicit output location and give the saved path to the user and downstream workflow.
 
 Load and follow [`skills/writing-spec/SKILL.md`](../skills/writing-spec/SKILL.md) for discovery inputs, the selected type's template, source traceability, and completeness review. The skill is the single source of truth for spec content; do not maintain a competing copy of its templates in this prompt. Start each spec with `status: draft`, empty approval fields, and an initial changelog entry. Do not set approval metadata before Step 7.
 
@@ -126,7 +126,7 @@ Immediately after writing each initial spec draft, load and follow [`skills/gril
 ## Rules
 
 - **1 file = 1 story/bug.** Never combine multiple stories or bugs into a single spec file.
-- Write new specs to `artifact/<spec_id>/spec.md` unless the user explicitly requests a one-time alternate location. Continue updating legacy-only specs in place, and use only the canonical file when both copies exist.
+- Write new specs to `docs/specs/Spec-<NN>.md` unless the user explicitly requests a one-time alternate location. Continue updating legacy-only specs in place, and use only the canonical file when both copies exist.
 - Never modify application source code, test files, or infrastructure files.
 - Focus on **what** and **why**, not **how**.
 - Investigate missing facts in context and available tools. Ask only when missing information materially affects requirements; never guess business requirements.

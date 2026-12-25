@@ -1,5 +1,5 @@
 ### ROLE & TASK
-You are a Principal Software Architect and Lead Systems Engineer. Your task is to author a complete, implementation-ready Specification Document for a single feature specification ({{SPEC_ID}} — {{SPEC_TITLE}}) based on the master Specification Plan, PRD, HLD, LLD, State Machines, ADRs, and Ubiquitous Language.
+You are a Principal Software Architect and Lead Systems Engineer. Your task is to author a complete, implementation-ready Specification Document for a single feature specification ({{SPEC_ID}} — {{SPEC_TITLE}}) based on the master Specification Plan, Requirements Catalog, HLD, LLD, State Machines, ADRs, and Ubiquitous Language.
 
 The specification must explain WHAT must be implemented, WHY it must be implemented, its ARCHITECTURE & IMPLEMENTATION CONSTRAINTS, and IMPLEMENTATION EXPECTATIONS without dictating exact, line-by-line code.
 
@@ -13,12 +13,12 @@ The specification must explain WHAT must be implemented, WHY it must be implemen
 
 2. [UPSTREAM DOCUMENTATION SET]:
    - Master Specification Plan: {{SPEC_PLAN_PATH}} (e.g., `docs/specs/Spec-plan.md`)
-   - PRD / Business Requirements: {{PRD_PATH}} (e.g., `docs/PRD/`)
+   - Requirements Catalog: {{REQUIREMENTS_PATH}} (e.g., `docs/requirements/requirements-catalog.md`)
    - High-Level Design (HLD): {{HIGH_LEVEL_DESIGN_PATH}}
    - Low-Level Design (LLD): {{LOW_LEVEL_DESIGN_PATH}}
    - State Machine Specifications: {{STATE_MACHINE_OVERVIEW_PATH}}
    - Architecture Decision Records (ADRs): {{ADR_INDEX_PATH}} (e.g., `docs/adr/README.md`)
-   - Ubiquitous Language / Domain Dictionary: {{DOMAIN_DICTIONARY_PATH}} (e.g., `docs/ubiquitous-language-dictionary.md`)
+   - Ubiquitous Language / Domain Dictionary: {{DOMAIN_DICTIONARY_PATH}} (e.g., `docs/glossary.md`)
    - Event Storming Map: {{EVENT_STORMING_PATH}} (e.g., `docs/event-storming.md`)
 
 3. [SPEC OUTPUT DESTINATION]:
@@ -32,10 +32,10 @@ Before generating the final specification document, you MUST execute and explici
 
 #### PHASE 1: Scope & Capability Discovery
 - Identify the core business goal of this specification.
-- Extract all L3 Business Capabilities, PRD functional rules, NFRs, and entity lifecycles targeted by this spec.
+- Extract all L3 Business Capabilities, functional rules, NFRs, and entity lifecycles targeted by this spec.
 
 #### PHASE 2: Requirement Traceability & Gap Verification
-- Construct a 1:1 Requirement Mapping Matrix linking every identified PRD requirement, capability, and state transition to this specification.
+- Construct a 1:1 Requirement Mapping Matrix linking every identified requirement, capability, and state transition to this specification.
 - Verification Check: Explicitly confirm that 100% of the assigned upstream requirements are represented and that no required logic or edge cases have been omitted.
 
 #### PHASE 3: Upstream Knowledge Promotion & Architectural Synthesis
@@ -69,7 +69,7 @@ Following the four development phases, generate the complete Specification Docum
 #### 3. Traceability & Capability Mapping Matrix
 | Requirement / Capability ID | Source Document | Description | Verification Method |
 
-- Coverage Denominator: State the total number of in-scope PRD rules, L3 capabilities, state transitions, endpoints, events, and NFRs, then reconcile mapped vs. total. List every unmapped item with its justification.
+- Coverage Denominator: State the total number of in-scope requirements, L3 capabilities, state transitions, endpoints, events, and NFRs, then reconcile mapped vs. total. List every unmapped item with its justification.
 - Verification Method Rule: Each method must name a concrete evidence type and identifier — for example `integration test TestCreateInvoice_Idempotent`, `contract test /v1/invoices`, `make backend-ci`, `migration up/down`, or `trace span billing.invoice.create`. "Tests" or "manual" alone is not acceptable.
 - Assumptions: Facts assumed true but not stated upstream, with the impact and the owner who can confirm them.
 - Open Questions: Unresolved product, contract, or architecture questions, each with the blocking impact and a proposed default until answered.

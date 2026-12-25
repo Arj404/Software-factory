@@ -14,7 +14,8 @@ applyTo: "**"
 
 ## Review Process
 
-- At least one peer review is required before merging to `main` or `develop`.
+- Review depth is risk-tiered. Every change requires automated checks (lint, typecheck, build, tests); high-risk, irreversible, or production-critical changes ALSO require a human reviewer. Low-risk changes may rely on automated review plus their tests.
+- Use `skills/code-review/SKILL.md` for an independent two-axis review: **Standards** (the repo's documented standards) and **Spec** (the originating spec or ticket). Treat the two axes as separate findings; do not merge or rerank them.
 - Reviewers MUST respond within one business day; unblock the team by reviewing promptly.
 - Authors MUST respond to all review comments and resolve or explain each one.
 - Use "Request Changes" for blocking issues; use "Comment" for suggestions and questions.

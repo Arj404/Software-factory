@@ -15,9 +15,11 @@ applyTo: "**"
 
 ## Test Design
 
-- Write tests early during feature development (TDD or test-alongside).
+- Use the `skills/tdd/SKILL.md` workflow for behavioral changes: write the failing test first, then the smallest implementation that passes it.
 - Each test MUST be isolated and independent; no shared mutable state between tests.
 - Follow the Arrange-Act-Assert (AAA) pattern for clarity.
+- Test through public interfaces and agreed seams, not private implementation details.
+- Avoid tautological assertions, implementation-coupled tests, and mock drift; expected values must come from an independent source of truth.
 - Test both expected behavior (happy path) and edge cases (boundary values, nulls, errors, empty inputs).
 - Use descriptive test names that document the expected behavior (e.g., `test_returns_404_when_user_not_found`).
 

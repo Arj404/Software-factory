@@ -24,9 +24,9 @@ A UI specification is a complete end-to-end user journey or role workspace — n
    - UI implementation backlog: {{UI_BACKLOG_PATH}} (e.g., `docs-ui/implementation-backlog.md`)
 
 3. [BACKEND & DOMAIN CONTRACT]:
-   - PRD / Business Requirements: {{PRD_PATH}} (e.g., `docs/PRD/`)
+   - Requirements Catalog: {{REQUIREMENTS_PATH}} (e.g., `docs/requirements/requirements-catalog.md`)
    - Generated API contract: {{API_CONTRACT_PATH}} (e.g., `backend/docs/swagger.json`)
-   - Ubiquitous Language / Domain Dictionary: {{DOMAIN_DICTIONARY_PATH}} (e.g., `docs/ubiquitous-language-dictionary.md`)
+   - Ubiquitous Language / Domain Dictionary: {{DOMAIN_DICTIONARY_PATH}} (e.g., `docs/glossary.md`)
    - State Machine Specifications: {{STATE_MACHINE_OVERVIEW_PATH}} (e.g., `docs/state-machines/01-overview.md`)
 
 4. [OUTPUT DESTINATIONS]:

@@ -25,9 +25,9 @@ The UI Specification must explain WHAT the user must be able to do, WHY it matte
    - UI implementation backlog: {{UI_BACKLOG_PATH}} (e.g., `docs-ui/implementation-backlog.md`)
 
 3. [BACKEND & DOMAIN CONTRACT]:
-   - PRD / Business Requirements: {{PRD_PATH}} (e.g., `docs/PRD/`)
+   - Requirements Catalog: {{REQUIREMENTS_PATH}} (e.g., `docs/requirements/requirements-catalog.md`)
    - Generated API contract: {{API_CONTRACT_PATH}} (e.g., `backend/docs/swagger.json`)
-   - Ubiquitous Language / Domain Dictionary: {{DOMAIN_DICTIONARY_PATH}} (e.g., `docs/ubiquitous-language-dictionary.md`)
+   - Ubiquitous Language / Domain Dictionary: {{DOMAIN_DICTIONARY_PATH}} (e.g., `docs/glossary.md`)
    - State Machine Specifications: {{STATE_MACHINE_OVERVIEW_PATH}} (e.g., `docs/state-machines/01-overview.md`)
 
 4. [OUTPUT DESTINATION]:
@@ -67,7 +67,7 @@ Before generating the final UI specification, execute and explicitly display the
 #### 1. Executive Summary & User Goal
 - Identity: `{{UI_SPEC_ID}} — {{UI_SPEC_NAME}}`
 - User Goal: What the user can accomplish end-to-end.
-- Business Value: Why this journey matters and which PRD capability it supports.
+- Business Value: Why this journey matters and which Requirements Catalog capability it supports.
 - Primary Roles: Guest / Landlord / Leaseholder / Caretaker / System, as applicable.
 - Demoability: The device-level demo a reviewer can execute.
 - Success Signal: Observable outcome that proves the journey works.

@@ -8,7 +8,7 @@ The **spec_id** is: `$ARGUMENTS`
 **Research and evaluate** technical options for this feature.
 
 - Read `artifact/context/constraints.md` for established preferences
-- Read `artifact/$ARGUMENTS/spec.md`; 
+- Read the canonical spec at `docs/specs/` (`Spec-<NN>.md` for `SPEC-<NN>` IDs; `<spec_id>.md` for other IDs).
 - Identify all technical decisions needed for this feature.
 - For each decision:
   - If preference exists → use it.

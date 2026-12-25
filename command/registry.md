@@ -5,7 +5,7 @@ agent: product
 
 Generate or update the **spec registry** at `artifact/registry.md`.
 
-- Scan canonical `artifact/<spec_id>/spec.md` files, exclude `artifact/registry.md` and legacy `.copilot/spec/REGISTRY.md` from the spec set.
+- Scan canonical `docs/specs/Spec-<NN>.md` files (and `docs/specs/<spec_id>.md` for non-`SPEC-<NN>` IDs), exclude `artifact/registry.md` and legacy `.copilot/spec/REGISTRY.md` from the spec set.
 - Deduplicate by `spec_id`. When both locations contain a spec, use the canonical spec's data and link; use a legacy spec only when it is the sole available copy.
 - Read the YAML frontmatter from each selected spec to extract: `spec_id`, `type`, `status`, `approved_by`, `approved_date`.
 - Read the first heading (`# Spec: ...`) for the title.
