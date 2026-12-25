@@ -71,14 +71,47 @@ The factory adds these loops on top of the delivery pipeline:
 
 Canonical planning documents live under `docs/` (`docs/requirements/`, `docs/architecture/`, `docs/specs/`, `docs/glossary.md`, `docs/adr/`). Supporting workflow artifacts live under `artifact/<spec_id>/` (such as `research.md`, `recommendation.md`, `plan.md`, and `worklog.md`) and shared context under `artifact/context/`.
 
+## Sync to local OpenCode
+
+Use the Makefile to sync this repository into your global OpenCode configuration:
+
+```bash
+make sync-dry-run   # preview changes
+make sync           # copy into ~/.config/opencode
+```
+
+`make sync` mirrors these directories into `OPENCODE_CONFIG_DIR` (default `~/.config/opencode`):
+
+| Repository | OpenCode destination |
+| --- | --- |
+| `agent/` | `agents/` |
+| `command/` | `commands/` |
+| `skills/` | `skills/` |
+| `instructions/` | `instructions/` |
+
+The sync uses `rsync --delete`, so the destination directories mirror the repository. Override the destination when needed:
+
+```bash
+OPENCODE_CONFIG_DIR=/path/to/opencode make sync
+```
+
+Ensure your global `opencode.jsonc` loads the synced instructions, for example:
+
+```jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": ["~/.config/opencode/instructions/*.instructions.md"]
+}
+```
+
 ## Usage
 
-Copy or symlink the relevant directories into your OpenCode configuration, or reference them from the repository where you use the configuration:
+You can also copy or symlink individual directories into your OpenCode configuration:
 
-- Agents belong in your OpenCode agents directory.
-- Commands belong in your OpenCode commands directory.
-- Instructions are applied by matching file patterns via their `applyTo` frontmatter.
-- Skills can be installed in your OpenCode skills directory.
+- Agents belong in your OpenCode `agents/` directory.
+- Commands belong in your OpenCode `commands/` directory.
+- Instructions are loaded through the `instructions` config array.
+- Skills can be installed in your OpenCode `skills/` directory.
 
 Keep project-specific tuning, generated artifacts, and local environment files out of version control (see `.gitignore`).
 
