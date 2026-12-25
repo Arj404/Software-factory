@@ -7,10 +7,10 @@ A reusable configuration pack for AI-assisted software delivery in OpenCode. It 
 | Path | Purpose |
 | --- | --- |
 | `agent/` | Primary agent definitions (`default`, `developer`, `planner`, `product`, `researcher`, `reviewer`). |
-| `command/` | Slash commands that drive the workflow, including `blueprint`, `requirements`, `hld`, `lld`, `spec-plan`, `spec`, `plan`, `tdd`, `review`, `diagnose`, `restore-futures`, `retro`, `domain-model`, `code`, `research`, `pipeline`, `deliver`, `deliver-ui`, `quickfix`, `resume`, `status`, and `registry`. |
+| `command/` | Slash commands that drive the workflow, including `onboard`, `blueprint`, `requirements`, `hld`, `lld`, `spec-plan`, `spec`, `plan`, `tdd`, `review`, `diagnose`, `restore-futures`, `retro`, `domain-model`, `code`, `research`, `pipeline`, `deliver`, `deliver-ui`, `quickfix`, `resume`, `status`, and `registry`. |
 | `instructions/` | Shared standards for language, architecture, testing, security, documentation, UI, DevOps, and more. |
 | `prompts/` | Reusable prompt templates for spec, slice, review, and design work. |
-| `skills/` | Reusable skill workflows (`blueprint`, `code-review`, `diagnosing-bugs`, `domain-modeling`, `grilling`, `restore-futures`, `retro`, `tdd`, `writing-plan`, `writing-spec`, `writing-spec-plan`, `stop-slop`). |
+| `skills/` | Reusable skill workflows (`blueprint`, `code-review`, `diagnosing-bugs`, `domain-modeling`, `grilling`, `onboarding`, `restore-futures`, `retro`, `tdd`, `writing-plan`, `writing-spec`, `writing-spec-plan`, `stop-slop`). |
 
 ## Agents
 
@@ -23,6 +23,16 @@ A reusable configuration pack for AI-assisted software delivery in OpenCode. It 
 | `reviewer` | Independently reviews changes along Standards and Spec axes without editing code. |
 | `default` | General-purpose agent for explicitly selected documentation, research, and implementation tasks. |
 
+## Onboarding a repository
+
+Run `/onboard` first in any greenfield or existing repository:
+
+```text
+/onboard
+```
+
+It asks whether the repository is greenfield or existing, confirms configuration with the `question` tool, creates or verifies the workspace skeleton, writes `artifact/context/paths.md`, `artifact/context/overview.md`, `work.md`, and copies the prompt templates into `artifact/prompts/`. It preserves existing files and never changes application source code. After onboarding, run `/blueprint` in the appropriate mode.
+
 ## Blueprint workflow
 
 Start every greenfield or existing project with the planning documents, in order:
@@ -34,7 +44,7 @@ Start every greenfield or existing project with the planning documents, in order
 | Low-level design | `/lld` | `docs/architecture/low-level-design.md` |
 | Spec plan + initial specs | `/spec-plan` | `docs/specs/Spec-plan.md`, `docs/specs/Spec-<NN>.md` |
 
-`/blueprint` runs the first three blueprint stages in order and resumes from the earliest incomplete stage. Each stage must be approved before the next one starts; `/spec-plan` then turns the approved documents into the spec plan and initial specs.
+`/blueprint` runs the first three blueprint stages in order and resumes from the earliest incomplete stage. Each stage must be approved before the next one starts; `/spec-plan` then turns the approved documents into the spec plan and initial specs. Run `/onboard` first when the repository has not been initialized yet.
 
 - **Greenfield** projects start from the user brief and requirements discovery.
 - **Existing** projects derive the three documents from the actual code and documentation, with **as-is** behavior clearly separated from confirmed **to-be** intent.
@@ -59,15 +69,16 @@ The factory adds these loops on top of the delivery pipeline:
 
 ## Workflow
 
-1. **Document the project** with `/blueprint`, `/requirements`, `/hld`, and `/lld` (see [Blueprint workflow](#blueprint-workflow)).
-2. **Plan the specs** with `/spec-plan`.
-3. **Specify** the work with `/spec <spec_id>` or `/pipeline <spec_id>`.
-4. **Research** technical choices with `/research <spec_id>` when needed.
-5. **Plan** the implementation with `/plan <spec_id>`.
-6. **Implement** with `/tdd <spec_id>`, `/code <spec_id>`, `/quickfix <task>`, or `/pipeline <spec_id>`.
-7. **Deliver** the full flow in auto mode with `/deliver <spec_id>` or `/deliver-ui <spec_id>`.
-8. **Review** with `/review <fixed-point> [spec]` and recover optionality with `/restore-futures <scope>`.
-9. Check progress with `/status <spec_id>`, `/resume <spec_id>`, or `/registry`.
+1. **Onboard the repository** with `/onboard` (see [Onboarding a repository](#onboarding-a-repository)).
+2. **Document the project** with `/blueprint`, `/requirements`, `/hld`, and `/lld` (see [Blueprint workflow](#blueprint-workflow)).
+3. **Plan the specs** with `/spec-plan`.
+4. **Specify** the work with `/spec <spec_id>` or `/pipeline <spec_id>`.
+5. **Research** technical choices with `/research <spec_id>` when needed.
+6. **Plan** the implementation with `/plan <spec_id>`.
+7. **Implement** with `/tdd <spec_id>`, `/code <spec_id>`, `/quickfix <task>`, or `/pipeline <spec_id>`.
+8. **Deliver** the full flow in auto mode with `/deliver <spec_id>` or `/deliver-ui <spec_id>`.
+9. **Review** with `/review <fixed-point> [spec]` and recover optionality with `/restore-futures <scope>`.
+10. Check progress with `/status <spec_id>`, `/resume <spec_id>`, or `/registry`.
 
 Canonical planning documents live under `docs/` (`docs/requirements/`, `docs/architecture/`, `docs/specs/`, `docs/glossary.md`, `docs/adr/`). Supporting workflow artifacts live under `artifact/<spec_id>/` (such as `research.md`, `recommendation.md`, `plan.md`, and `worklog.md`) and shared context under `artifact/context/`.
 
@@ -88,6 +99,7 @@ make sync           # copy into ~/.config/opencode
 | `command/` | `commands/` |
 | `skills/` | `skills/` |
 | `instructions/` | `instructions/` |
+| `prompts/` | `prompts/` |
 
 The sync uses `rsync --delete`, so the destination directories mirror the repository. Override the destination when needed:
 

@@ -24,7 +24,7 @@ If an upstream document is missing or not approved, stop and tell the user the e
 
 ## Process
 
-1. Load `prompts/Spec-plan-creation.md` as the output template. Substitute every `{{...}}` placeholder by exact string replacement before generating; no unresolved placeholder may remain.
+1. Locate `Spec-plan-creation.md` from `artifact/prompts/`, `~/.config/opencode/prompts/`, or the factory repository's `prompts/` directory (first found), and use it as the output template. Substitute every `{{...}}` placeholder by exact string replacement before generating; no unresolved placeholder may remain.
    - `{{REQUIREMENTS_PATH}}` → `docs/requirements/requirements-catalog.md`
    - `{{BUSINESS_CAPABILITY_CATALOG_PATH}}` → the capabilities section of the requirements catalog, or state “not separately provided” if there is no separate catalog
    - `{{HIGH_LEVEL_DESIGN_PATH}}` → `docs/architecture/high-level-design.md`

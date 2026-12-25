@@ -15,6 +15,7 @@ Sync this repository's OpenCode configuration into $OPENCODE_CONFIG_DIR
   command/      -> commands/
   skills/       -> skills/
   instructions/ -> instructions/
+  prompts/      -> prompts/
 
 Options:
   --dry-run   Show what would change without writing files.
@@ -54,6 +55,7 @@ sync_dir agent agents
 sync_dir command commands
 sync_dir skills skills
 sync_dir instructions instructions
+sync_dir prompts prompts
 
 if [[ -d "$DEST/agent" || -d "$DEST/command" ]]; then
   echo "Note: legacy OpenCode directories $DEST/agent and/or $DEST/command still exist." >&2

@@ -7,7 +7,7 @@ description: Audit recent feature work for optionality erosion and propose behav
 
 Software is a balance of **features** (what it does today) and **futures** (what it can still cheaply become). Feature work spends optionality. This skill is the deliberate “rest between the notes”: inspect recent work, find where optionality was consumed, and propose a small, behavior-preserving refactoring plan before the next feature.
 
-Load and use `prompts/Feature-vs-future-analysis.md` as the detailed audit template when it is available in the repo; otherwise follow the criteria and report sections below.
+Load and use `Feature-vs-future-analysis.md` from `artifact/prompts/`, `~/.config/opencode/prompts/`, or the factory repository's `prompts/` directory as the detailed audit template when available; otherwise follow the criteria and report sections below.
 
 ## When to Use
 

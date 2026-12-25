@@ -32,7 +32,7 @@ If the required upstream document is missing or not approved, stop and tell the 
 
 ## 0. Resolve Mode and Load State
 
-1. Read `work.md` when it exists. Reuse its confirmed mode, decisions, assumptions, and open questions. Read `docs/glossary.md` and `docs/adr/` when they exist and preserve settled terms and decisions.
+1. Read `work.md` when it exists. Reuse its confirmed mode, decisions, assumptions, and open questions. Read `artifact/context/paths.md` when present for verified source/documentation roots. Read `docs/glossary.md` and `docs/adr/` when they exist and preserve settled terms and decisions.
 2. Determine the candidate mode from the repository:
    - **Greenfield** — application source does not exist yet (documentation, prompts, and configuration alone are not application source).
    - **Existing** — application source, tests, schemas, infrastructure, or existing architecture/requirements docs are present.
@@ -45,7 +45,7 @@ Record the confirmed mode and source state in `work.md` before asking requiremen
 
 Establish facts from the repository before asking the user. Never ask the user for something the environment can answer.
 
-- **Greenfield:** read the user brief, existing docs under `docs/`, `artifact/context/`, relevant prompts, and applicable `instructions/`. Treat absent code as expected, not as a gap to invent around.
+- **Greenfield:** read the user brief, existing docs under `docs/`, `artifact/context/` (including `paths.md` and `overview.md` when present), relevant prompts, and applicable `instructions/`. Treat absent code as expected, not as a gap to invent around.
 - **Existing project:** inspect present source roots, tests, configuration, migrations/schemas, API contracts, CI, and documentation. For each material claim, note the path or code symbol that supports it. Verify that a configured path exists before claiming it was inspected.
 
 Record the reviewed source paths in `work.md` and disclose missing or unavailable sources. Never describe unavailable material as reviewed.
