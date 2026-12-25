@@ -1,0 +1,37 @@
+---
+description: Show the current status of a spec and its artifacts
+agent: product
+---
+
+The **spec_id** is: `$ARGUMENTS`
+
+Show the current status of the specification and its artifacts.
+
+1. **Read the Spec**: Read `artifact/$ARGUMENTS/spec.md`. Extract `status` from the selected file's YAML frontmatter and report which path was used.
+2. **Check Artifacts**: Check canonical named files under `artifact/$ARGUMENTS/`:
+   - `research.md`
+   - `recommendation.md` (read its `Status` if present)
+   - `plan.md`
+   - `worklog.md`
+
+3. **Determine Code/Tests Status**: Look at the plan and check if the code and tests mentioned there have been created in the repository.
+
+4. **Output Dashboard**: Display a dashboard-style summary exactly like this:
+
+```markdown
+# Status: $ARGUMENTS
+
+## Progress
+- [ ] **Spec**: {status} — {selected canonical or legacy path}
+- [ ] **Research**: {status and selected path, or not started}
+- [ ] **Recommendation**: {status and selected path, or not started}
+- [ ] **Plan**: {status and selected path, or not started}
+- [ ] **Worklog**: {selected path, or not started}
+- [ ] **Code**: {status} (e.g., in-progress, not started)
+- [ ] **Tests**: {status}
+
+## Next Steps
+{Recommend the next agent to run based on what is missing or in-progress. E.g., "Run /code $ARGUMENTS to implement the plan."}
+```
+
+Use ✅ for completed/approved, 🔄 for in-progress/draft, and ❌ for not started.
