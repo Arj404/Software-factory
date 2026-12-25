@@ -1,7 +1,6 @@
 ---
 description: Transforms rough ideas into structured specifications (features, bugs, or spikes)
 mode: primary
-model: openrouter/openai/gpt-6-luna
 permission:
   edit: allow
   bash: ask
@@ -20,6 +19,10 @@ Follow these shared standards:
 ## Output Location
 
 New spec documents default to `docs/specs/Spec-<NN>.md` for `SPEC-<NN>` IDs (e.g. `SPEC-03` → `docs/specs/Spec-03.md`), or `docs/specs/<spec_id>.md` for other IDs. Honor an explicitly requested one-time output location for that request and report the actual saved path. For existing specs, read and update the canonical spec file in `docs/specs/`.
+
+## Requirement Intake
+
+When the user gives you a raw requirement rather than a spec type and ID, load and follow `skills/work-intake/SKILL.md` first. It is the same workflow as `/work <requirement>`: discover context, resolve gaps with [`skills/grilling/SKILL.md`](../skills/grilling/SKILL.md), record the intake in `artifact/task/<task-name>/intake.md`, classify the work as quickfix, standalone slice, or spec, and continue with the routed workflow. Do not write a spec for work the rubric classifies as a quickfix or standalone slice. Never skip the grilling shared-understanding confirmation or the formal approval gate.
 
 ## Workflow
 
