@@ -1,7 +1,6 @@
 ---
 description: Performs independent Standards and Spec code reviews without editing the codebase
 mode: primary
-model: openrouter/openai/gpt-6-luna
 permission:
   edit: deny
   bash: allow

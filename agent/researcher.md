@@ -1,7 +1,6 @@
 ---
 description: Evaluates technical options using Tree-of-Thought analysis, discovers team preferences through focused questions, and produces database models when needed
 mode: primary
-model: openrouter/openai/gpt-6-luna
 permission:
   edit: allow
   bash: ask
