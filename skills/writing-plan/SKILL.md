@@ -15,7 +15,7 @@ Assume they are a skilled developer, but know almost nothing about our toolset o
 
 **Context:** If working in an isolated worktree, it should have been created via the `superpowers:using-git-worktrees` skill at execution time.
 
-**Save plans to:** `artifact/<spec_id>/plan.md` for spec-associated work, or `artifact/task/<task-name>/plan.md` for an unassociated task.
+**Save plans to:** `artifact/<spec_id>/plan.md` for spec-associated work, `artifact/SLICE-<NN>/plan.md` for a standalone slice (`docs/slices/standalone/SLICE-<NN>.md`), or `artifact/task/<task-name>/plan.md` for an unassociated task.
 - A user-requested one-time output location overrides the default for that request only. Report and link the actual saved path; do not carry the override into later requests.
 
 ## Scope Check
@@ -66,8 +66,8 @@ independently testable deliverable.
 
 **Tech Stack:** [Key technologies/libraries]
 
-**Spec:** [path to the spec/design doc this plan implements — the plan
-argues from the spec, so the spec travels with it; executors read both]
+**Spec:** [path to the spec or standalone slice document this plan implements — the plan
+argues from it, so the upstream document travels with it; executors read both]
 
 ## Global Constraints
 

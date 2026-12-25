@@ -7,10 +7,10 @@ A reusable configuration pack for AI-assisted software delivery in OpenCode. It 
 | Path | Purpose |
 | --- | --- |
 | `agent/` | Primary agent definitions (`default`, `developer`, `planner`, `product`, `researcher`, `reviewer`). |
-| `command/` | Slash commands that drive the workflow, including `onboard`, `blueprint`, `requirements`, `hld`, `lld`, `spec-plan`, `spec`, `plan`, `tdd`, `review`, `diagnose`, `restore-futures`, `retro`, `domain-model`, `code`, `research`, `pipeline`, `deliver`, `deliver-ui`, `quickfix`, `resume`, `status`, and `registry`. |
+| `command/` | Slash commands that drive the workflow, including `onboard`, `blueprint`, `requirements`, `hld`, `lld`, `spec-plan`, `work`, `slice`, `spec`, `plan`, `tdd`, `review`, `diagnose`, `restore-futures`, `retro`, `domain-model`, `code`, `research`, `pipeline`, `deliver`, `deliver-ui`, `quickfix`, `resume`, `status`, and `registry`. |
 | `instructions/` | Shared standards for language, architecture, testing, security, documentation, UI, DevOps, and more. |
 | `prompts/` | Reusable prompt templates for spec, slice, review, and design work. |
-| `skills/` | Reusable skill workflows (`blueprint`, `code-review`, `diagnosing-bugs`, `domain-modeling`, `grilling`, `onboarding`, `restore-futures`, `retro`, `tdd`, `writing-plan`, `writing-spec`, `writing-spec-plan`, `stop-slop`). |
+| `skills/` | Reusable skill workflows (`blueprint`, `code-review`, `diagnosing-bugs`, `domain-modeling`, `grilling`, `onboarding`, `restore-futures`, `retro`, `tdd`, `work-intake`, `writing-plan`, `writing-slice`, `writing-spec`, `writing-spec-plan`, `stop-slop`). |
 
 ## Agents
 
@@ -54,6 +54,26 @@ Resolved questions, answers, decisions, assumptions, open questions, and reviewe
 
 After the LLD is approved, create the spec plan with `/spec-plan`, then continue with the specification and delivery workflow.
 
+## Requirement intake and routing
+
+For a new requirement in an existing repository, start with `/work`:
+
+```text
+/work Add CSV export to the invoice list
+```
+
+`/work` analyses the requirement against the code and project documents, resolves gaps with `grilling` question rounds, records the outcome in `artifact/task/<task-name>/intake.md`, and routes the work by size:
+
+| Route | When | Output | Next step |
+| --- | --- | --- | --- |
+| Quickfix | Under 50 lines, no new API surface, migration, or design decision | Intake record | `/quickfix <task-name>` |
+| Standalone slice | One vertical demoable journey, 1–8 tickets (target 3–8), no new domain concept or architecture decision | `docs/slices/standalone/SLICE-<NN>.md` | `/plan SLICE-<NN>` then `/tdd SLICE-<NN>` |
+| Spec | Multiple journeys, new domain or architecture decision, new NFR, or an upstream document change | `docs/specs/Spec-<NN>.md` | `/plan <spec_id>` then `/tdd <spec_id>` |
+
+The classification is automatic when unambiguous and confirmed with the user when borderline. The rubric lives in `skills/work-intake/SKILL.md`. Create a standalone slice directly with `/slice <requirement>` when the route is already known. Standalone slices use the same grilling, shared-understanding confirmation, and formal approval gate as specs, and can be planned and implemented through `/plan`, `/tdd`, `/code`, and `/pipeline`.
+
+Agents can also run the intake without the slash command: asking the `default` or `product` agent to take on a raw requirement makes it load `skills/work-intake/SKILL.md` and follow the same workflow.
+
 ## Quality and learning loop
 
 The factory adds these loops on top of the delivery pipeline:
@@ -72,13 +92,14 @@ The factory adds these loops on top of the delivery pipeline:
 1. **Onboard the repository** with `/onboard` (see [Onboarding a repository](#onboarding-a-repository)).
 2. **Document the project** with `/blueprint`, `/requirements`, `/hld`, and `/lld` (see [Blueprint workflow](#blueprint-workflow)).
 3. **Plan the specs** with `/spec-plan`.
-4. **Specify** the work with `/spec <spec_id>` or `/pipeline <spec_id>`.
-5. **Research** technical choices with `/research <spec_id>` when needed.
-6. **Plan** the implementation with `/plan <spec_id>`.
-7. **Implement** with `/tdd <spec_id>`, `/code <spec_id>`, `/quickfix <task>`, or `/pipeline <spec_id>`.
-8. **Deliver** the full flow in auto mode with `/deliver <spec_id>` or `/deliver-ui <spec_id>`.
-9. **Review** with `/review <fixed-point> [spec]` and recover optionality with `/restore-futures <scope>`.
-10. Check progress with `/status <spec_id>`, `/resume <spec_id>`, or `/registry`.
+4. **Intake a requirement** with `/work <requirement>` and let it route to a quickfix, standalone slice, or spec (see [Requirement intake and routing](#requirement-intake-and-routing)).
+5. **Specify** the work with `/spec <spec_id>`, `/slice <requirement>`, or `/pipeline <spec_id>`.
+6. **Research** technical choices with `/research <spec_id>` when needed.
+7. **Plan** the implementation with `/plan <spec_id>` or `/plan SLICE-<NN>`.
+8. **Implement** with `/tdd <spec_id>`, `/code <spec_id>`, `/quickfix <task>`, or `/pipeline <spec_id>`.
+9. **Deliver** the full flow in auto mode with `/deliver <spec_id>` or `/deliver-ui <spec_id>`.
+10. **Review** with `/review <fixed-point> [spec]` and recover optionality with `/restore-futures <scope>`.
+11. Check progress with `/status <spec_id>`, `/status SLICE-<NN>`, `/resume <spec_id>`, or `/registry`.
 
 Canonical planning documents live under `docs/` (`docs/requirements/`, `docs/architecture/`, `docs/specs/`, `docs/glossary.md`, `docs/adr/`). Supporting workflow artifacts live under `artifact/<spec_id>/` (such as `research.md`, `recommendation.md`, `plan.md`, and `worklog.md`) and shared context under `artifact/context/`.
 

@@ -25,14 +25,16 @@ If no source reference is given and no spec exists, STOP and ask the user for th
 
 ## Stage 0 — Resolve State
 
-1. Check `docs/specs/Spec-<NN>.md`. Record whether it exists and, if so, its `status`.
+1. Resolve the upstream document. For a `SPEC-<NN>` or other spec ID, check `docs/specs/Spec-<NN>.md`; for a standalone slice (`SLICE-<NN>`), check `docs/slices/standalone/SLICE-<NN>.md`. Record which path was used and whether it exists and its `status`. Never create a spec for a `SLICE-<NN>` ID and never treat a slice as a spec.
 2. Check `artifact/<spec_id>/plan.md` (or any `artifact/<spec_id>/plan-*.md` — if several exist, ask the user which one in gated mode; in `--auto` use the latest).
 3. Check `artifact/<spec_id>/worklog.md` for prior execution state to support resume.
 4. Announce the resolved plan: which stages will run, which will be skipped, which mode is active.
 
 ## Stage 1 — Spec (only if spec missing or still `draft` without approval)
 
-Load and follow `skills/writing-spec/SKILL.md` as the single source of truth for discovery inputs, template, and completeness review:
+**Standalone slice:** when the ID is `SLICE-<NN>`, Stage 1 does not create a spec. Use the existing slice document as the upstream artifact: in gated mode require `status: approved` (or run its approval gate per `skills/writing-slice/SKILL.md`); in `--auto` mode record auto-approval in the slice document header when it is still `draft`. Then continue to Stage 2 with the slice document in place of the spec.
+
+**Spec IDs:** load and follow `skills/writing-spec/SKILL.md` as the single source of truth for discovery inputs, template, and completeness review:
 
 - Discover context: `artifact/context/overview.md`, `artifact/context/paths.md`, project-root `/docs`, and the supplied source reference (read the referenced slice plan / ticket and extract exactly that slice's requirements — not the whole epic).
 - Write the spec to `docs/specs/Spec-<NN>.md` with `status: draft`.
@@ -43,7 +45,7 @@ Load and follow `skills/writing-spec/SKILL.md` as the single source of truth for
 
 Announce: "I'm using the writing-plans skill to create the implementation plan." Load and follow `skills/writing-plan/SKILL.md`:
 
-- Plan location: `artifact/<spec_id>/plan.md`, or `artifact/<spec_id>/plan-<slice-or-ticket-ref>.md` when the user supplied a slice/ticket reference (matching the existing `plan-slice-XXX-XX.md` convention).
+- Plan location: `artifact/<spec_id>/plan.md`, or `artifact/<spec_id>/plan-<slice-or-ticket-ref>.md` when the user supplied a slice/ticket reference (matching the existing `plan-slice-XXX-XX.md` convention). For a standalone slice, use `artifact/SLICE-<NN>/plan.md`.
 - Research the codebase first (read-only) before writing tasks. Tasks must be bite-sized, independently testable, with exact file paths, test steps, and commit points.
 - In **gated mode**: present the plan and wait for user review/confirmation before implementation.
 - In **`--auto` mode**: self-review the plan against the skill's quality checklist, then proceed.

@@ -1,7 +1,6 @@
 ---
 description: Implements features, fixes bugs, and writes production-quality code with unit tests
 mode: primary
-model: openrouter/openai/gpt-6-luna
 permission:
   edit: allow
   bash: allow
@@ -32,8 +31,8 @@ Follow these shared standards — they are automatically applied based on file t
 ### 0. Pre-Conditions (Gate Check)
 
 Before implementing, verify upstream artifacts are approved:
-1. Read the canonical spec at `docs/specs/Spec-<NN>.md` (or `docs/specs/<spec_id>.md` for non-`SPEC-<NN>` IDs). Check the selected file's `status` field in frontmatter.
-2. Read `artifact/<spec_id>/plan.md` and A plan supplied in the conversation is also valid.
+1. Read the canonical spec at `docs/specs/Spec-<NN>.md` (or `docs/specs/<spec_id>.md` for non-`SPEC-<NN>` IDs). Check the selected file's `status` field in frontmatter. When the ID is a standalone slice (`SLICE-<NN>` → `docs/slices/standalone/SLICE-<NN>.md`), treat the approved slice document as the upstream artifact in place of the spec and check its `status` the same way.
+2. Read `artifact/<spec_id>/plan.md` (for a standalone slice, `artifact/SLICE-<NN>/plan.md`) and A plan supplied in the conversation is also valid.
 3. **If spec status is NOT `approved`:** STOP and inform the user:
    > "⚠️ Spec `<spec_id>` has status `<status>`. It must be `approved` before implementation."
 4. If pre-conditions pass, update the selected spec's `status` field to `in-progress`: update the canonical spec if present, otherwise continue updating the legacy spec in place. Do not create a duplicate solely to migrate it.

@@ -76,6 +76,7 @@ docs/requirements/
 docs/architecture/
 docs/specs/
 docs/slices/
+docs/slices/standalone/
 docs/adr/
 artifact/context/
 artifact/prompts/

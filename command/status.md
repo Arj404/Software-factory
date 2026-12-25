@@ -5,14 +5,15 @@ agent: product
 
 The **spec_id** is: `$ARGUMENTS`
 
-Show the current status of the specification and its artifacts.
+Show the current status of the specification or standalone slice and its artifacts.
 
-1. **Read the Spec**: Read `docs/specs/Spec-<NN>.md` for a `SPEC-<NN>` ID (e.g. `SPEC-03` → `docs/specs/Spec-03.md`); for other IDs use `docs/specs/<spec_id>.md`. Extract `status` from the selected file's YAML frontmatter and report which path was used.
+1. **Read the Spec or Slice**: Read `docs/specs/Spec-<NN>.md` for a `SPEC-<NN>` ID (e.g. `SPEC-03` → `docs/specs/Spec-03.md`); for other IDs use `docs/specs/<spec_id>.md`. For a standalone slice (`SLICE-<NN>`), read `docs/slices/standalone/SLICE-<NN>.md` instead and label the progress line **Slice**. Extract `status` from the selected file's YAML frontmatter and report which path was used.
 2. **Check Artifacts**: Check canonical named files under `artifact/$ARGUMENTS/`:
    - `research.md`
    - `recommendation.md` (read its `Status` if present)
    - `plan.md`
    - `worklog.md`
+   - For a standalone slice, also check `artifact/task/<task-name>/intake.md` when the intake record names the slice.
 
 3. **Determine Code/Tests Status**: Look at the plan and check if the code and tests mentioned there have been created in the repository.
 
