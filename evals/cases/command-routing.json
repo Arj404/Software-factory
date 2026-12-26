@@ -77,6 +77,17 @@
       "prompt": "Create the master specification plan and initial spec set",
       "command": "spec-plan",
       "skill": "writing-spec-plan"
+    },
+    {
+      "prompt": "Run a security audit of this codebase for vulnerabilities",
+      "command": "security-audit",
+      "agent": "reviewer",
+      "skill": "security-audit"
+    },
+    {
+      "prompt": "Draft a threat model file for this repository",
+      "command": "threat-model",
+      "skill": "security-audit"
     }
   ]
 }

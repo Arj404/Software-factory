@@ -2,7 +2,7 @@
 
 **A reusable configuration pack that turns OpenCode into a software delivery team.**
 
-One `make sync` installs six specialized agents, 26 slash commands, 27 skills, 21 shared standards, and reusable prompt templates into your OpenCode configuration. They cover the whole loop from requirements and architecture through specification, planning, implementation, review, and shipping, with the gates and records that keep the work auditable.
+One `make sync` installs six specialized agents, 28 slash commands, 28 skills, 21 shared standards, and reusable prompt templates into your OpenCode configuration. They cover the whole loop from requirements and architecture through specification, planning, implementation, review, and shipping, with the gates and records that keep the work auditable.
 
 ```
   ONBOARD ─▶ BLUEPRINT ─▶ INTAKE ─▶ SPECIFY ─▶ PLAN ─▶ IMPLEMENT ─▶ REVIEW ─▶ SHIP
@@ -67,7 +67,7 @@ Everything after onboarding is driven by slash commands — see [The workflow](#
 7. **Plan** the implementation with `/plan <spec_id>` or `/plan SLICE-<NN>`.
 8. **Implement** with `/tdd <spec_id>`, `/code <spec_id>`, `/quickfix <task>`, or `/pipeline <spec_id>`.
 9. **Deliver** the full flow in auto mode with `/deliver <spec_id>` or `/deliver-ui <spec_id>`.
-10. **Review** with `/review <fixed-point> [spec]` and recover optionality with `/restore-futures <scope>`.
+10. **Review** with `/review <fixed-point> [spec]`, recover optionality with `/restore-futures <scope>`, and run `/security-audit` for security-sensitive changes.
 11. **Ship** with `/ship <spec_id>`: pre-launch checklist, rollout and rollback plan, PR with evidence, no auto-merge.
 12. Check progress with `/status <spec_id>`, `/status SLICE-<NN>`, `/resume <spec_id>`, or `/registry`.
 
@@ -98,6 +98,8 @@ Canonical planning documents live under `docs/` (`docs/requirements/`, `docs/arc
 | Improve | `/retro [scope]` | Turns recurring friction into better instructions, checks, and skills. |
 | Domain | `/domain-model <topic>` | Sharpens canonical terms in `docs/glossary.md` and records trade-offs as ADRs. |
 | Ship | `/ship <spec_id>` | Runs the pre-launch checklist and drafts the PR with evidence; asks before pushing and never merges. |
+| Security | `/security-audit <scope>` | Runs a read-only security review of one change or a codebase audit, with an independent second check of every finding. |
+| Security | `/threat-model [scope]` | Drafts or updates the repository threat model in `docs/threat-model.md`, marking assumed statements for the owners. |
 | State | `/status`, `/resume`, `/registry` | Reports progress, resumes an interrupted session, and keeps the spec index. |
 
 ## Skills
@@ -142,6 +144,7 @@ Canonical planning documents live under `docs/` (`docs/requirements/`, `docs/arc
 | `code-review` | Two independent axes, Standards and Spec, with concrete evidence per finding. |
 | `diagnosing-bugs` | Four-phase debugging: reproduce, minimize, fix the root cause, add a regression test. |
 | `restore-futures` | Audits recent feature work for optionality loss and proposes behavior-preserving refactors. |
+| `security-audit` | Source-first security review of a change or codebase: boundary-based findings, severity from impact, independent second check. |
 
 ### Ship and operate — get it live
 

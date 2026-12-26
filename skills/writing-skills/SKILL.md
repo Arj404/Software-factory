@@ -15,7 +15,7 @@ In this repo:
 
 - Skills live at `skills/<name>/SKILL.md`; longer material goes in `skills/<name>/references/*.md`.
 - Commands live at `command/<name>.md`.
-- Frontmatter needs `name` and `description`; add provenance for adapted third-party content (see `instructions/documentation.instructions.md`).
+- Frontmatter needs `name` and `description`.
 - Use OpenCode tools (`subagent`, `question`, `skill`). No hooks, plugin manifests, home-directory config paths, model names, or harness-specific tool names.
 
 ## Description Is a Trigger, Not a Summary
@@ -98,7 +98,6 @@ Micro-tests verify wording; pressure scenarios remain the final gate for discipl
 - [ ] Behavior-shaping guidance was micro-tested against a no-guidance control (5+ reps, matches read manually).
 - [ ] Discipline skills were pressure-tested before and after.
 - [ ] Internal links resolve; no harness-specific paths, tools, model names, or hooks.
-- [ ] Provenance frontmatter and attribution line present for adapted third-party text.
 - [ ] Outcome and any remaining gaps recorded in `work.md`.
 
 ## Anti-Patterns

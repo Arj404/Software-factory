@@ -1,0 +1,37 @@
+{
+  "skill_name": "security-audit",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Security audit this codebase for vulnerabilities",
+        "top_k": 3
+      },
+      {
+        "prompt": "Do a security review of this branch against main",
+        "top_k": 3
+      },
+      {
+        "prompt": "Find security vulnerabilities in our authentication code",
+        "top_k": 3
+      },
+      {
+        "prompt": "Write a security threat model file for this repository",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Review this branch against our standards and the spec",
+        "owner": "code-review"
+      },
+      {
+        "prompt": "Debug why the build is failing",
+        "owner": "diagnosing-bugs"
+      },
+      {
+        "prompt": "Write a feature specification for team invitations",
+        "owner": "writing-spec"
+      }
+    ]
+  }
+}

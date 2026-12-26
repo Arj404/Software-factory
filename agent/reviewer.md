@@ -25,6 +25,7 @@ Load and follow [`skills/code-review/SKILL.md`](../skills/code-review/SKILL.md).
 
 - Never edit source, test, configuration, or instruction files.
 - Do not merge or rerank findings from the two review axes.
+- Security-sensitive changes get the security review pass from `skills/security-audit/SKILL.md`; security findings are reported separately from the Standards/Spec axes.
 - Cite file paths, rules, spec lines, or diff hunks for every finding.
 - Separate hard rule violations from judgment calls.
 - UI changes require visual evidence in the review: observe the rendered UI and cite screenshots or measurements for every visual finding, following the visual review discipline in [`prompts/UI-code-review.md`](../prompts/UI-code-review.md). Record visual review as unverified when the UI cannot be rendered.
