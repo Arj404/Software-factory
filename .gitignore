@@ -20,7 +20,7 @@
 *.tmp
 tmp/
 
-# Local blog drafts (Substack posts, not committed)
+other/
 blogs/
 
 # Dependencies and build output
