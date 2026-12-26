@@ -1,6 +1,6 @@
 ---
 name: writing-spec
-description: Use when creating or revising a feature, bugfix, or spike specification
+description: Use when creating or revising a feature, bugfix, or spike specification. Not for implementing the feature, writing the implementation plan, or deciding architecture on the user's behalf.
 ---
 
 # Writing Specifications
@@ -22,6 +22,19 @@ Inspect relevant project context and existing behavior before drafting:
 - Review applicable project and shared standards under `instructions/` and configured documentation roots. Treat them as evidence or constraints only when they apply to the requested outcome; do not invent additional requirements from unrelated guidance.
 
 Record material sources in the spec's **Existing References** section. For each source that informs a requirement, include its path and the requirement or decision it supports. Identify the user's request as a source where appropriate.
+
+### Blast-Radius Scan (Read-Only)
+
+Before drafting, scan the change's likely impact from real dependency evidence — imports, calls, routes, schemas, configuration, `git grep`, and existing tests — not from directory names. Mark unknowns explicitly as `unverified`.
+
+1. **Code:** entry points, direct callers, downstream consumers, generated artifacts, compatibility layers.
+2. **Data:** schemas, migrations, historical data, serialization, caches, idempotency keys.
+3. **Interfaces:** APIs, messages, file formats, CLIs, and their consumers and providers.
+4. **Tests:** which acceptance criteria, tests, contract checks, and regression commands should prove the change correct.
+5. **Docs:** specs, ADRs, glossary, architecture documents, and guides affected.
+6. **Release:** deployment order, compatibility window, rollback steps, and irreversible effects.
+
+Use the findings to complete Dependencies, Out of Scope, NFR targets, and open questions; unresolved items stay `unverified` or become explicit open questions, never fabricated facts.
 
 ## Spec Output and Legacy Continuity
 
@@ -103,5 +116,6 @@ Before presenting the draft to the user, check it against the selected type and 
 4. **Implementation-enabling context:** Scope, acceptance criteria, assumptions/open questions, constraints, dependencies, and references are present where relevant.
 5. **Evidence and decision boundaries:** No unsupported facts, metrics, user requirements, or architecture decisions are stated as settled.
 6. **Workflow integrity:** This skill has not replaced or merged the Product agent's grilling/shared-understanding step with formal spec approval. Revisions and formal approval are recorded in the changelog by the Product workflow.
+7. **Blast-radius coverage:** Code, data, interfaces, tests, docs, and release impact are addressed where relevant, with unsupported or unknown edges marked `unverified`.
 
 Fix gaps in the draft before handing it back to the Product workflow. The Product agent then runs the existing `skills/grilling/SKILL.md` process and, only after shared understanding is confirmed, asks for formal approval.

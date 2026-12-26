@@ -1,0 +1,33 @@
+{
+  "skill_name": "onboarding",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Set up this repo for the software factory workflow",
+        "top_k": 3
+      },
+      {
+        "prompt": "Bootstrap the workspace skeleton and artifact/context paths",
+        "top_k": 3
+      },
+      {
+        "prompt": "Onboard this existing repository into the factory",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Write the requirements catalog, HLD, and LLD",
+        "owner": "blueprint"
+      },
+      {
+        "prompt": "Write a feature specification for team invitations",
+        "owner": "writing-spec"
+      },
+      {
+        "prompt": "Retrospect on this session and suggest process improvements",
+        "owner": "retro"
+      }
+    ]
+  }
+}

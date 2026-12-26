@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: Review changes since a fixed point along two independent axes — Standards (does the code follow repo standards?) and Spec (does it match the originating spec?). Use when asked to review a branch, PR, commit range, or work-in-progress change.
+description: Review changes since a fixed point along two independent axes — Standards (does the code follow repo standards?) and Spec (does it match the originating spec?). Use when asked to review a branch, PR, commit range, or work-in-progress change. Not for implementing fixes or reviewing without a pinned fixed point.
 ---
 
 # Code Review
@@ -50,14 +50,37 @@ Also apply the following judgment-call smell baseline. A documented repository s
 
 These are heuristics, never hard violations unless a repository standard makes them binding.
 
-## 4. Run the Two Axes
+## 4. Check Before You Report
+
+- Every finding needs a concrete failing case: "this input or situation leads to this wrong result or violated requirement." No case, no finding.
+- Verify claims against the code before reporting. Re-read the lines and confirm the caller exists, the value can really be empty, and the code really is unused before claiming otherwise.
+- Shape every finding in four parts: **location** (`path:line`), **problem** (what is wrong), **impact** (what goes wrong and for whom), and **fix** (the smallest change that works).
+- A `shortcut:` comment that names its limit and upgrade trigger is a recorded decision, not a finding, unless the expected load already crosses that limit.
+- Do not report style taste, "consider" suggestions, tooling-enforced style, or vague worries.
+
+## 5. Run the Two Axes
+
+Keep the two axes independent and do not merge or rerank across them.
 
 **Standards review:** report every place the diff violates a documented standard (cite the file and rule), and any baseline smell you spot (quote the hunk). Distinguish hard violations from judgment calls. Do not report tooling-enforced style issues.
 
 **Spec review:** report (a) requirements the spec asked for that are missing or partial, (b) behavior in the diff that was not asked for, and (c) requirements that look implemented but are wrong. Quote the spec line for each finding.
 
-## 5. Aggregate
+## 6. Aggregate
 
-Present the two reports under `## Standards` and `## Spec`. Do not merge or rerank findings. End with a one-line summary: total findings per axis, and the worst issue within each axis. If the user asked for a persisted review, save the report to the appropriate `artifact/<spec_id>/review.md` or `artifact/task/<task-name>/review.md` path.
+Present the two reports under `## Standards` and `## Spec`. Do not merge or rerank findings. End with:
+- a one-line summary: total findings per axis, and the worst issue within each axis;
+- **`Not checked:`** one line naming anything that mattered and could not be verified, or stating that everything material was checked.
+
+If the user asked for a persisted review, save the report to the appropriate `artifact/<spec_id>/review.md` or `artifact/task/<task-name>/review.md` path.
 
 Never edit repository files as part of a review. Fixes are a separate requested action.
+
+## Receiving Review Feedback
+
+When you are the author receiving review feedback, technical correctness beats social comfort:
+
+- **No performative agreement.** Never reply "You're absolutely right", "Great point", or "Thanks for catching that". Restate the technical requirement or just fix it and state what changed.
+- **Verify before implementing.** Check each suggestion against codebase reality first. If any item is unclear, stop and ask for clarification before implementing any of it; items can be related. If a suggestion seems wrong, push back with technical reasoning, not defensiveness.
+- **YAGNI check.** When a reviewer suggests "implementing something properly", grep for actual usage. If nothing calls it, propose removing it instead of extending it.
+- **Order of work.** Clarify unclear items first, then blocking issues, then simple fixes, then complex ones. Test each fix individually and check for regressions. If you pushed back and were wrong, say so factually and move on.

@@ -1,16 +1,165 @@
 # Software Factory
 
-A reusable configuration pack for AI-assisted software delivery in OpenCode. It provides specialized agents, commands, coding standards, prompt templates, and skills covering the workflow from requirements and architecture through specification, planning, implementation, review, and delivery.
+**A reusable configuration pack that turns OpenCode into a software delivery team.**
 
-## Repository structure
+One `make sync` installs six specialized agents, 26 slash commands, 27 skills, 21 shared standards, and reusable prompt templates into your OpenCode configuration. They cover the whole loop from requirements and architecture through specification, planning, implementation, review, and shipping, with the gates and records that keep the work auditable.
 
-| Path | Purpose |
+```
+  ONBOARD ─▶ BLUEPRINT ─▶ INTAKE ─▶ SPECIFY ─▶ PLAN ─▶ IMPLEMENT ─▶ REVIEW ─▶ SHIP
+  /onboard   /blueprint   /work    /spec     /plan   /tdd /code   /review   /ship
+                          routes   /slice    /pipeline /pipeline   /diagnose
+                                               (auto: /deliver, /deliver-ui)
+```
+
+## Table of contents
+
+- [Quick start](#quick-start)
+- [The workflow](#the-workflow)
+- [Commands](#commands)
+- [Skills](#skills)
+- [Agents](#agents)
+- [How skills work](#how-skills-work)
+- [Repository structure](#repository-structure)
+- [Onboarding a repository](#onboarding-a-repository)
+- [Blueprint workflow](#blueprint-workflow)
+- [Requirement intake and routing](#requirement-intake-and-routing)
+- [Quality and learning loop](#quality-and-learning-loop)
+- [Factory self-checks](#factory-self-checks)
+- [Sync to local OpenCode](#sync-to-local-opencode)
+- [Contributing](#contributing)
+- [License](#license)
+
+## Quick start
+
+Prerequisites: OpenCode, `make`, and `rsync`.
+
+```bash
+git clone <this repository> software-factory && cd software-factory
+make sync-dry-run   # preview the changes
+make sync           # copy agents, commands, skills, instructions, prompts into ~/.config/opencode
+```
+
+Make sure your `opencode.jsonc` loads the synced instructions:
+
+```jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": ["~/.config/opencode/instructions/*.instructions.md"]
+}
+```
+
+Then run the first command in any repository:
+
+```text
+/onboard
+```
+
+Everything after onboarding is driven by slash commands — see [The workflow](#the-workflow). To check the pack itself, run `make validate`, `make evals`, and `make audit` (see [Factory self-checks](#factory-self-checks)).
+
+## The workflow
+
+1. **Onboard the repository** with `/onboard` (see [Onboarding a repository](#onboarding-a-repository)).
+2. **Document the project** with `/blueprint`, `/requirements`, `/hld`, and `/lld` (see [Blueprint workflow](#blueprint-workflow)).
+3. **Plan the specs** with `/spec-plan`.
+4. **Intake a requirement** with `/work <requirement>` and let it route to a quickfix, standalone slice, or spec (see [Requirement intake and routing](#requirement-intake-and-routing)).
+5. **Specify** the work with `/spec <spec_id>`, `/slice <requirement>`, or `/pipeline <spec_id>`.
+6. **Research** technical choices with `/research <spec_id>` when needed.
+7. **Plan** the implementation with `/plan <spec_id>` or `/plan SLICE-<NN>`.
+8. **Implement** with `/tdd <spec_id>`, `/code <spec_id>`, `/quickfix <task>`, or `/pipeline <spec_id>`.
+9. **Deliver** the full flow in auto mode with `/deliver <spec_id>` or `/deliver-ui <spec_id>`.
+10. **Review** with `/review <fixed-point> [spec]` and recover optionality with `/restore-futures <scope>`.
+11. **Ship** with `/ship <spec_id>`: pre-launch checklist, rollout and rollback plan, PR with evidence, no auto-merge.
+12. Check progress with `/status <spec_id>`, `/status SLICE-<NN>`, `/resume <spec_id>`, or `/registry`.
+
+Canonical planning documents live under `docs/` (`docs/requirements/`, `docs/architecture/`, `docs/specs/`, `docs/glossary.md`, `docs/adr/`). Supporting workflow artifacts live under `artifact/<spec_id>/` (such as `research.md`, `recommendation.md`, `plan.md`, and `worklog.md`) and shared context under `artifact/context/`.
+
+## Commands
+
+26 slash commands, mapped to the lifecycle. Each command names the agent it runs and the skill it follows.
+
+| Stage | Command | What it does |
+| --- | --- | --- |
+| Onboard | `/onboard` | Sets up the workspace skeleton, project context, prompt templates, and onboarding record without touching application code. |
+| Blueprint | `/blueprint` | Runs requirements catalog → HLD → LLD in order and resumes at the first incomplete stage. |
+| Blueprint | `/requirements`, `/hld`, `/lld` | Runs one blueprint stage on its own. |
+| Blueprint | `/spec-plan` | Creates the spec plan and initial spec set from the approved documents. |
+| Intake | `/work <requirement>` | Grills the requirement, records the intake, and routes to quickfix, standalone slice, or spec. |
+| Specify | `/spec <spec_id>`, `/slice <requirement>` | Writes a structured spec, or a standalone vertical slice when the work is smaller than a spec. |
+| Research | `/research <spec_id>` | Evaluates technical options and produces a recommendation. |
+| Plan | `/plan <spec_id>` or `/plan SLICE-<NN>` | Writes a developer-ready implementation plan. |
+| Implement | `/tdd <spec_id>` | Implements one vertical slice at a time, test first. |
+| Implement | `/code <spec_id>` | Implements the change with unit tests. |
+| Implement | `/quickfix <task>` | Plan, code, and test in one step for trivial changes. |
+| Implement | `/pipeline <spec_id>` | Runs spec (if missing) → plan → implement end to end. |
+| Deliver | `/deliver <spec_id>`, `/deliver-ui <spec_id>` | Runs the full pipeline in auto mode, with the UI variant adding the UI slice plan and conformance review. |
+| Review | `/review <fixed-point> [spec]` | Independent two-axis review: Standards and Spec, reported separately. |
+| Diagnose | `/diagnose <bug>` | Builds a red-capable loop, fixes the root cause, and adds a regression test. |
+| Improve | `/restore-futures <scope>` | Audits recent work for optionality loss and proposes behavior-preserving refactors. |
+| Improve | `/retro [scope]` | Turns recurring friction into better instructions, checks, and skills. |
+| Domain | `/domain-model <topic>` | Sharpens canonical terms in `docs/glossary.md` and records trade-offs as ADRs. |
+| Ship | `/ship <spec_id>` | Runs the pre-launch checklist and drafts the PR with evidence; asks before pushing and never merges. |
+| State | `/status`, `/resume`, `/registry` | Reports progress, resumes an interrupted session, and keeps the spec index. |
+
+## Skills
+
+27 skills, grouped by where they help. Each one is a workflow with steps and checkable gates, not a reference document.
+
+### Frame — decide what to build
+
+| Skill | What it does |
 | --- | --- |
-| `agent/` | Primary agent definitions (`default`, `developer`, `planner`, `product`, `researcher`, `reviewer`). |
-| `command/` | Slash commands that drive the workflow, including `onboard`, `blueprint`, `requirements`, `hld`, `lld`, `spec-plan`, `work`, `slice`, `spec`, `plan`, `tdd`, `review`, `diagnose`, `restore-futures`, `retro`, `domain-model`, `code`, `research`, `pipeline`, `deliver`, `deliver-ui`, `quickfix`, `resume`, `status`, and `registry`. |
-| `instructions/` | Shared standards for language, architecture, testing, security, documentation, UI, DevOps, and more. |
-| `prompts/` | Reusable prompt templates for spec, slice, review, and design work. |
-| `skills/` | Reusable skill workflows (`blueprint`, `code-review`, `diagnosing-bugs`, `domain-modeling`, `grilling`, `onboarding`, `restore-futures`, `retro`, `tdd`, `work-intake`, `writing-plan`, `writing-slice`, `writing-spec`, `writing-spec-plan`, `stop-slop`). |
+| `onboarding` | Bootstraps a greenfield or existing repository: workspace skeleton, project context, prompt templates, onboarding record. |
+| `blueprint` | Requirements catalog, HLD, and LLD with grilling rounds and approval gates. |
+| `grilling` | Relentless clarifying questions, one at a time, with recommended answers, until about 95% confidence. |
+| `work-intake` | Resolves a raw requirement against the code and routes it to a quickfix, slice, or spec. |
+| `triage` | Triages an external issue or PR, reproduces or refutes it, and writes an agent-ready brief. |
+| `domain-modeling` | Builds and sharpens the project vocabulary in `docs/glossary.md` and records ADRs. |
+| `doubt-driven-development` | Fresh-context adversarial check of a non-trivial decision or confident claim. |
+
+### Specify and plan — break it down
+
+| Skill | What it does |
+| --- | --- |
+| `writing-spec` | Structured feature, bugfix, or spike specifications. |
+| `writing-spec-plan` | The master spec plan and initial spec set from the approved requirements, HLD, and LLD. |
+| `writing-slice` | Standalone vertical slices from a raw requirement. |
+| `writing-plans` | Developer-ready implementation plans with dependency-aware tasks and review focus. |
+| `prototype` | Throwaway logic and UI spikes with an explicit capture step. |
+| `codebase-health` | Surveys the codebase for shallow modules and deepening opportunities. |
+
+### Build — write the code
+
+| Skill | What it does |
+| --- | --- |
+| `tdd` | Red-green loop that produces tests protecting behavior through public interfaces. |
+| `quality-constraints` | Records the quality bar in `docs/constraints.md` and guards it with a diff-scoped floor guard. |
+| `verification-before-completion` | Ties every completion claim to fresh evidence: PASS, FAIL, or BLOCKED. |
+
+### Review — prove it holds
+
+| Skill | What it does |
+| --- | --- |
+| `code-review` | Two independent axes, Standards and Spec, with concrete evidence per finding. |
+| `diagnosing-bugs` | Four-phase debugging: reproduce, minimize, fix the root cause, add a regression test. |
+| `restore-futures` | Audits recent feature work for optionality loss and proposes behavior-preserving refactors. |
+
+### Ship and operate — get it live
+
+| Skill | What it does |
+| --- | --- |
+| `shipping-and-launch` | Pre-launch checklist, staged rollout and rollback plan, review-ready PR; never auto-merges. |
+| `ci-cd-and-automation` | Pipeline gates, branch-to-environment mapping, safe deployment strategies. |
+| `deprecation-and-migration` | Expand/contract, incremental consumer migration, zombie-code removal. |
+| `observability-and-instrumentation` | Structured logs, RED/USE metrics, traces, and SLI/SLO alerting. |
+
+### Learn and maintain — make the next change easier
+
+| Skill | What it does |
+| --- | --- |
+| `retro` | Retrospective journal and guarded improvements to instructions, checks, and skills. |
+| `eval-harness` | Capability and regression evals for skills, prompts, and agent workflows. |
+| `writing-skills` | Authoring protocol for this factory's own skills and commands. |
+| `stop-slop` | Removes AI writing patterns from prose. |
 
 ## Agents
 
@@ -22,6 +171,29 @@ A reusable configuration pack for AI-assisted software delivery in OpenCode. It 
 | `developer` | Implements changes test-first with production-quality code. |
 | `reviewer` | Independently reviews changes along Standards and Spec axes without editing code. |
 | `default` | General-purpose agent for explicitly selected documentation, research, and implementation tasks. |
+
+## How skills work
+
+Every skill follows the same shape:
+
+- `skills/<name>/SKILL.md` with frontmatter `name` and `description`.
+- The description carries the trigger: what the skill does, when to use it, and an explicit **"Not for ..."** so the wrong skill does not load.
+- Long material lives in `skills/<name>/references/` and is loaded only when needed.
+- Skills are workflows with checkable gates, not advice: evidence vocabularies (PASS / FAIL / BLOCKED / unverified), explicit stop conditions, and anti-rationalization tables.
+- `skills/writing-skills/SKILL.md` is the authoring protocol; `make validate` and `make evals` check the result.
+
+## Repository structure
+
+| Path | Purpose |
+| --- | --- |
+| `agent/` | Primary agent definitions (`default`, `developer`, `planner`, `product`, `researcher`, `reviewer`). |
+| `command/` | Slash commands that drive the workflow (see [Commands](#commands)). |
+| `instructions/` | Shared standards for language, architecture, testing, security, documentation, UI, DevOps, and more. |
+| `prompts/` | Reusable prompt templates for spec, slice, review, and design work. |
+| `skills/` | Reusable skill workflows (see [Skills](#skills)). |
+| `scripts/` | Self-check and sync scripts: `validate-skills`, `validate-links`, `evals/run-evals`, `harness-audit`, `design-audit`, `sync-opencode`. |
+| `evals/` | Deterministic routing cases for skills and commands (`evals/cases/*.json`). |
+| `Makefile` | `sync`, `sync-dry-run`, `validate`, `evals`, and `audit` targets. |
 
 ## Onboarding a repository
 
@@ -86,22 +258,17 @@ The factory adds these loops on top of the delivery pipeline:
 | `/restore-futures <scope>` | Audit recent feature work for optionality loss and propose behavior-preserving refactors before the next feature. |
 | `/retro [scope]` | Turn recurring friction into better instructions, checks, and skills. |
 | `/domain-model <topic>` | Sharpen canonical terms in `docs/glossary.md` and record trade-offs as ADRs in `docs/adr/`. |
+| `/ship <spec_id>` | Run the pre-launch checklist, staged-rollout and rollback plan, and draft the PR with before/after evidence. Asks before any push or PR action and never merges. |
 
-## Workflow
+Implementation paths end at `skills/verification-before-completion/SKILL.md`: a claim that work is done, fixed, or passing needs fresh command output reported as PASS, FAIL, or BLOCKED. Project quality bars are recorded in `docs/constraints.md` with `skills/quality-constraints/SKILL.md` guarding them against silent weakening.
 
-1. **Onboard the repository** with `/onboard` (see [Onboarding a repository](#onboarding-a-repository)).
-2. **Document the project** with `/blueprint`, `/requirements`, `/hld`, and `/lld` (see [Blueprint workflow](#blueprint-workflow)).
-3. **Plan the specs** with `/spec-plan`.
-4. **Intake a requirement** with `/work <requirement>` and let it route to a quickfix, standalone slice, or spec (see [Requirement intake and routing](#requirement-intake-and-routing)).
-5. **Specify** the work with `/spec <spec_id>`, `/slice <requirement>`, or `/pipeline <spec_id>`.
-6. **Research** technical choices with `/research <spec_id>` when needed.
-7. **Plan** the implementation with `/plan <spec_id>` or `/plan SLICE-<NN>`.
-8. **Implement** with `/tdd <spec_id>`, `/code <spec_id>`, `/quickfix <task>`, or `/pipeline <spec_id>`.
-9. **Deliver** the full flow in auto mode with `/deliver <spec_id>` or `/deliver-ui <spec_id>`.
-10. **Review** with `/review <fixed-point> [spec]` and recover optionality with `/restore-futures <scope>`.
-11. Check progress with `/status <spec_id>`, `/status SLICE-<NN>`, `/resume <spec_id>`, or `/registry`.
+## Factory self-checks
 
-Canonical planning documents live under `docs/` (`docs/requirements/`, `docs/architecture/`, `docs/specs/`, `docs/glossary.md`, `docs/adr/`). Supporting workflow artifacts live under `artifact/<spec_id>/` (such as `research.md`, `recommendation.md`, `plan.md`, and `worklog.md`) and shared context under `artifact/context/`.
+```bash
+make validate   # skill frontmatter, name/directory match, triggers, relative links
+make evals      # deterministic skill and command routing cases
+make audit      # repo-readiness scorecard; add ARGS="--report" for JSON
+```
 
 ## Sync to local OpenCode
 
@@ -128,17 +295,6 @@ The sync uses `rsync --delete`, so the destination directories mirror the reposi
 OPENCODE_CONFIG_DIR=/path/to/opencode make sync
 ```
 
-Ensure your global `opencode.jsonc` loads the synced instructions, for example:
-
-```jsonc
-{
-  "$schema": "https://opencode.ai/config.json",
-  "instructions": ["~/.config/opencode/instructions/*.instructions.md"]
-}
-```
-
-## Usage
-
 You can also copy or symlink individual directories into your OpenCode configuration:
 
 - Agents belong in your OpenCode `agents/` directory.
@@ -147,6 +303,13 @@ You can also copy or symlink individual directories into your OpenCode configura
 - Skills can be installed in your OpenCode `skills/` directory.
 
 Keep project-specific tuning, generated artifacts, and local environment files out of version control (see `.gitignore`).
+
+## Contributing
+
+- Run `make validate`, `make evals`, and `make audit` before opening a change; all three must pass.
+- Follow `skills/writing-skills/SKILL.md` when adding or editing a skill or command: the description carries a trigger and a "Not for ...", long material goes into `references/`, and the workflow ends with a checkable gate.
+- Keep the skill name equal to its directory name, and add an eval case under `evals/cases/` for every new skill.
+- Update the [Commands](#commands) and [Skills](#skills) tables in this README when you add or remove one.
 
 ## License
 

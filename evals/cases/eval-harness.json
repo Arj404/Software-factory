@@ -1,0 +1,37 @@
+{
+  "skill_name": "eval-harness",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Add a new eval case to evals/cases for this skill",
+        "top_k": 3
+      },
+      {
+        "prompt": "Define success criteria and a regression eval before changing the skill description",
+        "top_k": 3
+      },
+      {
+        "prompt": "Compare baseline and candidate behavior using pass@k metrics",
+        "top_k": 3
+      },
+      {
+        "prompt": "Measure skill routing reliability with a deterministic eval",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Write a failing test before fixing the bug",
+        "owner": "tdd"
+      },
+      {
+        "prompt": "Review this pull request for code quality before I merge it",
+        "owner": "code-review"
+      },
+      {
+        "prompt": "Diagnose why this API endpoint throws a timeout error",
+        "owner": "diagnosing-bugs"
+      }
+    ]
+  }
+}

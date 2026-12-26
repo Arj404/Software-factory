@@ -1,6 +1,6 @@
 ---
 name: tdd
-description: Test-driven development for features and bug fixes. Use when implementing behavior test-first, mentioning red-green-refactor, or adding integration tests.
+description: Test-driven development for features and bug fixes. Use when implementing behavior test-first, mentioning red-green-refactor, or adding integration tests. Not for post-hoc test writing to justify finished code or tests at unconfirmed seams.
 ---
 
 # Test-Driven Development
@@ -38,3 +38,7 @@ For a bug, first write a test or other runnable loop that reproduces the reporte
 ## Project Standards
 
 Load and follow the project's testing standards and existing test patterns before choosing directories, runners, or fixtures. Use the repository's established layout; do not impose a new directory convention on an existing codebase.
+
+## Test Registry
+
+When the repository keeps the optional registry at `docs/tests.md`, link new or changed behavior to its TEST-ID (or add one) and include the acceptance command. The registry owns why a behavior matters and where its evidence lives; test code remains the executable fact. Do not duplicate TEST-ID definitions in other documents.

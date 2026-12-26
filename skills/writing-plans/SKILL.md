@@ -1,6 +1,6 @@
 ---
 name: writing-plans
-description: Use when you have a spec or requirements for a multi-step task, before touching code
+description: Use when you have a spec or requirements for a multi-step task, before touching code. Not for coding the task directly, writing the spec, or planning work with no settled requirements.
 ---
 
 # Writing Plans
@@ -9,11 +9,13 @@ description: Use when you have a spec or requirements for a multi-step task, bef
 
 Write comprehensive implementation plans assuming the engineer has zero context for our codebase and questionable taste. Document everything they need to know: which files to touch for each task, code, testing, docs they might need to check, how to test it. Give them the whole plan as bite-sized tasks. DRY. YAGNI. TDD. Frequent commits.
 
+The plan **decides rather than transcribes**. It is the set of decisions the implementer cannot make alone: exact files, names, signatures, values from the spec, and tests. Show the body only for an algorithm the signature and tests do not determine; the implementer writes the rest. A plan longer than the code it describes has written the code instead.
+
 Assume they are a skilled developer, but know almost nothing about our toolset or problem domain. Assume they don't know good test design very well.
 
 **Announce at start:** "I'm using the writing-plans skill to create the implementation plan."
 
-**Context:** If working in an isolated worktree, it should have been created via the `superpowers:using-git-worktrees` skill at execution time.
+**Context:** If working in an isolated worktree, create it with `git worktree add` at execution time.
 
 **Save plans to:** `artifact/<spec_id>/plan.md` for spec-associated work, `artifact/SLICE-<NN>/plan.md` for a standalone slice (`docs/slices/standalone/SLICE-<NN>.md`), or `artifact/task/<task-name>/plan.md` for an unassociated task.
 - A user-requested one-time output location overrides the default for that request only. Report and link the actual saved path; do not carry the override into later requests.
@@ -42,14 +44,28 @@ deliverable needs them; split only where a reviewer could meaningfully
 reject one task while approving its neighbor. Each task ends with an
 independently testable deliverable.
 
+## Dependency-Aware Ordering
+
+Order tasks as **tracer bullets**: each one cuts a narrow but complete path through every layer it touches (schema, API, UI, tests), is demoable or verifiable on its own, and fits one fresh context window. Any prefactoring comes first. Give every task its **blocking edges** — the other tasks that must complete before it can start. A task with no blockers can start immediately; executors work the frontier of tasks whose blockers are done.
+
+**Wide refactors are the exception to vertical slicing.** When one mechanical change (a rename, a retyped shared symbol) fans across the whole codebase and no slice can land green, sequence it as **expand–contract**:
+
+1. **Expand:** add the new form beside the old so nothing breaks. No dependents.
+2. **Migrate:** move call sites in batches sized by blast radius (per package or directory). Each batch is blocked by the expand task and keeps CI green because the old form still exists.
+3. **Contract:** delete the old form once no caller remains, blocked by every migrate batch.
+
+When even the batches cannot stay green alone, keep the sequence but let them share an integration branch that all block a final integrate-and-verify task; green is promised only there.
+
 ## Bite-Sized Task Granularity
 
-**Each step is one action (2-5 minutes):**
+**Each step is one action with a checkable result (2-5 minutes):**
 - "Write the failing test" - step
 - "Run it to make sure it fails" - step
 - "Implement the minimal code to make the test pass" - step
 - "Run the tests and make sure they pass" - step
 - "Commit" - step
+
+Each step names the command or observation that proves it is done. Never bundle two actions into one step.
 
 ## Plan Document Header
 
@@ -58,7 +74,7 @@ independently testable deliverable.
 ```markdown
 # [Feature Name] Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** Implement task-by-task with `skills/tdd/SKILL.md` via `/tdd` or `/code`. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** [One sentence describing what this builds]
 
@@ -106,6 +122,10 @@ owns the code, in that task's own step style.]
 - Produces: [what later tasks rely on — exact function names, parameter
   and return types. A task's implementer sees only their own task; this
   block is how they learn the names and types neighboring tasks use.]
+
+**Blocked by:** [task numbers that must complete first, or "None (can start immediately)"]
+
+**Review focus:** [the Review Focus line(s) this task's tests pin, or "None"]
 
 - [ ] **Step 1: Write the failing test**
 
@@ -158,9 +178,15 @@ After writing the complete plan, look at the spec with fresh eyes and check the 
 
 **2. Placeholder scan:** Search your plan for red flags — any of the patterns from the "No Placeholders" section above. Fix them.
 
-**3. Type consistency:** Do the types, method signatures, and property names you used in later tasks match what you defined in earlier tasks? A function called `clearLayers()` in Task 3 but `clearFullLayers()` in Task 7 is a bug.
+**3. Step scan:** Every step must let the implementer write exactly one reasonable thing, and no step may carry more than that: a line that decides nothing is a gap, and a function body the signature and tests already determine is a transcription. Fix both.
 
-**4. Review Focus:** For each input class or failure mode the spec implies, is there a task whose tests exercise it? The five uncovered ones most likely to bite a person go in the Review Focus section, and each line there gets its test added to the owning task. An empty section means you checked and found none, not that you skipped the check.
+**4. Type consistency:** Do the types, method signatures, and property names you used in later tasks match what you defined in earlier tasks? A function called `clearLayers()` in Task 3 but `clearFullLayers()` in Task 7 is a bug.
+
+**5. Review Focus:** For each input class or failure mode the spec implies, is there a task whose tests exercise it? The five uncovered ones most likely to bite a person go in the Review Focus section, and each line there gets its test added to the owning task. An empty section means you checked and found none, not that you skipped the check.
+
+**6. Dependency and ordering check:** Does every task declare its blocking edges, and does every blocker appear before its dependents? Does tracer-bullet ordering hold, or is a wide refactor sequenced expand–contract?
+
+**7. Proportion:** Compare the plan's length to the spec's. A plan several times longer than the spec it implements is a transcript of the program, not a plan. If code blocks are most of the document, replace bodies with signatures, test names, and assertions, and check that each step is still unambiguous.
 
 If you find issues, fix them inline. No need to re-review — just fix and move on. If you find a spec requirement with no task, add the task.
 
@@ -176,8 +202,8 @@ them to review the plan and choose an execution method before implementation.
 
 **"Plan complete and saved to `<actual-plan-path>`. Please review the plan. Which execution approach would you prefer?**
 
-- **Subagent-driven** - A fresh subagent implements each task and a fresh reviewer checks it before the next one starts, then a whole-branch review at the end. Most thorough; costs a fresh context per task and per review.
-- **Native** - I implement every task myself in this session, the way this harness runs work, then one fresh reviewer on the most capable model checks the whole branch. Cheapest and fastest; no independent review until the end. Runs well with a mid-tier session model, since the plan carries the design.
+- **Test-first implementation** - A fresh subagent or this session implements one task at a time with `skills/tdd/SKILL.md` (via `/tdd` or `/code`), writing the failing test before the implementation. Most thorough; each task is verified before the next starts.
+- **Full pipeline** - Run `/pipeline` to implement every task in order, or `/deliver` for auto mode with the factory's gates. Cheapest and fastest; the plan carries the design.
 
 **For this plan I recommend <one of the two>, because <one sentence from the plan: how much the tasks depend on each other's interfaces, how many there are, what a shipped mistake would cost>. Does the plan capture what you want, and which approach should we use?"**
 
@@ -185,8 +211,8 @@ them to review the plan and choose an execution method before implementation.
 
 **"Plan complete and saved to `<actual-plan-path>`. Please review the plan. Does it capture what you want?"**
 
-**If Subagent-driven chosen:**
-- **REQUIRED SUB-SKILL:** Use superpowers:subagent-driven-development
+**If test-first implementation is chosen:**
+- **REQUIRED SKILL:** Load and follow `skills/tdd/SKILL.md` via `/tdd <spec_id>` or `/code <spec_id>`.
 
-**If Native chosen:**
-- **REQUIRED SUB-SKILL:** Use superpowers:executing-plans
+**If the full pipeline is chosen:**
+- **REQUIRED COMMAND:** Run `/pipeline <spec_id>`, or `/deliver <spec_id>` for auto mode.

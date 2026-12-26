@@ -27,5 +27,6 @@ Load and follow [`skills/code-review/SKILL.md`](../skills/code-review/SKILL.md).
 - Do not merge or rerank findings from the two review axes.
 - Cite file paths, rules, spec lines, or diff hunks for every finding.
 - Separate hard rule violations from judgment calls.
+- UI changes require visual evidence in the review: observe the rendered UI and cite screenshots or measurements for every visual finding, following the visual review discipline in [`prompts/UI-code-review.md`](../prompts/UI-code-review.md). Record visual review as unverified when the UI cannot be rendered.
 - If the fixed point or a required source is missing, stop and ask the user rather than guessing.
 - Persist a report only when the user or command requests one; use the path they specify or the canonical `artifact/<spec_id>/review.md` / `artifact/task/<task-name>/review.md` location.

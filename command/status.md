@@ -13,9 +13,10 @@ Show the current status of the specification or standalone slice and its artifac
    - `recommendation.md` (read its `Status` if present)
    - `plan.md`
    - `worklog.md`
+   - `handoff.md` (optional context-switch note with goal, scope, decisions, files, checks, and next action; if present, read it and flag any claim that no longer matches the repository)
    - For a standalone slice, also check `artifact/task/<task-name>/intake.md` when the intake record names the slice.
 
-3. **Determine Code/Tests Status**: Look at the plan and check if the code and tests mentioned there have been created in the repository.
+3. **Determine Code/Tests Status**: Look at the plan and check if the code and tests mentioned there have been created in the repository. If a handoff exists, use it as a pointer, not proof; verify checks and files against the current repository state.
 
 4. **Output Dashboard**: Display a dashboard-style summary exactly like this:
 
@@ -28,6 +29,7 @@ Show the current status of the specification or standalone slice and its artifac
 - [ ] **Recommendation**: {status and selected path, or not started}
 - [ ] **Plan**: {status and selected path, or not started}
 - [ ] **Worklog**: {selected path, or not started}
+- [ ] **Handoff**: {selected path, or not started}
 - [ ] **Code**: {status} (e.g., in-progress, not started)
 - [ ] **Tests**: {status}
 
@@ -35,4 +37,4 @@ Show the current status of the specification or standalone slice and its artifac
 {Recommend the next agent to run based on what is missing or in-progress. E.g., "Run /code $ARGUMENTS to implement the plan."}
 ```
 
-Use ✅ for completed/approved, 🔄 for in-progress/draft, and ❌ for not started.
+Use ✅ for completed/approved, 🔄 for in-progress/draft, and ❌ for not started. Mention that an optional handoff file at `artifact/<spec_id>/handoff.md` should be written before a context switch.

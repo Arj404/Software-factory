@@ -21,7 +21,7 @@ last_updated: YYYY-MM-DD
 
 ## Sources and Basis
 
-- [`Requirements Catalog`](../requirements/requirements-catalog.md) — canonical requirements
+- `docs/requirements/requirements-catalog.md` — canonical requirements
 - `work.md` — clarification record
 - `docs/glossary.md` and `docs/adr/` — domain language and accepted decisions, when present
 - <source path> — <what it supports>

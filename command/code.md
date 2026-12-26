@@ -13,6 +13,7 @@ The **spec_id** is: `$ARGUMENTS`
 - Read canonical `artifact/$ARGUMENTS/research.md` and `recommendation.md`.
 - Follow existing project patterns — don't invent new conventions.
 - Run unit tests and linters before presenting. Fix any failures.
+- Before claiming the work is complete, load and follow `skills/verification-before-completion/SKILL.md`: report PASS/FAIL/BLOCKED from fresh command output, never from memory.
 - Summarize: files changed, tests written, pass/fail status, deviations from plan.
 
 Follow the Developer agent workflow: gate check, understand the task, implement with TDD, self-verify, and present.

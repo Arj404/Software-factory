@@ -91,7 +91,7 @@ Use `NFR-<DOMAIN>-NNN`. Include measurable targets only when supported by a sour
 
 ### 7.3 Canonical Terms
 
-Keep the full glossary in [`docs/glossary.md`](../glossary.md) when the project maintains one; list only the terms this catalog depends on here.
+Keep the full glossary in `docs/glossary.md` when the project maintains one; list only the terms this catalog depends on here.
 
 | Term | Definition | Source |
 |---|---|---|

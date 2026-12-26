@@ -1,6 +1,6 @@
 ---
 name: domain-modeling
-description: Build and sharpen a project's domain language. Use when grilling resolves terminology, writing/editing docs/glossary.md, or recording an architecture decision as an ADR.
+description: Build and sharpen a project's domain language. Use when grilling resolves terminology, writing/editing docs/glossary.md, or recording an architecture decision as an ADR. Not for renaming identifiers in code or for general documentation edits.
 ---
 
 # Domain Modeling

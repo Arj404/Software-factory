@@ -37,10 +37,22 @@ applyTo: "**"
 - All tests MUST pass before merging to the main branch.
 - Document how to run the full test suite and individual test categories in the project README.
 
-## Performance Tests
+## Optional Test Registry and Regression Ledger
 
-- Include load and stress tests for API endpoints and critical data paths when applicable.
-- Define performance baselines and fail CI when regressions exceed thresholds.
+Adopt these light conventions only when the repository needs them; keep existing test layout and runners.
+
+### Test registry (`docs/tests.md`)
+
+- Records stable TEST-IDs (e.g., `TEST-ORDER-001`) for behaviors that need durable verification evidence. Each entry names the source requirement, risk, or bug it protects; the state (`missing`, `in progress`, `unverified`, `covered`, `not applicable`); an owner; the acceptance command; and the evidence location.
+- One owner per fact: the TEST-ID definition lives only in `docs/tests.md`. Specs, plans, and the regression ledger reference the ID rather than restating its definition.
+- Do not mirror every test function. The registry indexes why evidence matters and where it lives; test code remains the executable fact.
+- `not applicable` requires a reason (for example a type or lint guard); "hard to test" is not one. A bug fix links a TEST-ID or records why automation is not possible plus manual verification evidence.
+
+### Regression ledger (`docs/regressions.md`)
+
+- Use only when the repository has roughly three or more interdependent modules or has already had an "A broke B" incident. Each module entry records downstream consumers, dependency evidence (the graph or reproducible scan command that derives those edges), the executable acceptance command, and the propagation rule (when a change requires rerunning downstream modules versus when an internal-only change is exempt).
+- Reference TEST-IDs rather than copying them. Mark dependency edges that cannot be established mechanically as `unverified`; an affected unverified edge blocks an all-green verdict until confirmed.
+- Verdicts come from exit codes of the acceptance commands, not model review. Refresh the ledger from reproducible evidence when dependencies change.
 
 ## References
 

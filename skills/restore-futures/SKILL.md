@@ -1,6 +1,6 @@
 ---
 name: restore-futures
-description: Audit recent feature work for optionality erosion and propose behavior-preserving refactors before the next feature. Use after a slice/feature or when the codebase feels harder to change than it should.
+description: Audit recent feature work for optionality erosion and propose behavior-preserving refactors before the next feature. Use after a slice/feature or when the codebase feels harder to change than it should. Not for changing business behavior, adding features, or unscoped simplification of code outside the audit.
 ---
 
 # Restore Futures
@@ -36,6 +36,18 @@ Inspect the target code and recent changes across these dimensions:
 
 Cite file paths and line evidence. Limit findings to the audit scope unless a wider issue blocks safe refactoring.
 
+### Delete Nothing Without Chesterton's Fence
+
+Before proposing or making a deletion or simplification, understand why the code exists: its responsibility, what calls it and what it calls, its edge cases and error paths, the tests that define it, why it was written this way (performance, platform constraint, historical compatibility), and what `git blame` shows about the original context. If you cannot answer those, you are not ready to delete or simplify it — read more context first.
+
+### Shortcut Debt
+
+Every deliberate shortcut carries a comment in the form `shortcut: <the ceiling or limit>, <when to upgrade or trigger to revisit>`. A shortcut without a named upgrade trigger silently rots. Scan for them read-only:
+
+`git grep --no-index --exclude-standard -nE '(#|//|/[*]) ?shortcut:'`
+
+Report each hit as `<file>:<line>, <what was simplified>. ceiling: <limit>. upgrade: <trigger>.` and tag any marker that names no trigger as `no-trigger`. Skip prose that merely mentions the convention. Include the count (`<N> markers, <M> with no trigger`) in the audit report; the scan reports and changes nothing.
+
 ## 3. Report
 
 Write the report to `artifact/<spec_id>/futures-review.md` or, for an unassociated task, `artifact/task/<task-name>/futures-review.md` (honor an explicit one-off path if the user supplies it). Include:
@@ -49,6 +61,6 @@ Use `skills/grilling/SKILL.md` for any decision that changes interfaces or scope
 
 ## 4. Handoff
 
-- Do not auto-apply the refactors. If the user wants them implemented, create/update a plan (using `skills/writing-plan/SKILL.md`) and run the relevant tests before and after.
+- Do not auto-apply the refactors. If the user wants them implemented, create/update a plan (using `skills/writing-plans/SKILL.md`) and run the relevant tests before and after.
 - A behavior-preserving refactor must not change business behavior; isolate any required behavior change as a separate spec or task.
 - Record the outcome and any accepted risks in `work.md` when it exists.

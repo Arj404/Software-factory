@@ -43,7 +43,7 @@ If no source reference is given and no spec exists, STOP and ask the user for th
 
 ## Stage 2 — Implementation Plan
 
-Announce: "I'm using the writing-plans skill to create the implementation plan." Load and follow `skills/writing-plan/SKILL.md`:
+Announce: "I'm using the writing-plans skill to create the implementation plan." Load and follow `skills/writing-plans/SKILL.md`:
 
 - Plan location: `artifact/<spec_id>/plan.md`, or `artifact/<spec_id>/plan-<slice-or-ticket-ref>.md` when the user supplied a slice/ticket reference (matching the existing `plan-slice-XXX-XX.md` convention). For a standalone slice, use `artifact/SLICE-<NN>/plan.md`.
 - Research the codebase first (read-only) before writing tasks. Tasks must be bite-sized, independently testable, with exact file paths, test steps, and commit points.

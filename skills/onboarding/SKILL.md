@@ -1,6 +1,6 @@
 ---
 name: onboarding
-description: Use when bootstrapping a greenfield or existing repository into the software factory workflow — creates the workspace skeleton, project context, prompt templates, and onboarding record without changing application code.
+description: Use when bootstrapping a greenfield or existing repository into the software factory workflow — creates the workspace skeleton, project context, prompt templates, and onboarding record without changing application code. Not for re-onboarding a repository that already has artifact/context/paths.md, and not for writing the blueprint documents themselves.
 ---
 
 # Project Onboarding

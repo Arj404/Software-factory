@@ -1,6 +1,6 @@
 ---
 name: writing-spec-plan
-description: Use when creating or revising the master specification plan and initial spec set from the approved requirements catalog, HLD, and LLD
+description: Use when creating or revising the master specification plan and initial spec set from the approved requirements catalog, HLD, and LLD. Not for writing an individual spec or slice, and not before the requirements, HLD, and LLD are approved.
 ---
 
 # Writing Specification Plans

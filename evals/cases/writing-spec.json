@@ -1,0 +1,33 @@
+{
+  "skill_name": "writing-spec",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Write a feature specification for team invitations",
+        "top_k": 3
+      },
+      {
+        "prompt": "Create a bugfix spec for the login timeout",
+        "top_k": 3
+      },
+      {
+        "prompt": "Revise the feature specification for offline mode",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Turn this approved spec into an implementation plan before touching code",
+        "owner": "writing-plans"
+      },
+      {
+        "prompt": "I have a raw requirement, ask clarifying questions and route it to quickfix, slice, or spec",
+        "owner": "work-intake"
+      },
+      {
+        "prompt": "Review this pull request before I merge it",
+        "owner": "code-review"
+      }
+    ]
+  }
+}

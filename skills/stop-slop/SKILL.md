@@ -1,11 +1,9 @@
 ---
 name: stop-slop
-description: Remove AI writing patterns from prose. Use whenever drafting, editing, or reviewing any text an AI produces — articles, docs, UI copy, emails, specs, changelogs, or short responses — to eliminate predictable AI tells.
-license: MIT
+description: Remove AI writing patterns from prose. Use whenever drafting, editing, or reviewing any text an AI produces — articles, docs, UI copy, emails, specs, changelogs, or short responses — to eliminate predictable AI tells. Not for checking technical accuracy or factual claims.
 compatibility: opencode
 metadata:
   trigger: Drafting, editing, or reviewing AI-generated prose; articles, documentation, UI copy, emails, specs, responses
-  author: Hardik Pandya (https://hvpandya.com)
 ---
 
 # Stop Slop

@@ -1,0 +1,33 @@
+{
+  "skill_name": "work-intake",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "A raw requirement just came in, figure out whether it needs a spec or quickfix",
+        "top_k": 3
+      },
+      {
+        "prompt": "Here is a new feature request, ask me questions and route the work",
+        "top_k": 3
+      },
+      {
+        "prompt": "Is this a quickfix, a standalone slice, or a spec?",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Write a standalone vertical slice document for this settled requirement",
+        "owner": "writing-slice"
+      },
+      {
+        "prompt": "Write a feature specification for team invitations",
+        "owner": "writing-spec"
+      },
+      {
+        "prompt": "Create a detailed implementation plan for the approved spec",
+        "owner": "writing-plans"
+      }
+    ]
+  }
+}

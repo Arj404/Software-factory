@@ -1,0 +1,33 @@
+{
+  "skill_name": "writing-slice",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Write a standalone vertical slice for the export button",
+        "top_k": 3
+      },
+      {
+        "prompt": "Create a slice document for this small requirement with no parent spec",
+        "top_k": 3
+      },
+      {
+        "prompt": "Revise SLICE-03 to add empty state handling",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Write a feature specification with requirement traceability",
+        "owner": "writing-spec"
+      },
+      {
+        "prompt": "Route this raw requirement to quickfix, slice, or spec",
+        "owner": "work-intake"
+      },
+      {
+        "prompt": "Create the master specification plan and initial spec set",
+        "owner": "writing-spec-plan"
+      }
+    ]
+  }
+}

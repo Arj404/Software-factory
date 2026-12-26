@@ -21,8 +21,8 @@ last_updated: YYYY-MM-DD
 
 ## Sources and Authority
 
-- [`Requirements Catalog`](../requirements/requirements-catalog.md)
-- [`High-Level Design`](./high-level-design.md)
+- `docs/requirements/requirements-catalog.md`
+- `docs/architecture/high-level-design.md`
 - `work.md` — clarification record
 - `docs/glossary.md` and `docs/adr/` — domain language and accepted decisions, when present
 

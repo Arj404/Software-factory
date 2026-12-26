@@ -1,6 +1,6 @@
 ---
 name: blueprint
-description: Use when planning a greenfield or existing project's requirements catalog, high-level design (HLD), and low-level design (LLD) before specs and implementation
+description: Use when planning a greenfield or existing project's requirements catalog, high-level design (HLD), and low-level design (LLD) before specs and implementation. Not for a single requirement, spec, slice, or bug fix — use /work, /spec, or /slice.
 ---
 
 # Project Blueprint

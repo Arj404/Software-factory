@@ -51,6 +51,16 @@ Do not restate the parent UI Specification. Promote only the contracts and behav
 
 Before generating the final slice document, execute and explicitly display the outputs of the following four phases.
 
+#### TOKEN-BLOCK GATE (before any markup is written)
+Design tokens — colors, typography, spacing — are decided and recorded before any markup is written. Record a compact token block at the top of the slice (section 0):
+- **Colors:** 4–6 named semantic roles mapped to master tokens.
+- **Typography:** 2–3 type roles mapped to master tokens.
+- **Spacing:** spacing scale and rhythm mapped to master tokens.
+- **Signature element:** one distinctive element, if the surface warrants it.
+- **Override order:** **master tokens first**, then explicit page overrides. Page overrides are scoped, named in the slice, and never silently fork or replace master tokens.
+
+If a required token is missing or undecided, stop and record it as a design-system prerequisite or blocker; do not choose raw values at markup time.
+
 #### PHASE 1: Vertical Scope & Boundary Identification
 - Define the exact end-to-end journey enabled by this slice and the user-visible outcome.
 - Enumerate the screens, routes, aliases, modals, navigation transitions, role-specific adapters, and shared-screen ownership in scope.
@@ -77,6 +87,14 @@ Before generating the final slice document, execute and explicitly display the o
 ---
 
 ### FINAL VERTICAL UI SLICE DOCUMENT STRUCTURE
+
+#### 0. Token Block (Binding)
+Decided and recorded before any markup is written. Override order: master tokens first, then explicit page overrides.
+- **Colors:** [4–6 named semantic roles → master token]
+- **Typography:** [2–3 type roles → master token]
+- **Spacing:** [scale and rhythm → master token]
+- **Signature element:** [single distinctive element, or "none"]
+- **Page overrides:** [explicit scoped overrides, or "none"]
 
 #### 1. Overview & User Goal
 - Slice identity: `{{UI_SLICE_ID}} — {{UI_SLICE_NAME}}`.
@@ -208,6 +226,7 @@ Each ticket must be vertical enough to review and test; if a ticket is only a la
 - [ ] Route names/params/guards match the UI spec and HLD.
 - [ ] Container ≤150 lines; pure view ≤300 lines; one controller hook.
 - [ ] Catalog-only composition and token-only styling.
+- [ ] Token block recorded at the top of the slice before markup; colors, type, and spacing compose master tokens then explicit page overrides.
 - [ ] Every list uses `DataList`; every form field uses `FormField` or a catalog control; every overlay uses `Modal`/`BottomSheet`.
 - [ ] Formatting uses shared display helpers; no inline money/date/status formatting.
 - [ ] Required states, errors, offline behavior, and error boundary implemented.
@@ -238,6 +257,7 @@ Each ticket must be vertical enough to review and test; if a ticket is only a la
 - **Backend Honesty:** No hidden backend implementation inside the UI slice. Missing/Stub capabilities are blockers or approved degraded behavior.
 - **Dependency Honesty:** If a prerequisite slice/spec, shared screen, or backend capability is unavailable, mark the slice blocked or implement only the approved mock/degraded behavior; do not silently assume it exists.
 - **Design-System Honesty:** Catalog/token gaps are explicit prerequisites or tickets, not invisible work.
+- **Token-Block Gate:** Colors, type, and spacing are decided and recorded in the slice's token block before any markup is written; apply master tokens first, then scoped page overrides; never raw literals.
 - **Accessibility Is Not Polish:** Every slice carries its accessibility obligations; a later audit slice may verify but cannot be the first place they are implemented.
 - **Test-Alongside:** Every slice includes unit, component, integration, accessibility, and critical-flow tests. No slice defers all testing to a later slice.
 - **Hardening In Scope:** Session/refresh, deep-link safety, cache TTL/eviction, duplicate-submission prevention, performance budget, telemetry validation, flags, and a11y verification are slice work, not later polish.
@@ -249,3 +269,5 @@ Each ticket must be vertical enough to review and test; if a ticket is only a la
 - **No Code Dictation:** Specify contracts, view models, states, component APIs, and behavior — do NOT write full screen, component, or style implementations.
 - **Self-Contained Context:** Promote exact schemas, payloads, query keys, state transitions, and component APIs into the slice document.
 - **Output:** Write the completed slice to `{{UI_SLICE_OUTPUT_PATH}}`; do not leave placeholder sections in final content.
+
+---

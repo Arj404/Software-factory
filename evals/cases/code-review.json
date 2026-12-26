@@ -1,0 +1,33 @@
+{
+  "skill_name": "code-review",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Review this branch against our standards and the spec",
+        "top_k": 3
+      },
+      {
+        "prompt": "Do a code review of my pull request",
+        "top_k": 3
+      },
+      {
+        "prompt": "Check these work-in-progress changes before I merge",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Write a failing test first for this bug",
+        "owner": "tdd"
+      },
+      {
+        "prompt": "Debug why the build is failing",
+        "owner": "diagnosing-bugs"
+      },
+      {
+        "prompt": "Write a feature specification for team invitations",
+        "owner": "writing-spec"
+      }
+    ]
+  }
+}

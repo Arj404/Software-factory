@@ -1,0 +1,33 @@
+{
+  "skill_name": "tdd",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Write a failing test before fixing this bug",
+        "top_k": 3
+      },
+      {
+        "prompt": "Let's do red-green-refactor for the checkout total",
+        "top_k": 3
+      },
+      {
+        "prompt": "Add integration tests for the payments flow",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Review this pull request before I merge it",
+        "owner": "code-review"
+      },
+      {
+        "prompt": "Diagnose why this endpoint throws a 500 error",
+        "owner": "diagnosing-bugs"
+      },
+      {
+        "prompt": "Write a feature specification for team invitations",
+        "owner": "writing-spec"
+      }
+    ]
+  }
+}

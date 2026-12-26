@@ -86,6 +86,7 @@ Before generating the final slice plan, execute and explicitly display the outpu
 14. EVIDENCE OVER ASSERTION: Coverage and readiness claims cite counts, paths, tests, or commands.
 15. CHANGE CONTROL: Slice IDs and order are stable once approved; re-planning records the trigger, impact, and re-approval.
 16. INPUT-GAP HONESTY: Missing or stale source documents or readiness data are marked `Unverified`; never assumed.
+17. TOKEN-BLOCK GATE: Colors, type, and spacing are decided and recorded before any markup is written. Each slice carries a compact token block naming 4–6 semantic colors, 2–3 type roles, a spacing scale, and one signature element, plus the override order: master tokens first, then explicit page overrides. A missing token is a design-system prerequisite or blocker, not a markup-time choice.
 
 ---
 
@@ -115,6 +116,13 @@ For EVERY slice identified in the plan, provide a complete breakdown:
 ---
 
 ### [SLICE-ID]: [SLICE NAME]
+
+0. Token Block (Binding)
+   - Recorded before any markup is written; override order is master tokens first, then explicit page overrides (scoped and named in this slice).
+   - Colors: 4–6 named semantic roles mapped to master tokens.
+   - Typography: 2–3 type roles mapped to master tokens.
+   - Spacing: spacing scale and rhythm mapped to master tokens.
+   - Signature element: one distinctive element, if the surface warrants it.
 
 1. Overview & Purpose
    - Slice Name
@@ -187,6 +195,7 @@ Each ticket must name the layer(s)/screen(s) it touches and the test or command 
    - [ ] Route/params/guards match the UI spec and HLD.
    - [ ] Container ≤150 lines; view ≤300 lines; one controller hook.
    - [ ] Catalog-only composition and token-only styling.
+   - [ ] Token block recorded at the top of the slice before markup; colors, type, and spacing compose master tokens then explicit page overrides.
    - [ ] Every list uses `DataList`; every form field uses `FormField` or a catalog control; every overlay uses `Modal`/`BottomSheet`.
    - [ ] Formatting uses the shared display helpers; no inline money/date/status formatting.
    - [ ] Required states, errors, offline behavior, and error boundary implemented.
@@ -226,6 +235,7 @@ Each ticket must name the layer(s)/screen(s) it touches and the test or command 
 - Marketing Hierarchy: Marketing/onboarding surfaces use a headline + supporting sentence; no lone body paragraph; geometry assertions are named.
 - Backend Honesty: No hidden backend implementation inside a UI slice; missing capabilities are blockers or approved degradation.
 - Design-System Honesty: Catalog/token gaps are explicit prerequisites, not invisible work.
+- Token-Block Gate: Colors, type, and spacing are decided and recorded in the slice's token block before any markup is written; apply master tokens first, then scoped page overrides; never raw literals.
 - Accessibility Is Not Polish: Every slice carries its accessibility obligations; a final audit slice may verify but cannot be the first place they are implemented.
 - Hardening Is Not Late Polish: Session/security, deep-link, offline, performance, telemetry, and flag work belong to the slice that ships the behavior.
 - Enabler Ownership: Every cross-cutting enabler has one owner; "shared" without an owner is a gap.
@@ -236,3 +246,5 @@ Each ticket must name the layer(s)/screen(s) it touches and the test or command 
 - No Placeholders: Unresolved items belong in the blocked/deferred register with an owner and impact.
 - Exact Terminology: Use the Ubiquitous Language, screen-spec IDs, and route names exactly; flag banned legacy terms.
 - Output: Write the slice plan to {{UI_SLICE_PLAN_OUTPUT_PATH}}; do not leave placeholder sections in final content.
+
+---

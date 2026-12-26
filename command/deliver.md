@@ -137,7 +137,7 @@ If any check fails, fix the document once; if it still fails, stop and report. T
 
 ### 2e. Implementation plan (writing-plans skill)
 
-Announce: "I'm using the writing-plans skill to create the implementation plan." Load and follow `~/.config/opencode/skills/writing-plan/SKILL.md`: file-structure mapping, bite-sized tasks with exact file paths/test steps/commit points, Review Focus section, self-review checklist. Save to `{{IMPLEMENTATION_PLAN_PATH}}` (SPEC-01 alias excepted). Auto mode: **pre-select Native** execution; do NOT ask the user to review the plan or choose an executor. After saving, record in the worklog: the plan path, the number of tasks it contains, and its Spec reference — these are the resume anchors for Stage 2c.
+Announce: "I'm using the writing-plans skill to create the implementation plan." Load and follow `~/.config/opencode/skills/writing-plans/SKILL.md`: file-structure mapping, bite-sized tasks with exact file paths/test steps/commit points, Review Focus section, self-review checklist. Save to `{{IMPLEMENTATION_PLAN_PATH}}` (SPEC-01 alias excepted). Auto mode: **pre-select Native** execution; do NOT ask the user to review the plan or choose an executor. After saving, record in the worklog: the plan path, the number of tasks it contains, and its Spec reference — these are the resume anchors for Stage 2c.
 
 ### 2f. Native task-by-task execution
 
@@ -201,4 +201,4 @@ At pipeline end — any outcome (complete, stopped, or Critical verdict) — app
 
 ## Final Report
 
-Summarize: stages run and skipped, files changed, tests written and results, the Stage 4 runtime verification (each command with its exit code, the coverage summary, the swagger diff status, the journey results, and the report path), commits made, deviations and assumptions, and — if stopped — the exact stage/task where execution stopped and what is needed to resume. State "pipeline complete" only when the comparative-review verdict permits it and Stage 4 reported `verified`.
+Summarize: stages run and skipped, files changed, tests written and results, the Stage 4 runtime verification (each command with its exit code, the coverage summary, the swagger diff status, the journey results, and the report path), commits made, deviations and assumptions, and — if stopped — the exact stage/task where execution stopped and what is needed to resume. State "pipeline complete" only when the comparative-review verdict permits it and Stage 4 reported `verified`. Report each check with fresh evidence per `skills/verification-before-completion/SKILL.md`.

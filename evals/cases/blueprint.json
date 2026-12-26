@@ -1,0 +1,33 @@
+{
+  "skill_name": "blueprint",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Let's plan the requirements catalog, HLD, and LLD for this new project",
+        "top_k": 3
+      },
+      {
+        "prompt": "Design the high-level and low-level architecture before writing specs",
+        "top_k": 3
+      },
+      {
+        "prompt": "Reverse-engineer the requirements and design docs for this existing repo",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Write a single feature specification for team invitations",
+        "owner": "writing-spec"
+      },
+      {
+        "prompt": "Route this raw requirement to a quickfix, slice, or spec",
+        "owner": "work-intake"
+      },
+      {
+        "prompt": "Create a detailed implementation plan for one task",
+        "owner": "writing-plans"
+      }
+    ]
+  }
+}

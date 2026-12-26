@@ -1,0 +1,33 @@
+{
+  "skill_name": "diagnosing-bugs",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "The API keeps throwing a timeout error on large uploads",
+        "top_k": 3
+      },
+      {
+        "prompt": "This function suddenly returns wrong results and is really slow",
+        "top_k": 3
+      },
+      {
+        "prompt": "The build is failing and I can't reproduce it locally",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Review my branch before I merge it",
+        "owner": "code-review"
+      },
+      {
+        "prompt": "Write a feature specification for team invitations",
+        "owner": "writing-spec"
+      },
+      {
+        "prompt": "Write a failing test before fixing this bug",
+        "owner": "tdd"
+      }
+    ]
+  }
+}

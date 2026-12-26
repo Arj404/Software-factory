@@ -1,6 +1,6 @@
 ---
 name: work-intake
-description: Use when a raw requirement arrives in an existing repository and must be resolved into clarifying questions before routing it to a quickfix, a standalone slice, or a spec
+description: Use when a raw requirement arrives in an existing repository and must be resolved into clarifying questions before routing it to a quickfix, a standalone slice, or a spec. Not for implementing the requirement or writing the delivered spec, slice, or plan directly.
 ---
 
 # Work Intake
@@ -27,6 +27,19 @@ Work from the user's requirement, ticket reference, or free description plus wha
 - Check whether the request is already covered by existing behavior, configuration, or documentation. If it is, say so and recommend the smallest action instead of creating new work.
 - Find facts with repository tools and sub-agents; never ask the user for something the environment can answer.
 - Do not guess business requirements, constraints, or acceptance criteria.
+
+### Blast-Radius Check (Read-Only)
+
+Before classifying, map the likely impact from real evidence — imports, calls, routes, schemas, configuration, `git grep`, `git diff`, and executable tests — never from directory names. Mark anything you cannot establish as `unverified`.
+
+1. **Code:** which entry points, callers, downstream consumers, generated artifacts, or compatibility layers are affected?
+2. **Data:** do schemas, migrations, historical data, serialization, caches, or idempotency keys change?
+3. **Interfaces:** do APIs, messages, file formats, or CLIs change, and who consumes and provides them?
+4. **Tests:** which acceptance criteria, tests, contract checks, and regression commands should prove the change correct?
+5. **Docs:** which specs, ADRs, glossary terms, architecture docs, or guides must change?
+6. **Release:** what deployment order, compatibility window, rollback step, or irreversible effect is involved?
+
+Keep this check read-only and fold a short summary into the intake record under sources and classification. Unknowns stay `unverified` rather than becoming assumptions.
 
 ## 3. Grill the Gaps
 

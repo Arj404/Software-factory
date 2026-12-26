@@ -1,0 +1,82 @@
+{
+  "kind": "command-routing",
+  "routes": [
+    {
+      "prompt": "Review this pull request against standards and the spec",
+      "command": "review",
+      "agent": "reviewer",
+      "skill": "code-review"
+    },
+    {
+      "prompt": "Implement the feature described in SPEC-03 with unit tests",
+      "command": "code",
+      "agent": "developer"
+    },
+    {
+      "prompt": "Implement this change test-first",
+      "command": "tdd",
+      "agent": "developer",
+      "skill": "tdd"
+    },
+    {
+      "prompt": "Diagnose this bug and build a reproduction loop",
+      "command": "diagnose",
+      "agent": "developer",
+      "skill": "diagnosing-bugs"
+    },
+    {
+      "prompt": "Take this raw requirement and route it after clarifying questions",
+      "command": "work",
+      "agent": "product",
+      "skill": "work-intake"
+    },
+    {
+      "prompt": "Build the requirements catalog, HLD, and LLD",
+      "command": "blueprint",
+      "skill": "blueprint"
+    },
+    {
+      "prompt": "Write a feature specification for team invitations",
+      "command": "spec",
+      "agent": "product",
+      "skill": "writing-spec"
+    },
+    {
+      "prompt": "Create a detailed implementation plan for the approved spec",
+      "command": "plan",
+      "agent": "planner",
+      "skill": "writing-plans"
+    },
+    {
+      "prompt": "Initialize this repository for the software factory",
+      "command": "onboard",
+      "skill": "onboarding"
+    },
+    {
+      "prompt": "Retrospect on today's session and suggest factory improvements",
+      "command": "retro",
+      "skill": "retro"
+    },
+    {
+      "prompt": "Create a standalone vertical slice for this small requirement",
+      "command": "slice",
+      "agent": "product",
+      "skill": "writing-slice"
+    },
+    {
+      "prompt": "Clarify domain terminology and record an ADR",
+      "command": "domain-model",
+      "skill": "domain-modeling"
+    },
+    {
+      "prompt": "Quickfix this trivial typo change in one step",
+      "command": "quickfix",
+      "agent": "developer"
+    },
+    {
+      "prompt": "Create the master specification plan and initial spec set",
+      "command": "spec-plan",
+      "skill": "writing-spec-plan"
+    }
+  ]
+}

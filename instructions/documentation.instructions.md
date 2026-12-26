@@ -54,3 +54,5 @@ Every project MUST include a README with at minimum:
 
 - Follow [copilot](copilot.instructions.md) for Copilot behavior rules.
 - Follow [architecture](architecture.instructions.md) for architecture documentation.
+
+---
