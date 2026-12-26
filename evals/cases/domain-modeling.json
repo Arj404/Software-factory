@@ -1,0 +1,33 @@
+{
+  "skill_name": "domain-modeling",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Write an architecture decision record ADR and update the glossary",
+        "top_k": 3
+      },
+      {
+        "prompt": "Sharpen our domain language and record canonical terms in docs/glossary.md",
+        "top_k": 3
+      },
+      {
+        "prompt": "Challenge vague terminology and document the confirmed domain terms",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Grill me relentlessly about this plan and decision",
+        "owner": "grilling"
+      },
+      {
+        "prompt": "Survey the codebase for shallow modules",
+        "owner": "codebase-health"
+      },
+      {
+        "prompt": "Write a feature specification for team invitations",
+        "owner": "writing-spec"
+      }
+    ]
+  }
+}

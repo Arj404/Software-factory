@@ -1,0 +1,33 @@
+{
+  "skill_name": "observability-and-instrumentation",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Add structured logging, metrics, and OpenTelemetry tracing to this feature",
+        "top_k": 3
+      },
+      {
+        "prompt": "Instrument this service with RED/USE metrics and SLI/SLO alerts",
+        "top_k": 3
+      },
+      {
+        "prompt": "Add alerting and tracing so production behavior is diagnosable",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Prepare this launch with a staged rollout and rollback plan",
+        "owner": "shipping-and-launch"
+      },
+      {
+        "prompt": "Diagnose why this endpoint throws a 500 error",
+        "owner": "diagnosing-bugs"
+      },
+      {
+        "prompt": "Review this pull request before I merge",
+        "owner": "code-review"
+      }
+    ]
+  }
+}

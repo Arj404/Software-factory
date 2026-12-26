@@ -1,0 +1,33 @@
+{
+  "skill_name": "writing-plans",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Break this approved spec into multi-step implementation tasks before touching code",
+        "top_k": 3
+      },
+      {
+        "prompt": "Turn this spec into bite-sized tasks for an engineer",
+        "top_k": 3
+      },
+      {
+        "prompt": "Plan the multi-step implementation with which files to touch",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Write a feature specification for team invitations",
+        "owner": "writing-spec"
+      },
+      {
+        "prompt": "Implement this feature test-first",
+        "owner": "tdd"
+      },
+      {
+        "prompt": "Create the master specification plan and initial spec set",
+        "owner": "writing-spec-plan"
+      }
+    ]
+  }
+}

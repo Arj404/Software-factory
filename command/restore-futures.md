@@ -4,7 +4,7 @@ description: Audit recent feature work for optionality loss and propose behavior
 
 Run a **Futures vs Features** audit for: `$ARGUMENTS`
 
-- Load and follow `skills/restore-futures/SKILL.md`.
+- Load and follow the `restore-futures` skill.
 - Treat `$ARGUMENTS` as the audit scope (spec ID, task name, branch, or commit range). If it is empty or ambiguous, ask the user for scope with the `question` tool before inspecting the repository.
 - Read the relevant spec, plan, HLD/LLD, glossary, and recent changes. Use `Feature-vs-future-analysis.md` from `artifact/prompts/`, `~/.config/opencode/prompts/`, or the factory repository's `prompts/` directory as the report template when available.
 - Audit cohesion/coupling, duplication and missing abstractions, readability/human understanding, and testability/safety. Cite file paths and lines.

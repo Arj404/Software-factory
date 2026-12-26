@@ -1,0 +1,33 @@
+{
+  "skill_name": "writing-skills",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Create a new skill for this factory because guidance keeps getting ignored",
+        "top_k": 3
+      },
+      {
+        "prompt": "Edit this command file and fix a skill that keeps getting ignored",
+        "top_k": 3
+      },
+      {
+        "prompt": "Write a skill that agents stop rationalizing around",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Write a feature specification for team invitations",
+        "owner": "writing-spec"
+      },
+      {
+        "prompt": "Implement this feature test-first with TDD",
+        "owner": "tdd"
+      },
+      {
+        "prompt": "Run a retro on this session",
+        "owner": "retro"
+      }
+    ]
+  }
+}

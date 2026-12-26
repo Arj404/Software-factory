@@ -52,7 +52,7 @@ Record the reviewed source paths in `work.md` and disclose missing or unavailabl
 
 ## 2. Ask the Clarification Frontier
 
-Load `skills/grilling/SKILL.md` and follow its decision-tree, round-based process. Apply this workflow as a wayfinder-style frontier:
+Load the `grilling` skill and follow its decision-tree, round-based process. Apply this workflow as a wayfinder-style frontier:
 
 1. List the decisions that block the current stage: users and goals, scope boundaries, requirements, quality targets, constraints, architecture choices, contracts, data rules, and unresolved contradictions.
 2. Ask the entire **frontier** — the questions whose prerequisites are already settled — in one round. Do not ask questions that depend on unanswered prerequisites; keep those under **Open questions** in `work.md` until their prerequisites settle.
@@ -62,7 +62,7 @@ Load `skills/grilling/SKILL.md` and follow its decision-tree, round-based proces
 
 Facts come from the repository and tools; decisions belong to the user. Never answer a question for the user, and never convert an unanswered question into a fact. If a fact is missing and cannot be found, record it as an explicit assumption only after asking the user about the decision it affects.
 
-When the discussion settles a domain term, load `skills/domain-modeling/SKILL.md` and update `docs/glossary.md`; when it settles a hard-to-reverse, surprising trade-off, offer an ADR under `docs/adr/`. Keep the clarification record in `work.md` consistent with those updates.
+When the discussion settles a domain term, load the `domain-modeling` skill and update `docs/glossary.md`; when it settles a hard-to-reverse, surprising trade-off, offer an ADR under `docs/adr/`. Keep the clarification record in `work.md` consistent with those updates.
 
 ### Record Each Settled Round in `work.md`
 

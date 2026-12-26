@@ -21,6 +21,8 @@ Mark an item green only when you have evidence from the current commit: a comman
 - [ ] Security headers configured (CSP, HSTS, etc.)
 - [ ] Rate limiting on authentication endpoints
 - [ ] CORS restricted to specific origins, not wildcard
+- [ ] Security review run for the change (via `/security-audit`) or the change is recorded as not security-relevant
+- [ ] Repository threat model consulted (`docs/threat-model.md`) when one exists and its invariants hold
 
 ## Performance
 

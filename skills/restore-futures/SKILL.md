@@ -57,10 +57,10 @@ Write the report to `artifact/<spec_id>/futures-review.md` or, for an unassociat
 - **Definition of Rest State** — a checklist of refactorings to complete before the next feature.
 - **Recommendations** — whether to do a small cleanup now, schedule a broader refactor, or accept the risk.
 
-Use `skills/grilling/SKILL.md` for any decision that changes interfaces or scope. Keep assumptions and open questions explicit. Do not propose speculative abstractions unless at least two concrete call sites exist or the domain concept is already explicit in the glossary.
+Use the `grilling` skill for any decision that changes interfaces or scope. Keep assumptions and open questions explicit. Do not propose speculative abstractions unless at least two concrete call sites exist or the domain concept is already explicit in the glossary.
 
 ## 4. Handoff
 
-- Do not auto-apply the refactors. If the user wants them implemented, create/update a plan (using `skills/writing-plans/SKILL.md`) and run the relevant tests before and after.
+- Do not auto-apply the refactors. If the user wants them implemented, create/update a plan (using the `writing-plans` skill) and run the relevant tests before and after.
 - A behavior-preserving refactor must not change business behavior; isolate any required behavior change as a separate spec or task.
 - Record the outcome and any accepted risks in `work.md` when it exists.

@@ -1,0 +1,33 @@
+{
+  "skill_name": "triage",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Triage this external issue and reproduce or refute the report",
+        "top_k": 3
+      },
+      {
+        "prompt": "What needs attention in these new issues and PRs?",
+        "top_k": 3
+      },
+      {
+        "prompt": "Classify this issue and produce an agent-ready brief",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Route this raw requirement to a quickfix, slice, or spec",
+        "owner": "work-intake"
+      },
+      {
+        "prompt": "Review this pull request against our standards",
+        "owner": "code-review"
+      },
+      {
+        "prompt": "Diagnose why the build is failing",
+        "owner": "diagnosing-bugs"
+      }
+    ]
+  }
+}

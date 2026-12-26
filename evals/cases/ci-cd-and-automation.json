@@ -1,0 +1,33 @@
+{
+  "skill_name": "ci-cd-and-automation",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Set up a CI/CD pipeline with quality gates for our repo",
+        "top_k": 3
+      },
+      {
+        "prompt": "Add automated checks to the build and deployment pipeline",
+        "top_k": 3
+      },
+      {
+        "prompt": "Debug why the CI pipeline is failing",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Prepare this release for production with a staged rollout and rollback plan",
+        "owner": "shipping-and-launch"
+      },
+      {
+        "prompt": "Debug why the build is failing",
+        "owner": "diagnosing-bugs"
+      },
+      {
+        "prompt": "Write a feature specification for team invitations",
+        "owner": "writing-spec"
+      }
+    ]
+  }
+}

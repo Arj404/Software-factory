@@ -1,0 +1,33 @@
+{
+  "skill_name": "shipping-and-launch",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Prepare this release for production with a staged rollout and rollback plan",
+        "top_k": 3
+      },
+      {
+        "prompt": "Run the pre-launch checklist and draft the PR description",
+        "top_k": 3
+      },
+      {
+        "prompt": "Plan a staged rollout and error budget check for this launch",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Instrument this feature with logs and metrics",
+        "owner": "observability-and-instrumentation"
+      },
+      {
+        "prompt": "Review this branch against the spec for defects",
+        "owner": "code-review"
+      },
+      {
+        "prompt": "Debug why the build is failing",
+        "owner": "diagnosing-bugs"
+      }
+    ]
+  }
+}

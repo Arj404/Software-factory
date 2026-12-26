@@ -22,7 +22,7 @@ New spec documents default to `docs/specs/Spec-<NN>.md` for `SPEC-<NN>` IDs (e.g
 
 ## Requirement Intake
 
-When the user gives you a raw requirement rather than a spec type and ID, load and follow `skills/work-intake/SKILL.md` first. It is the same workflow as `/work <requirement>`: discover context, resolve gaps with [`skills/grilling/SKILL.md`](../skills/grilling/SKILL.md), record the intake in `artifact/task/<task-name>/intake.md`, classify the work as quickfix, standalone slice, or spec, and continue with the routed workflow. Do not write a spec for work the rubric classifies as a quickfix or standalone slice. Never skip the grilling shared-understanding confirmation or the formal approval gate.
+When the user gives you a raw requirement rather than a spec type and ID, load and follow the `work-intake` skill first. It is the same workflow as `/work <requirement>`: discover context, resolve gaps with the `grilling` skill, record the intake in `artifact/task/<task-name>/intake.md`, classify the work as quickfix, standalone slice, or spec, and continue with the routed workflow. Do not write a spec for work the rubric classifies as a quickfix or standalone slice. Never skip the grilling shared-understanding confirmation or the formal approval gate.
 
 ## Workflow
 
@@ -85,11 +85,11 @@ After gathering requirements, evaluate whether the user's input describes a **si
 
 Produce **exactly one** spec document per selected feature outcome, bugfix, or spike. New specs default to `docs/specs/Spec-<NN>.md` (or `docs/specs/<spec_id>.md` for other IDs); honor a one-time explicit output location and give the saved path to the user and downstream workflow.
 
-Load and follow [`skills/writing-spec/SKILL.md`](../skills/writing-spec/SKILL.md) for discovery inputs, the selected type's template, source traceability, and completeness review. The skill is the single source of truth for spec content; do not maintain a competing copy of its templates in this prompt. Start each spec with `status: draft`, empty approval fields, and an initial changelog entry. Do not set approval metadata before Step 7.
+Load and follow the `writing-spec` skill for discovery inputs, the selected type's template, source traceability, and completeness review. The skill is the single source of truth for spec content; do not maintain a competing copy of its templates in this prompt. Start each spec with `status: draft`, empty approval fields, and an initial changelog entry. Do not set approval metadata before Step 7.
 
 ### 6. Grill the Initial Draft
 
-Immediately after writing each initial spec draft, load and follow [`skills/grilling/SKILL.md`](../skills/grilling/SKILL.md). Grilling supplements requirements discovery and does not replace formal approval.
+Immediately after writing each initial spec draft, load and follow the `grilling` skill. Grilling supplements requirements discovery and does not replace formal approval.
 
 - Examine the current draft and known requirements for unresolved decisions that could affect scope, requirements, or acceptance. Do not grill cosmetic wording choices or ask about decisions already settled without a new reason.
 - Follow the skill's decision-tree and round-based process: ask the full currently answerable frontier in each round, include a recommended answer for each decision, and defer questions that depend on answers not yet received.

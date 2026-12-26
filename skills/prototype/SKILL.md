@@ -56,7 +56,7 @@ A prototype is not done until its answer is captured. Do this before the session
 1. **Record the answer, not just the artifact.** Write the question, verdict, chosen option or merged design, date, and what was validated into the canonical owner:
    - the spec (`docs/specs/Spec-<NN>.md`) or slice when the question came from one;
    - the HLD/LLD or requirements catalog when the decision changes architecture or behavior;
-   - `docs/glossary.md` for settled domain vocabulary, and an ADR via `skills/domain-modeling/SKILL.md` when the decision meets its three ADR criteria;
+   - `docs/glossary.md` for settled domain vocabulary, and an ADR via the `domain-modeling` skill when the decision meets its three ADR criteria;
    - `work.md` and/or `artifact/<spec_id>/worklog.md` for the record of what was tried.
 2. **Lift the validated outcome into real code.** The logic module becomes the real module; the winning UI variant is folded into the real component, with losing variants and the switcher removed from the main branch. Rewrite to production standards; do not promote prototype code directly.
 3. **Keep the prototype as a primary source, off main.** Commit it to a throwaway branch or keep it under `artifact/<spec_id>/prototype/` (or the task's artifact directory) and leave a pointer from `work.md` or the canonical doc. Never leave the prototype shell on the main branch where it rots.

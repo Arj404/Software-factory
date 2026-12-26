@@ -19,6 +19,7 @@ Inspect relevant project context and existing behavior before drafting:
 - Inspect each existing configured documentation root and relevant configured source root. Search for functionality related to the request rather than assuming it is new.
 - Review canonical spec files under `docs/specs/` (`Spec-<NN>.md` and the master `Spec-plan.md`) and legacy `.copilot/spec/<spec_id>.md` files to identify overlap, dependencies, and prior decisions. Deduplicate by spec ID and use the canonical spec when both exist.
 - Review `docs/glossary.md` and `docs/adr/` when present for canonical terminology and settled decisions.
+- When `docs/threat-model.md` exists, treat its surfaces, invariants, and `Wanted`/`Not wanted` entries as inputs and cross-check the spec against them. When the spec adds or changes a trust boundary and no threat model exists, record that as an open question and suggest `/threat-model`.
 - Review applicable project and shared standards under `instructions/` and configured documentation roots. Treat them as evidence or constraints only when they apply to the requested outcome; do not invent additional requirements from unrelated guidance.
 
 Record material sources in the spec's **Existing References** section. For each source that informs a requirement, include its path and the requirement or decision it supports. Identify the user's request as a source where appropriate.
@@ -118,4 +119,4 @@ Before presenting the draft to the user, check it against the selected type and 
 6. **Workflow integrity:** This skill has not replaced or merged the Product agent's grilling/shared-understanding step with formal spec approval. Revisions and formal approval are recorded in the changelog by the Product workflow.
 7. **Blast-radius coverage:** Code, data, interfaces, tests, docs, and release impact are addressed where relevant, with unsupported or unknown edges marked `unverified`.
 
-Fix gaps in the draft before handing it back to the Product workflow. The Product agent then runs the existing `skills/grilling/SKILL.md` process and, only after shared understanding is confirmed, asks for formal approval.
+Fix gaps in the draft before handing it back to the Product workflow. The Product agent then runs the existing the `grilling` skill process and, only after shared understanding is confirmed, asks for formal approval.

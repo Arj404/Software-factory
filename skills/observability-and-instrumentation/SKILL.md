@@ -1,6 +1,6 @@
 ---
 name: observability-and-instrumentation
-description: Instrument features so production behavior is visible and diagnosable with structured logs, RED/USE metrics, OpenTelemetry traces, and SLI/SLO-based alerts. Use when adding logging, metrics, tracing, or alerting, or when shipping a feature that needs production evidence. Not for debugging a live failure (use skills/diagnosing-bugs/SKILL.md) and not for launch checklists or rollback triggers (use skills/shipping-and-launch/SKILL.md).
+description: Instrument features so production behavior is visible and diagnosable with structured logs, RED/USE metrics, OpenTelemetry traces, and SLI/SLO-based alerts. Use when adding logging, metrics, tracing, or alerting, or when shipping a feature that needs production evidence. Not for debugging a live failure (use the `diagnosing-bugs` skill) and not for launch checklists or rollback triggers (use the `shipping-and-launch` skill).
 ---
 
 # Observability and Instrumentation
@@ -21,8 +21,8 @@ Announce at the start: "I'm using the observability-and-instrumentation skill to
 
 **Not for:**
 
-- Diagnosing a failure happening right now. Load and follow `skills/diagnosing-bugs/SKILL.md`; observability is what makes that faster next time.
-- Launch-day monitoring checklists, rollout thresholds, and rollback triggers. Use `skills/shipping-and-launch/SKILL.md`.
+- Diagnosing a failure happening right now. Load and follow the `diagnosing-bugs` skill; observability is what makes that faster next time.
+- Launch-day monitoring checklists, rollout thresholds, and rollback triggers. Use the `shipping-and-launch` skill.
 - Optimizing measured slowness without a diagnosis. First find the cause.
 
 ## 1. Define "Working" Before Instrumenting
@@ -93,7 +93,7 @@ Follow the OpenTelemetry and W3C Trace Context rules in `instructions/observabil
 
 ## 6. SLIs, SLOs, and Alerting
 
-Use the SLI definitions and burn-rate alerting rule in `instructions/observability.instructions.md`. For each user-facing capability, pick the SLI, state the SLO target and window, and treat the gap as the error budget (used by `skills/shipping-and-launch/SKILL.md`).
+Use the SLI definitions and burn-rate alerting rule in `instructions/observability.instructions.md`. For each user-facing capability, pick the SLI, state the SLO target and window, and treat the gap as the error budget (used by the `shipping-and-launch` skill).
 
 Alert on **symptoms users feel**, not on causes:
 

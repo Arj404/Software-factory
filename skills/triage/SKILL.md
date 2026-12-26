@@ -1,6 +1,6 @@
 ---
 name: triage
-description: Use when triaging an external issue or pull request, asking what needs attention, reproducing or refuting a report, classifying it, or producing an agent-ready brief. Not for turning raw greenfield requirements into a route (use skills/work-intake/SKILL.md) or reviewing a finished change (use skills/code-review/SKILL.md).
+description: Use when triaging an external issue or pull request, asking what needs attention, reproducing or refuting a report, classifying it, or producing an agent-ready brief. Not for turning raw greenfield requirements into a route (use the `work-intake` skill) or reviewing a finished change (use the `code-review` skill).
 ---
 
 # Triage
@@ -54,7 +54,7 @@ Tag each line `[PR]` or `[issue]`. With a real tracker, discovery surfaces only 
    - **Prior rejection**: read the out-of-scope knowledge base and surface any matching concept.
 2. **Recommend.** State your category and state recommendation with reasoning and a brief codebase summary, including whether the request is already implemented. Wait for direction.
 3. **Verify the claim (reproduce or refute).** Before any grilling, check that the claim holds. For a bug, reproduce from the reporter's steps. For a PR, confirm the diff does what it claims: read it, check it out, and run relevant tests or commands where safe. Report confirmed (with code path), failed, or insufficient detail (a strong `needs-info` signal). A confirmed verification makes a stronger brief.
-4. **Grill if needed.** When the request needs fleshing out, follow `skills/grilling/SKILL.md` and `skills/domain-modeling/SKILL.md`: one round of questions at a time with recommended answers, updating `docs/glossary.md` and ADRs inline as decisions land.
+4. **Grill if needed.** When the request needs fleshing out, follow the `grilling` skill and the `domain-modeling` skill: one round of questions at a time with recommended answers, updating `docs/glossary.md` and ADRs inline as decisions land.
 5. **Apply the outcome.** Write the result into the local item file or post it to the tracker:
    - `ready-for-agent`: write an **Agent Brief** (below).
    - `ready-for-human`: same structure, plus a note on why it cannot be delegated (judgment calls, external access, design decisions, manual testing).

@@ -8,6 +8,8 @@
 //   - routing collisions between skill descriptions
 //   - command routing cases against command/*.md descriptions, plus command
 //     frontmatter validation (description present, agent resolves)
+//   - pressure cases (`kind: "pressure"`) against live SKILL.md text: each
+//     check requires and/or forbids terms in a named skill's SKILL.md
 //   - schema and coverage warnings
 //
 // Usage: node scripts/evals/run-evals.mjs [--min-rank1 <pct>]
@@ -340,6 +342,55 @@ function main() {
           }
         }
       }
+      continue;
+    }
+
+    if (d.kind === 'pressure') {
+      const checks = Array.isArray(d.checks) ? d.checks : [];
+      if (checks.length === 0) {
+        console.log(`  ✗  evals/cases/${c.file}: no pressure checks defined`);
+        errors++;
+        continue;
+      }
+      for (const check of checks) {
+        const skill = check.skill;
+        if (typeof skill !== 'string' || !skillNames.has(skill)) {
+          console.log(`  ✗  pressure: unknown skill "${skill ?? '(missing)'}"`);
+          errors++;
+          continue;
+        }
+        const text = fs.readFileSync(path.join(SKILLS_DIR, skill, 'SKILL.md'), 'utf8').toLowerCase();
+        const require = Array.isArray(check.require) ? check.require : [];
+        const forbid = Array.isArray(check.forbid) ? check.forbid : [];
+        if (require.length === 0 && forbid.length === 0) {
+          console.log(`  ✗  pressure: ${skill}: check has neither require nor forbid terms`);
+          errors++;
+          continue;
+        }
+        const why = check.why ? ` (${check.why})` : '';
+        let ok = true;
+        for (const term of require) {
+          if (!text.includes(String(term).toLowerCase())) {
+            console.log(`  ✗  pressure: ${skill}: missing required term "${term}"${why}`);
+            errors++;
+            ok = false;
+          }
+        }
+        for (const term of forbid) {
+          if (text.includes(String(term).toLowerCase())) {
+            console.log(`  ✗  pressure: ${skill}: forbidden term "${term}" present${why}`);
+            errors++;
+            ok = false;
+          }
+        }
+        if (ok) passed++;
+      }
+      continue;
+    }
+
+    if (d.kind) {
+      console.log(`  ✗  evals/cases/${c.file}: unknown case kind "${d.kind}"`);
+      errors++;
       continue;
     }
 

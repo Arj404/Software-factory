@@ -32,18 +32,18 @@ If no source reference is given and no spec exists, STOP and ask the user for th
 
 ## Stage 1 — Spec (only if spec missing or still `draft` without approval)
 
-**Standalone slice:** when the ID is `SLICE-<NN>`, Stage 1 does not create a spec. Use the existing slice document as the upstream artifact: in gated mode require `status: approved` (or run its approval gate per `skills/writing-slice/SKILL.md`); in `--auto` mode record auto-approval in the slice document header when it is still `draft`. Then continue to Stage 2 with the slice document in place of the spec.
+**Standalone slice:** when the ID is `SLICE-<NN>`, Stage 1 does not create a spec. Use the existing slice document as the upstream artifact: in gated mode require `status: approved` (or run its approval gate per the `writing-slice` skill); in `--auto` mode record auto-approval in the slice document header when it is still `draft`. Then continue to Stage 2 with the slice document in place of the spec.
 
-**Spec IDs:** load and follow `skills/writing-spec/SKILL.md` as the single source of truth for discovery inputs, template, and completeness review:
+**Spec IDs:** load and follow the `writing-spec` skill as the single source of truth for discovery inputs, template, and completeness review:
 
 - Discover context: `artifact/context/overview.md`, `artifact/context/paths.md`, project-root `/docs`, and the supplied source reference (read the referenced slice plan / ticket and extract exactly that slice's requirements — not the whole epic).
 - Write the spec to `docs/specs/Spec-<NN>.md` with `status: draft`.
-- In **gated mode**: grill per `skills/grilling/SKILL.md`, then run the formal approval gate. Do not proceed without approval.
+- In **gated mode**: grill per the `grilling` skill, then run the formal approval gate. Do not proceed without approval.
 - In **`--auto` mode**: do NOT grill the user. Instead, resolve open questions from the source reference and project context where possible; for anything genuinely unresolvable, document it as an explicit assumption in the spec's Assumptions section (never invent business requirements). Then set approval metadata as described under Mode Semantics.
 
 ## Stage 2 — Implementation Plan
 
-Announce: "I'm using the writing-plans skill to create the implementation plan." Load and follow `skills/writing-plans/SKILL.md`:
+Announce: "I'm using the writing-plans skill to create the implementation plan." Load and follow the `writing-plans` skill:
 
 - Plan location: `artifact/<spec_id>/plan.md`, or `artifact/<spec_id>/plan-<slice-or-ticket-ref>.md` when the user supplied a slice/ticket reference (matching the existing `plan-slice-XXX-XX.md` convention). For a standalone slice, use `artifact/SLICE-<NN>/plan.md`.
 - Research the codebase first (read-only) before writing tasks. Tasks must be bite-sized, independently testable, with exact file paths, test steps, and commit points.
@@ -55,7 +55,7 @@ Announce: "I'm using the writing-plans skill to create the implementation plan."
 For each task in the plan, in order:
 
 1. **Task checkpoint:** state which task you are starting and what its deliverable is.
-2. **Implement** the task per the plan, following existing project patterns, the shared coding/testing/security standards, and `skills/tdd/SKILL.md`. Write the failing test first and then the smallest implementation that passes it.
+2. **Implement** the task per the plan, following existing project patterns, the shared coding/testing/security standards, and the `tdd` skill. Write the failing test first and then the smallest implementation that passes it.
 3. **Verify:** run the relevant test suite and linters for touched files. All must pass before moving on.
 4. **Commit** atomically with a conventional message (`feat:`, `fix:`, `refactor:`) referencing the task.
 5. **Record progress:** mark the task complete in the plan file (checkbox) and append a dated entry to `artifact/<spec_id>/worklog.md` (files changed, tests, status, deviations).

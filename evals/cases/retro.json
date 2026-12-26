@@ -1,0 +1,33 @@
+{
+  "skill_name": "retro",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Run a retro on this session and turn recurring friction into better skills",
+        "top_k": 3
+      },
+      {
+        "prompt": "Retrospect on the failed gate and improve our instructions and checks",
+        "top_k": 3
+      },
+      {
+        "prompt": "After this session, capture improvements to the factory",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Review this branch against our standards and the spec",
+        "owner": "code-review"
+      },
+      {
+        "prompt": "Write a new skill for our factory",
+        "owner": "writing-skills"
+      },
+      {
+        "prompt": "Write a feature specification for team invitations",
+        "owner": "writing-spec"
+      }
+    ]
+  }
+}

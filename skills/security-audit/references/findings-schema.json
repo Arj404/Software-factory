@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Security Findings Report",
+  "description": "Schema for a security review findings report.",
+  "type": "object",
+  "properties": {
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "title",
+          "severity",
+          "confidence",
+          "file",
+          "attacker",
+          "path",
+          "missing_control",
+          "impact",
+          "fix"
+        ],
+        "properties": {
+          "title": { "type": "string", "minLength": 1 },
+          "severity": {
+            "enum": ["critical", "high", "medium", "low", "informational"]
+          },
+          "confidence": {
+            "enum": ["high", "medium", "low"]
+          },
+          "category": { "type": "string" },
+          "cwe": { "type": "string" },
+          "file": { "type": "string", "minLength": 1 },
+          "line": { "type": "integer", "minimum": 1 },
+          "attacker": { "type": "string", "minLength": 1 },
+          "path": { "type": "string", "minLength": 1 },
+          "missing_control": { "type": "string", "minLength": 1 },
+          "impact": { "type": "string", "minLength": 1 },
+          "fix": { "type": "string", "minLength": 1 },
+          "tracked": { "type": "boolean" },
+          "holds_if": { "type": "string" },
+          "threat_model_refs": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "verdicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "verdict", "severity", "reason", "evidence"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "verdict": {
+            "enum": ["confirmed", "refuted", "unclear"]
+          },
+          "severity": {
+            "enum": ["critical", "high", "medium", "low", "informational"]
+          },
+          "reason": { "type": "string", "minLength": 1 },
+          "evidence": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "known": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "notes": { "type": "string" }
+  },
+  "anyOf": [
+    { "required": ["findings"] },
+    { "required": ["verdicts"] }
+  ]
+}

@@ -145,7 +145,7 @@ If any check fails, fix the document once; if it still fails, stop and report. T
 
 ### 2e. Implementation plan (writing-plans skill)
 
-Announce: "I'm using the writing-plans skill to create the implementation plan." Load and follow `~/.config/opencode/skills/writing-plans/SKILL.md`: file-structure mapping under `{{FRONTEND_REPO_PATH}}`, bite-sized tasks with exact file paths/test steps, Review Focus section, and self-review checklist. Save to `{{IMPLEMENTATION_PLAN_PATH}}`.
+Announce: "I'm using the writing-plans skill to create the implementation plan." Load and follow the `writing-plans` skill: file-structure mapping under `{{FRONTEND_REPO_PATH}}`, bite-sized tasks with exact file paths/test steps, Review Focus section, and self-review checklist. Save to `{{IMPLEMENTATION_PLAN_PATH}}`.
 
 **First-run scaffold:** if `frontend/package.json` does not exist, this first plan MUST include the scaffold as explicit tasks: Expo + TypeScript app, app identity from the HLD (iOS bundle ID, Android application ID, URL scheme, universal links), ESLint/Prettier/Jest, `tsc --noEmit` gate, and the `src/` skeleton (app, navigation, components, presentation, application, domain, infrastructure, features). Do not copy legacy source from `{{LEGACY_UI_PATH}}`; configuration and assets only, and never modify the legacy repository.
 

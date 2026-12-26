@@ -1,13 +1,13 @@
 ---
 name: codebase-health
-description: Use when surveying a codebase for shallow modules and deepening opportunities, deciding where a seam belongs, or finding refactors that improve testability or navigability (especially when the codebase feels harder to change than it should). Not for defining domain terms or ADRs (use skills/domain-modeling/SKILL.md), and not for auditing recent feature work for optionality erosion (use skills/restore-futures/SKILL.md).
+description: Use when surveying a codebase for shallow modules and deepening opportunities, deciding where a seam belongs, or finding refactors that improve testability or navigability (especially when the codebase feels harder to change than it should). Not for defining domain terms or ADRs (use the `domain-modeling` skill), and not for auditing recent feature work for optionality erosion (use the `restore-futures` skill).
 ---
 
 # Codebase Health
 
 Surface architectural friction and propose **deepening opportunities**: refactors that turn shallow modules into deep ones. The aim is leverage for callers, locality for maintainers, and testability through clean seams.
 
-This skill owns the architecture vocabulary and survey process. Domain language belongs to `skills/domain-modeling/SKILL.md` and `docs/glossary.md`; a behavior-preserving audit of recent feature work belongs to `skills/restore-futures/SKILL.md`. Do not duplicate either.
+This skill owns the architecture vocabulary and survey process. Domain language belongs to the `domain-modeling` skill and `docs/glossary.md`; a behavior-preserving audit of recent feature work belongs to the `restore-futures` skill. Do not duplicate either.
 
 ## Deep-Module Vocabulary
 
@@ -80,9 +80,9 @@ End with **Top recommendation**: which candidate to tackle first and why. Use `d
 
 Do not propose interfaces during the survey. Ask the user which candidate to explore, then:
 
-- **Grill the chosen candidate.** Follow `skills/grilling/SKILL.md` and `skills/domain-modeling/SKILL.md`: constraints, dependencies, seam placement, what sits behind the seam, which tests survive. Update `docs/glossary.md` inline when a term settles; offer an ADR only under the three criteria in domain-modeling.
+- **Grill the chosen candidate.** Follow the `grilling` skill and the `domain-modeling` skill: constraints, dependencies, seam placement, what sits behind the seam, which tests survive. Update `docs/glossary.md` inline when a term settles; offer an ADR only under the three criteria in domain-modeling.
 - **Design it twice when alternatives matter.** Spawn 3+ fresh-context subagents with `subagent`, each given a different constraint (minimize interface, maximize flexibility, optimize the common caller, ports-and-adapters for cross-seam dependencies). Each returns interface, usage example, what the implementation hides, dependency strategy, and trade-offs. Compare on depth, locality, and seam placement, then recommend one design or a hybrid. Do not present a menu without a recommendation.
-- **Hand off behavior-preserving cleanup.** If the candidate is largely a behavior-preserving refactor of recent feature work, send it through `skills/restore-futures/SKILL.md` for the audit report and prioritized plan. Use `skills/writing-plans/SKILL.md` when the user wants the refactor implemented. Do not auto-apply refactors.
+- **Hand off behavior-preserving cleanup.** If the candidate is largely a behavior-preserving refactor of recent feature work, send it through the `restore-futures` skill for the audit report and prioritized plan. Use the `writing-plans` skill when the user wants the refactor implemented. Do not auto-apply refactors.
 - **Record the outcome** in `work.md` and link the report.
 
 ## Anti-Patterns

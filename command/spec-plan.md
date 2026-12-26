@@ -5,7 +5,7 @@ description: Create the master specification plan and initial spec set from appr
 Create or update the specification plan for: `$ARGUMENTS`
 
 - A successful path is: approved `/requirements` → approved `/hld` → approved `/lld` → `/spec-plan`. If any upstream document is missing or not approved, stop and tell the user which command to run.
-- Load and follow `skills/writing-spec-plan/SKILL.md` and `skills/grilling/SKILL.md`.
+- Load and follow the `writing-spec-plan` skill and the `grilling` skill.
 - Require `docs/requirements/requirements-catalog.md`, `docs/architecture/high-level-design.md`, and `docs/architecture/low-level-design.md` to exist and be approved.
 - Read `work.md`, `docs/glossary.md`, and `docs/adr/` when present. Do not invent absent inputs; state the gap if it affects the plan.
 - Ask the frontier questions for any scope, dependency, ownership, or requirement ambiguity before writing the plan. Record settled answers and decisions in repository-root `work.md`.

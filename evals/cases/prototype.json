@@ -1,0 +1,33 @@
+{
+  "skill_name": "prototype",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Build a throwaway spike to sanity-check this state model",
+        "top_k": 3
+      },
+      {
+        "prompt": "Prototype two UI directions to compare them before committing",
+        "top_k": 3
+      },
+      {
+        "prompt": "Explore this behavior with a quick prototype",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Implement this feature test-first with TDD",
+        "owner": "tdd"
+      },
+      {
+        "prompt": "Write a feature specification for team invitations",
+        "owner": "writing-spec"
+      },
+      {
+        "prompt": "Diagnose the bug and build a reproduction",
+        "owner": "diagnosing-bugs"
+      }
+    ]
+  }
+}

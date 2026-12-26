@@ -33,7 +33,7 @@ Follow the user's task, all higher-priority instructions, and all applicable pro
 
 ## Requirement Intake
 
-When the user gives you a raw requirement to work on, load and follow `skills/work-intake/SKILL.md`. It is the same workflow as `/work <requirement>`: discover context, resolve gaps with `skills/grilling/SKILL.md`, record the intake, classify the work as quickfix, standalone slice, or spec, and follow the routed skill (`writing-slice` or `writing-spec`). Do not skip the grilling shared-understanding confirmation or the formal approval gate. If the routed work needs a specialist agent that is `mode: primary`, tell the user which command to run instead of delegating.
+When the user gives you a raw requirement to work on, load and follow the `work-intake` skill. It is the same workflow as `/work <requirement>`: discover context, resolve gaps with the `grilling` skill, record the intake, classify the work as quickfix, standalone slice, or spec, and follow the routed skill (`writing-slice` or `writing-spec`). Do not skip the grilling shared-understanding confirmation or the formal approval gate. If the routed work needs a specialist agent that is `mode: primary`, tell the user which command to run instead of delegating.
 
 ## Workflow
 

@@ -74,7 +74,7 @@ Each step names the command or observation that proves it is done. Never bundle 
 ```markdown
 # [Feature Name] Implementation Plan
 
-> **For agentic workers:** Implement task-by-task with `skills/tdd/SKILL.md` via `/tdd` or `/code`. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** Implement task-by-task with the `tdd` skill via `/tdd` or `/code`. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** [One sentence describing what this builds]
 
@@ -202,7 +202,7 @@ them to review the plan and choose an execution method before implementation.
 
 **"Plan complete and saved to `<actual-plan-path>`. Please review the plan. Which execution approach would you prefer?**
 
-- **Test-first implementation** - A fresh subagent or this session implements one task at a time with `skills/tdd/SKILL.md` (via `/tdd` or `/code`), writing the failing test before the implementation. Most thorough; each task is verified before the next starts.
+- **Test-first implementation** - A fresh subagent or this session implements one task at a time with the `tdd` skill (via `/tdd` or `/code`), writing the failing test before the implementation. Most thorough; each task is verified before the next starts.
 - **Full pipeline** - Run `/pipeline` to implement every task in order, or `/deliver` for auto mode with the factory's gates. Cheapest and fastest; the plan carries the design.
 
 **For this plan I recommend <one of the two>, because <one sentence from the plan: how much the tasks depend on each other's interfaces, how many there are, what a shipped mistake would cost>. Does the plan capture what you want, and which approach should we use?"**
@@ -212,7 +212,7 @@ them to review the plan and choose an execution method before implementation.
 **"Plan complete and saved to `<actual-plan-path>`. Please review the plan. Does it capture what you want?"**
 
 **If test-first implementation is chosen:**
-- **REQUIRED SKILL:** Load and follow `skills/tdd/SKILL.md` via `/tdd <spec_id>` or `/code <spec_id>`.
+- **REQUIRED SKILL:** Load and follow the `tdd` skill via `/tdd <spec_id>` or `/code <spec_id>`.
 
 **If the full pipeline is chosen:**
 - **REQUIRED COMMAND:** Run `/pipeline <spec_id>`, or `/deliver <spec_id>` for auto mode.

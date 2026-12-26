@@ -1,0 +1,33 @@
+{
+  "skill_name": "codebase-health",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Survey the codebase for shallow modules and deepening opportunities",
+        "top_k": 3
+      },
+      {
+        "prompt": "Find refactors that improve testability and navigability",
+        "top_k": 3
+      },
+      {
+        "prompt": "Where should this seam belong? The codebase feels hard to change",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Define domain terms in the glossary and write an ADR",
+        "owner": "domain-modeling"
+      },
+      {
+        "prompt": "Audit recent feature work for optionality erosion",
+        "owner": "restore-futures"
+      },
+      {
+        "prompt": "Review this branch against our standards and the spec",
+        "owner": "code-review"
+      }
+    ]
+  }
+}

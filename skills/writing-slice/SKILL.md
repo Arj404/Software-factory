@@ -5,7 +5,7 @@ description: Use when creating or revising a standalone vertical slice from a ra
 
 # Writing Standalone Slices
 
-Use this skill to author a vertical slice document directly from a settled requirement when the work is too small for a spec and too large for `/quickfix`. It is the single source of truth for standalone slice content. It does not replace the intake classification (`skills/work-intake/SKILL.md`), the grilling process (`skills/grilling/SKILL.md`), or the formal approval gate.
+Use this skill to author a vertical slice document directly from a settled requirement when the work is too small for a spec and too large for `/quickfix`. It is the single source of truth for standalone slice content. It does not replace the intake classification (the `work-intake` skill), the grilling process (the `grilling` skill), or the formal approval gate.
 
 This skill complements `prompts/Slice-creation.md`, which creates a slice **inside** an approved spec's slice plan and requires a parent spec and slice plan. A standalone slice has neither, so the bindings below replace those inputs with the requirement and the repository evidence.
 

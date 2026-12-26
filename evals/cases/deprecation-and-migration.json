@@ -1,0 +1,33 @@
+{
+  "skill_name": "deprecation-and-migration",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Plan the deprecation and migration of our old v1 API",
+        "top_k": 3
+      },
+      {
+        "prompt": "Sunset a legacy feature with expand/contract and zombie-code cleanup",
+        "top_k": 3
+      },
+      {
+        "prompt": "Plan a database schema migration replacing the old column",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Write a feature specification for team invitations",
+        "owner": "writing-spec"
+      },
+      {
+        "prompt": "Diagnose why this endpoint throws a 500 error",
+        "owner": "diagnosing-bugs"
+      },
+      {
+        "prompt": "Implement this behavior test-first with red-green-refactor",
+        "owner": "tdd"
+      }
+    ]
+  }
+}

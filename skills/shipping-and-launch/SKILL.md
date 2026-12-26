@@ -1,6 +1,6 @@
 ---
 name: shipping-and-launch
-description: Prepare a feature or release for production with a pre-launch checklist, staged rollout, rollback plan, error budget check, and a review-ready PR description. Use when preparing a launch, drafting a PR, planning a rollout, or opening a pull request. Not for implementing the change, reviewing code quality (use skills/code-review/SKILL.md), or instrumenting telemetry (use skills/observability-and-instrumentation/SKILL.md).
+description: Prepare a feature or release for production with a pre-launch checklist, staged rollout, rollback plan, error budget check, and a review-ready PR description. Use when preparing a launch, drafting a PR, planning a rollout, or opening a pull request. Not for implementing the change, reviewing code quality (use the `code-review` skill), or instrumenting telemetry (use the `observability-and-instrumentation` skill).
 ---
 
 # Shipping and Launch
@@ -19,8 +19,8 @@ Announce at the start: "I'm using the shipping-and-launch skill to prepare this 
 **Not for:**
 
 - Implementing the change or fixing red tests. Finish delivery first.
-- Reviewing code quality or spec conformance. Load and follow `skills/code-review/SKILL.md`.
-- Adding telemetry. Load and follow `skills/observability-and-instrumentation/SKILL.md`.
+- Reviewing code quality or spec conformance. Load and follow the `code-review` skill.
+- Adding telemetry. Load and follow the `observability-and-instrumentation` skill.
 - Merging the PR. A human merges it.
 
 ## Approval Gate Before Remote Actions
@@ -96,7 +96,7 @@ Every deployment needs a rollback plan before it happens. Put a short version in
 - <flag, redeploy, and database estimates>
 ```
 
-For schema changes, follow the expand/contract rules in `skills/deprecation-and-migration/SKILL.md`. Never ship an irreversible data change without a tested down path and a backup.
+For schema changes, follow the expand/contract rules in the `deprecation-and-migration` skill. Never ship an irreversible data change without a tested down path and a backup.
 
 ## 4. Check the Error Budget
 

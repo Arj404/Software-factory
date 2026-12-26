@@ -7,7 +7,7 @@ description: Use when a non-trivial decision, confident claim, or risky change n
 
 A confident answer is not a correct one. Long sessions quietly turn assumptions into "facts". Doubt-driven development spawns a fresh-context reviewer biased to **disprove**, not approve, before a non-trivial decision stands.
 
-This is not a replacement for `skills/code-review/SKILL.md`: code-review is a post-hoc verdict on a finished branch along Standards and Spec axes. This skill is an in-flight check on one decision while course-correction is still cheap. Use both.
+This is not a replacement for the `code-review` skill: code-review is a post-hoc verdict on a finished branch along Standards and Spec axes. This skill is an in-flight check on one decision while course-correction is still cheap. Use both.
 
 ## When to Invoke
 
@@ -120,7 +120,7 @@ Do not record noise or unanswered questions as settled decisions.
 
 ## Fit With the Review Gate
 
-Doubt-driven happens before and during implementation; the review gate (`skills/code-review/SKILL.md`) happens once the change is complete. A cycle with unresolved actionable findings blocks handoff to review or merge until the fix lands or the user explicitly accepts the trade-off. When review returns a finding, fix it, then re-run doubt on the fix if the change is non-trivial. A failing test from `skills/tdd/SKILL.md` is a concrete disproof for behavioral claims; if TDD already produced a red test that disproves the claim, you may cite it in place of a challenger for that claim.
+Doubt-driven happens before and during implementation; the review gate (the `code-review` skill) happens once the change is complete. A cycle with unresolved actionable findings blocks handoff to review or merge until the fix lands or the user explicitly accepts the trade-off. When review returns a finding, fix it, then re-run doubt on the fix if the change is non-trivial. A failing test from the `tdd` skill is a concrete disproof for behavioral claims; if TDD already produced a red test that disproves the claim, you may cite it in place of a challenger for that claim.
 
 ## Rationalization Table
 

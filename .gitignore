@@ -22,6 +22,8 @@ tmp/
 
 other/
 blogs/
+docs/
+artifact/
 
 # Dependencies and build output
 node_modules/

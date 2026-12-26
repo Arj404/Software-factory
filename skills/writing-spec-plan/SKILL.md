@@ -35,7 +35,7 @@ If an upstream document is missing or not approved, stop and tell the user the e
    - `{{DOMAIN_DICTIONARY_PATH}}` → `docs/glossary.md` when present, otherwise the legacy `docs/ubiquitous-language-dictionary.md` when present
    - `{{SPEC_PLAN_OUTPUT_PATH}}` → `docs/specs/Spec-plan.md`
    - `{{SPEC_DOCUMENTS_OUTPUT_DIR}}` → `docs/specs/`
-2. Build the question frontier from gaps, ambiguities, and contradictions in the inputs and decisions that materially affect spec boundaries. Use `skills/grilling/SKILL.md`: ask the full answerable frontier in rounds with recommended answers, wait for the user, and record the settled questions, answers, decisions, assumptions, and remaining open questions in repository-root `work.md` before writing final documents.
+2. Build the question frontier from gaps, ambiguities, and contradictions in the inputs and decisions that materially affect spec boundaries. Use the `grilling` skill: ask the full answerable frontier in rounds with recommended answers, wait for the user, and record the settled questions, answers, decisions, assumptions, and remaining open questions in repository-root `work.md` before writing final documents.
 3. Follow the template's four-phase planning process, rules, coverage reconciliation, and output structure. Do not omit the traceability, ownership, risk, or verification sections.
 4. Write the master plan to `docs/specs/Spec-plan.md` and each individual specification to `docs/specs/Spec-<NN>.md`. Set each document's frontmatter `status: draft`. Keep IDs stable.
 5. Run the template's completeness checks before presenting:

@@ -15,7 +15,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SCAN_DIRS = ['skills', 'command', 'agent', 'instructions'];
+const SCAN_DIRS = ['skills', 'command', 'agent', 'instructions', 'prompts'];
 const REPO_PATH_ROOTS = ['skills', 'command', 'agent', 'instructions', 'prompts'];
 
 function walkMarkdown(dir) {

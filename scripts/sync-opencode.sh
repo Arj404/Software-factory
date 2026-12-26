@@ -45,7 +45,7 @@ sync_dir() {
     exit 1
   fi
 
-  mkdir -p "$dst"
+  if (( ! DRY_RUN )); then mkdir -p "$dst"; fi
   printf '%s -> %s\n' "$1/" "$2/"
   rsync "${RSYNC_FLAGS[@]}" "$src/" "$dst/"
 }

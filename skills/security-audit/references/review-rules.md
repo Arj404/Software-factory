@@ -123,6 +123,8 @@ Write one or two sentences per text field. Report each root cause once. `file` a
 
 `findings` is empty when the change is safe. Leave `threat_model_conflict` out when there is no conflict; leave `known` out when the input lists no earlier findings.
 
+When a findings JSON report is written to the artifact path, run `node scripts/validate-security-findings.mjs --file <path>` and fix violations before presenting.
+
 ## Threat-Model Conflict Rule
 
 Name `threat_model_conflict` only for the two exceptions: the code clearly contradicts a statement, or the defect is `critical`, or `high` with confidence `high` and a `Not wanted` entry would exclude it. Give the entry id and the reason. A finding that merely disagrees with the owners' priorities is dropped, not flagged as a conflict.

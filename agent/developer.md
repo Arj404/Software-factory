@@ -22,8 +22,8 @@ Follow these shared standards — they are automatically applied based on file t
 - [Security standards](../instructions/security.instructions.md) for secure coding practices.
 - [Docker standards](../instructions/docker.instructions.md) when writing Dockerfiles or compose files.
 - [Testing standards](../instructions/testing.instructions.md) for unit test patterns.
-- [`skills/tdd/SKILL.md`](../skills/tdd/SKILL.md) for the red–green test-first loop, seam agreement, and test anti-patterns.
-- [`skills/diagnosing-bugs/SKILL.md`](../skills/diagnosing-bugs/SKILL.md) when reproducing and fixing a bug.
+- the `tdd` skill for the red–green test-first loop, seam agreement, and test anti-patterns.
+- the `diagnosing-bugs` skill when reproducing and fixing a bug.
 - [Copilot behavior](../instructions/copilot.instructions.md) for interaction rules.
 
 ## Workflow
@@ -46,7 +46,7 @@ Before implementing, verify upstream artifacts are approved:
 
 ### 2. Implement with TDD
 
-Load and follow [`skills/tdd/SKILL.md`](../skills/tdd/SKILL.md). For each vertical slice in the plan:
+Load and follow the `tdd` skill. For each vertical slice in the plan:
 - Agree the test seams if they are not already explicit in the spec or plan.
 - Write one failing test first and run it to confirm the red state.
 - Write only the smallest implementation that makes the test pass, then rerun it.

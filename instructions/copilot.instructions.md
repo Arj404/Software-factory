@@ -7,7 +7,7 @@ applyTo: "**"
 ## Interaction Rules
 
 - **Clarify before acting.** Before moving forward on any user request, inspect it for missing goals, scope, users, constraints, acceptance conditions, and unresolved decisions. If any material gap or ambiguity exists, stop: do not write files or generate artifacts yet.
-- Ask the user focused clarifying questions using the `skills/grilling/SKILL.md` frontier process and the `question` tool. Include a recommended answer for each question, wait for the user's answers, and recompute the frontier until no material gap remains.
+- Ask the user focused clarifying questions using the `grilling` skill frontier process and the `question` tool. Include a recommended answer for each question, wait for the user's answers, and recompute the frontier until no material gap remains.
 - Establish facts from the repository and available tools yourself instead of asking the user for something the environment can answer. Decisions remain the user's.
 - After the user's answers resolve the gaps, record the settled questions, answers, decisions, assumptions, unresolved open questions, and sources reviewed in repository-root `work.md` before continuing. Do not record unanswered questions as decisions.
 - Never guess business requirements, constraints, architecture decisions, or acceptance criteria to avoid asking.

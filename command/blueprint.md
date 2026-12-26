@@ -5,9 +5,9 @@ description: Build the requirements catalog, HLD, and LLD for a greenfield or ex
 Run the full **requirements catalog → HLD → LLD** planning workflow.
 
 - **Optional input:** `$ARGUMENTS` may name a candidate mode (`greenfield` or `existing`) and/or a project note. Still confirm the mode with the user before continuing.
-- **Authoritative workflow:** load and follow `skills/blueprint/SKILL.md` as the binding specification for mode resolution, source discovery, grilling, `work.md`, output locations, templates, quality gates, and approval gates.
-- **Questioning:** load and follow `skills/grilling/SKILL.md`. Ask the full frontier of answerable questions in rounds, include a recommended answer for each, and wait for answers. Do not produce or update a stage document while a material gap remains unresolved.
-- **Clarification record:** after each round of answers, update repository-root `work.md` using `skills/blueprint/references/work-md-template.md`. Record the confirmed mode, questions, answers, decisions, assumptions, open questions, and sources reviewed. When a domain term or architectural trade-off is settled, update `docs/glossary.md` and offer an ADR in `docs/adr/` following `skills/domain-modeling/SKILL.md`.
+- **Authoritative workflow:** load and follow the `blueprint` skill as the binding specification for mode resolution, source discovery, grilling, `work.md`, output locations, templates, quality gates, and approval gates.
+- **Questioning:** load and follow the `grilling` skill. Ask the full frontier of answerable questions in rounds, include a recommended answer for each, and wait for answers. Do not produce or update a stage document while a material gap remains unresolved.
+- **Clarification record:** after each round of answers, update repository-root `work.md` using the `blueprint` skill's `references/work-md-template.md`. Record the confirmed mode, questions, answers, decisions, assumptions, open questions, and sources reviewed. When a domain term or architectural trade-off is settled, update `docs/glossary.md` and offer an ADR in `docs/adr/` following the `domain-modeling` skill.
 - **Execution:** run in the current session. Do not route to a specialist agent or start implementation.
 
 ## Resume State
@@ -32,7 +32,7 @@ For each incomplete stage in order:
 1. Discover facts from the repository and, in existing mode, inspect the real source, contracts, data, and docs. Record sources in `work.md`.
 2. Build the question frontier for that stage. Ask a round of questions with recommendations and wait for the user's answers. Repeat until the frontier is empty.
 3. Update `work.md` with the settled questions, answers, decisions, assumptions, remaining open questions, and the source list.
-4. Load the matching template under `skills/blueprint/references/`, draft or update the document, and run the skill's quality gates.
+4. Load the matching template under the `blueprint` skill's `references/`, draft or update the document, and run the skill's quality gates.
 5. Present the draft and ask for approval with the `question` tool. If changes are requested, revise, record the changes in `work.md`, and ask again.
 6. On approval, set the document's frontmatter `status: approved`, record the approval and document status in `work.md`, then continue to the next stage.
 7. Stop immediately if a material gap cannot be resolved. Do not assume an answer or skip a stage.

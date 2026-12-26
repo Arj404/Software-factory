@@ -1,0 +1,33 @@
+{
+  "skill_name": "restore-futures",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Audit recent feature work for optionality erosion",
+        "top_k": 3
+      },
+      {
+        "prompt": "Propose behavior-preserving refactors after this feature",
+        "top_k": 3
+      },
+      {
+        "prompt": "Check what optionality this slice eroded before the next feature",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Survey the codebase for shallow modules and deepening opportunities",
+        "owner": "codebase-health"
+      },
+      {
+        "prompt": "Review this branch against our standards and spec",
+        "owner": "code-review"
+      },
+      {
+        "prompt": "Debug why the build is failing",
+        "owner": "diagnosing-bugs"
+      }
+    ]
+  }
+}

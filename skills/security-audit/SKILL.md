@@ -102,7 +102,7 @@ Use these sections, in this order, for a change-review report and a codebase-aud
 4. **Refuted / not security** — one line each with the deciding reason.
 5. **Not reviewed** — files, units, or scope skipped and why.
 
-State coverage caveats: what was read, what was inferred, and what was not reviewed. Never claim coverage the run did not achieve. Write the report only when the user asks or supplies a path; use `artifact/<spec_id>/security-review.md` or `artifact/task/<task-name>/security-review.md`.
+State coverage caveats: what was read, what was inferred, and what was not reviewed. Never claim coverage the run did not achieve. Write the report only when the user asks or supplies a path; use `artifact/<spec_id>/security-review.md` or `artifact/task/<task-name>/security-review.md`. When a findings JSON report is written to the artifact path, run `node scripts/validate-security-findings.mjs --file <path>` and fix violations before presenting.
 
 ## Before Reporting
 
@@ -113,6 +113,7 @@ State coverage caveats: what was read, what was inferred, and what was not revie
 - Unreviewed units, files, and excluded scope are listed with reasons.
 - No secret value appears in the output; only file, line, and kind.
 - Write a report only when asked, to the requested path or the canonical artifact path.
+- When a findings JSON report is written, run the validator and fix violations before presenting.
 
 ## Anti-Patterns
 

@@ -1,6 +1,6 @@
 # Bulletproofing Skills Against Rationalization
 
-Part of `skills/writing-skills/SKILL.md`. Load when the baseline failure is a discipline failure: the agent knows the rule and skips it under pressure.
+Part of the `writing-skills` skill. Load when the baseline failure is a discipline failure: the agent knows the rule and skips it under pressure.
 
 **Scope:** this toolkit is for discipline failures. For wrong-shaped output or omitted elements, prohibition-based bulletproofing backfires; use "Match the Form to the Failure" in `SKILL.md` instead.
 

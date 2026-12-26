@@ -5,7 +5,7 @@ description: Use when a raw requirement arrives in an existing repository and mu
 
 # Work Intake
 
-Turn a raw requirement into a settled scope, then route it to the right amount of process. This skill is the single source of truth for the routing rubric; it does not replace `skills/grilling/SKILL.md`, `skills/writing-spec/SKILL.md`, or `skills/writing-slice/SKILL.md`.
+Turn a raw requirement into a settled scope, then route it to the right amount of process. This skill is the single source of truth for the routing rubric; it does not replace the `grilling` skill, the `writing-spec` skill, or the `writing-slice` skill.
 
 ## 1. Preconditions
 
@@ -43,7 +43,7 @@ Keep this check read-only and fold a short summary into the intake record under 
 
 ## 3. Grill the Gaps
 
-Load and follow `skills/grilling/SKILL.md`:
+Load and follow the `grilling` skill:
 
 - Build the design tree for this requirement and ask the full currently answerable frontier in rounds, each question with a recommended answer.
 - Defer questions whose answers depend on unanswered questions to later rounds.
@@ -51,7 +51,7 @@ Load and follow `skills/grilling/SKILL.md`:
 - Ask the spec type (Feature, Bug, Spike) as part of the frontier only when the route is a spec.
 - When the frontier is empty, ask the user to confirm shared understanding as the skill requires.
 
-Record the clarification in `artifact/task/<task-name>/intake.md` (derive a concise kebab-case task name unless the user supplied one). Project-wide decisions (terminology, architecture) also follow `skills/domain-modeling/SKILL.md` and are recorded in `work.md`, `docs/glossary.md`, or `docs/adr/` as appropriate. Do not record unanswered questions as decisions.
+Record the clarification in `artifact/task/<task-name>/intake.md` (derive a concise kebab-case task name unless the user supplied one). Project-wide decisions (terminology, architecture) also follow the `domain-modeling` skill and are recorded in `work.md`, `docs/glossary.md`, or `docs/adr/` as appropriate. Do not record unanswered questions as decisions.
 
 The intake record contains:
 
@@ -68,7 +68,7 @@ Apply this rubric to the settled requirement. Evidence from the code and documen
 | Class | Signals (all must hold) | Output |
 | --- | --- | --- |
 | **Quickfix** | Under 50 lines of diff; no new API surface, route, event, or schema; no migration; no architectural or domain-model change; existing patterns suffice; scope fits one module or a few adjacent files | `/quickfix <task-name>` |
-| **Slice** | One bounded, vertical, demoable journey; 1–8 candidate tickets (target 3–8); stays inside existing requirements and architecture documents; no new domain concept or architectural decision; no cross-cutting or new non-functional requirement | `docs/slices/standalone/SLICE-<NN>.md` via `skills/writing-slice/SKILL.md` |
+| **Slice** | One bounded, vertical, demoable journey; 1–8 candidate tickets (target 3–8); stays inside existing requirements and architecture documents; no new domain concept or architectural decision; no cross-cutting or new non-functional requirement | `docs/slices/standalone/SLICE-<NN>.md` via the `writing-slice` skill |
 | **Spec** | More than one journey or slice; new or changed domain concept, state machine, contract, or architectural decision; cross-cutting change; new or changed non-functional requirement; requires updating the requirements catalog, HLD, or LLD | `docs/specs/Spec-<NN>.md` via `/spec <spec_id>` |
 
 Classify upward when signals conflict: if the work cannot be verified without a design decision, it is a spec. If it cannot be delivered as one vertical journey, it is a spec.
@@ -97,8 +97,8 @@ Announce the allocated identifier and output path before writing.
 | Class | Continue by |
 | --- | --- |
 | Quickfix | Report the intake record path and tell the user to run `/quickfix <task-name>`; do not write code from the requirements flow. |
-| Slice | Follow `skills/writing-slice/SKILL.md` in this session. Then run the same formal approval gate used for specs, set the slice frontmatter `status: approved` on approval, register the slice in `artifact/registry.md`, and suggest `/plan SLICE-<NN>`. |
-| Spec | Follow `skills/writing-spec/SKILL.md` and the spec workflow (type selection, split check, draft, grilling, formal approval) in this session with the allocated `spec_id`. Suggest `/plan <spec_id>` after approval. |
+| Slice | Follow the `writing-slice` skill in this session. Then run the same formal approval gate used for specs, set the slice frontmatter `status: approved` on approval, register the slice in `artifact/registry.md`, and suggest `/plan SLICE-<NN>`. |
+| Spec | Follow the `writing-spec` skill and the spec workflow (type selection, split check, draft, grilling, formal approval) in this session with the allocated `spec_id`. Suggest `/plan <spec_id>` after approval. |
 
 If the requirement is epic-sized, the split check in the spec flow still applies: split into sequential specs with separate approval gates.
 

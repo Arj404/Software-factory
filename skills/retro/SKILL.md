@@ -11,7 +11,11 @@ The factory should compound: every session should leave the environment a little
 
 Read the session, diff, failing checks, or review the user points to. Inspect the repository's existing checks first — `package.json`, Makefile, CI workflows, linter config, test commands — so you do not recommend a check that already exists but is unwired or broken.
 
-## 2. Look for Improvements
+## 2. Check What Stuck
+
+Before proposing new candidates, read prior records in `artifact/retros/` when the directory exists. Report which previously proposed changes were applied, which are still open, and which were dropped and why. Do not invent records; if the directory does not exist, say so and continue.
+
+## 3. Look for Improvements
 
 Use these categories:
 
@@ -23,7 +27,7 @@ Use these categories:
 - **Information access** — was useful runtime or third-party information unavailable? Suggest read-only access, logs, or a helper.
 - **No-ops** — which instructions did not change agent behavior and should be removed?
 
-## 3. Separate Mechanical from Judgement
+## 4. Separate Mechanical from Judgement
 
 Split every candidate explicitly:
 
@@ -32,7 +36,7 @@ Split every candidate explicitly:
 
 A candidate labelled both is two candidates: enforce the mechanical half and document only the remainder.
 
-## 4. Journal Entry
+## 5. Journal Entry
 
 When the user asks for a durable retro record, write it in journal shape (keep it factual and short):
 
@@ -50,9 +54,9 @@ When the user asks for a durable retro record, write it in journal shape (keep i
 [What to change next time, each mapped to the candidate above.]
 ```
 
-Do not invent events or outcomes; cite the transcript, diff, or command output. Record the journal where the user asks (for example `artifact/<spec_id>/worklog.md`, `artifact/task/<task-name>/`, or the project's journal location) rather than creating a new competing artifact.
+Do not invent events or outcomes; cite the transcript, diff, or command output. The default durable location when the user wants a record is `artifact/retros/YYYY-MM-DD-<slug>.md` (or the location the user asks for) rather than creating a new competing artifact.
 
-## 5. Report and Apply
+## 6. Report and Apply
 
 Present candidates ordered by severity, each with evidence (file, command, or transcript), the proposed change, and whether it is mechanical or a judgement call.
 

@@ -50,7 +50,7 @@ Record the discovered paths and sources in `work.md` and in the generated `artif
 
 ## 2. Ask the Onboarding Frontier
 
-Load and follow `skills/grilling/SKILL.md`. Ask this frontier in rounds, with a recommended answer for each question, and wait for the answers before writing files.
+Load and follow the `grilling` skill. Ask this frontier in rounds, with a recommended answer for each question, and wait for the answers before writing files.
 
 At minimum, resolve:
 
@@ -61,7 +61,7 @@ At minimum, resolve:
 5. Whether to create `AGENTS.md` when absent, and whether to add a factory navigation section to an existing `AGENTS.md`.
 6. Whether to copy missing prompt templates into `artifact/prompts/`.
 
-When a question settles a domain term or architectural trade-off, follow `skills/domain-modeling/SKILL.md` and record the glossary/ADR outcome. After each round, update `work.md` with the questions, answers, decisions, assumptions, open questions, and sources reviewed.
+When a question settles a domain term or architectural trade-off, follow the `domain-modeling` skill and record the glossary/ADR outcome. After each round, update `work.md` with the questions, answers, decisions, assumptions, open questions, and sources reviewed.
 
 ## 3. Scaffold the Workspace
 
@@ -89,12 +89,12 @@ artifact/task/
 
 Use the skill's `references/` templates or the named source templates:
 
-- `docs/glossary.md` — if absent, start from `skills/domain-modeling/references/glossary-template.md`.
+- `docs/glossary.md` — if absent, start from the `domain-modeling` skill's `references/glossary-template.md`.
 - `docs/adr/README.md` — if absent, start from `references/adr-readme-template.md`.
 - `artifact/context/paths.md` — if absent, fill `references/project-paths-template.md` with verified paths and commands.
 - `artifact/context/overview.md` — if absent, fill `references/project-overview-template.md` with confirmed facts only.
 - `artifact/registry.md` — if absent, start from `references/registry-template.md`.
-- `work.md` — if absent, start from `skills/blueprint/references/work-md-template.md`; if present, append onboarding decisions without deleting existing history.
+- `work.md` — if absent, start from the `blueprint` skill's `references/work-md-template.md`; if present, append onboarding decisions without deleting existing history.
 - `artifact/prompts/` — copy missing prompt templates from the installed factory's `prompts/` directory (or `~/.config/opencode/prompts/` if available). Do not overwrite an existing template. Preserve the `design/` subdirectory.
 - `AGENTS.md` — if absent and the user agreed, create it from `references/agents-md-template.md`. If it exists, do not overwrite it; offer to append the navigation pointer only after user confirmation.
 

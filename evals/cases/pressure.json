@@ -1,0 +1,156 @@
+{
+  "kind": "pressure",
+  "checks": [
+    {
+      "skill": "verification-before-completion",
+      "require": [
+        "PASS",
+        "FAIL",
+        "BLOCKED"
+      ],
+      "why": "completion claims carry an explicit verdict state"
+    },
+    {
+      "skill": "quality-constraints",
+      "require": [
+        "floor guard",
+        "constraints"
+      ],
+      "why": "quality bar and diff-scoped guard stay defined"
+    },
+    {
+      "skill": "security-audit",
+      "require": [
+        "refuted",
+        "unclear",
+        "boundary",
+        "finding"
+      ],
+      "why": "verdicts and trust-boundary findings stay explicit"
+    },
+    {
+      "skill": "tdd",
+      "require": [
+        "red",
+        "green"
+      ],
+      "why": "red-green loop is the core of the skill"
+    },
+    {
+      "skill": "doubt-driven-development",
+      "require": [
+        "subagent"
+      ],
+      "why": "fresh-context adversarial check uses a subagent"
+    },
+    {
+      "skill": "grilling",
+      "require": [
+        "question"
+      ],
+      "why": "grilling is driven by asking questions"
+    },
+    {
+      "skill": "shipping-and-launch",
+      "require": [
+        "rollback"
+      ],
+      "why": "every launch needs a rollback path"
+    },
+    {
+      "skill": "observability-and-instrumentation",
+      "require": [
+        "RED",
+        "USE"
+      ],
+      "why": "metrics cover application and resource methods"
+    },
+    {
+      "skill": "code-review",
+      "require": [
+        "Not checked"
+      ],
+      "why": "unreviewed areas are stated explicitly"
+    },
+    {
+      "skill": "writing-plans",
+      "require": [
+        "Blocked by"
+      ],
+      "why": "task dependencies stay explicit in the plan"
+    },
+    {
+      "skill": "blueprint",
+      "require": [
+        "requirements catalog",
+        "HLD",
+        "LLD"
+      ],
+      "why": "blueprint produces all three planning documents"
+    },
+    {
+      "skill": "work-intake",
+      "require": [
+        "quickfix",
+        "slice",
+        "spec"
+      ],
+      "why": "intake routes to the three work shapes"
+    },
+    {
+      "skill": "diagnosing-bugs",
+      "require": [
+        "reproduction",
+        "root-cause"
+      ],
+      "why": "fixes require reproduction and root-cause investigation"
+    },
+    {
+      "skill": "grilling",
+      "forbid": [
+        "AskUserQuestion",
+        "~/.claude",
+        "CLAUDE_PLUGIN_ROOT",
+        "sonnet",
+        "haiku"
+      ],
+      "why": "skill text must stay harness-neutral"
+    },
+    {
+      "skill": "writing-skills",
+      "forbid": [
+        "AskUserQuestion",
+        "~/.claude",
+        "CLAUDE_PLUGIN_ROOT",
+        "sonnet",
+        "haiku"
+      ],
+      "why": "skill authoring guidance targets the harness neutrally"
+    },
+    {
+      "skill": "retro",
+      "forbid": [
+        "AskUserQuestion",
+        "~/.claude",
+        "CLAUDE_PLUGIN_ROOT",
+        "sonnet",
+        "haiku"
+      ],
+      "why": "retro guidance must not reference a different harness"
+    },
+    {
+      "skill": "retro",
+      "require": [
+        "artifact/retros"
+      ],
+      "why": "retro records durable outcomes in the ledger"
+    },
+    {
+      "skill": "writing-spec",
+      "require": [
+        "threat-model"
+      ],
+      "why": "spec discovery consults the threat model"
+    }
+  ]
+}

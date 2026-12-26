@@ -1,18 +1,47 @@
-# Software Factory
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+    <img src="assets/logo.svg" alt="Software Factory" width="104" height="104">
+  </picture>
+</p>
 
-**A reusable configuration pack that turns OpenCode into a software delivery team.**
+<h1 align="center">Software Factory</h1>
 
-One `make sync` installs six specialized agents, 28 slash commands, 28 skills, 21 shared standards, and reusable prompt templates into your OpenCode configuration. They cover the whole loop from requirements and architecture through specification, planning, implementation, review, and shipping, with the gates and records that keep the work auditable.
+<p align="center"><strong>A reusable configuration pack that turns OpenCode into a software delivery team.</strong></p>
 
-```
+<p align="center">
+  <img alt="OpenCode configuration pack" src="https://img.shields.io/badge/OpenCode-configuration%20pack-0f172a?style=flat-square">
+  <img alt="28 commands" src="https://img.shields.io/badge/commands-28-0f172a?style=flat-square">
+  <img alt="28 skills" src="https://img.shields.io/badge/skills-28-0f172a?style=flat-square">
+  <img alt="21 standards" src="https://img.shields.io/badge/standards-21-0f172a?style=flat-square">
+  <img alt="GPL-3.0 license" src="https://img.shields.io/badge/license-GPL--3.0-0f172a?style=flat-square">
+  <img alt="make check" src="https://img.shields.io/badge/checks-make%20check-166534?style=flat-square">
+</p>
+
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#the-workflow">Workflow</a> ·
+  <a href="#commands">Commands</a> ·
+  <a href="#skills">Skills</a> ·
+  <a href="CONTRIBUTING.md">Contributing</a>
+</p>
+
+---
+
+One `make sync` installs **six specialized agents**, **28 slash commands**, **28 skills**, **21 shared standards**, and **12 reusable prompt templates** into your OpenCode configuration. They cover the whole loop from requirements and architecture through specification, planning, implementation, review, and shipping, with the gates and records that keep the work auditable.
+
+## The lifecycle
+
+```text
   ONBOARD ─▶ BLUEPRINT ─▶ INTAKE ─▶ SPECIFY ─▶ PLAN ─▶ IMPLEMENT ─▶ REVIEW ─▶ SHIP
   /onboard   /blueprint   /work    /spec     /plan   /tdd /code   /review   /ship
-                          routes   /slice    /pipeline /pipeline   /diagnose
-                                               (auto: /deliver, /deliver-ui)
+                          routes   /slice    /pipeline /pipeline  /diagnose  /deliver
+                                                (auto: /deliver, /deliver-ui)
 ```
 
 ## Table of contents
 
+- [The lifecycle](#the-lifecycle)
 - [Quick start](#quick-start)
 - [The workflow](#the-workflow)
 - [Commands](#commands)
@@ -54,7 +83,7 @@ Then run the first command in any repository:
 /onboard
 ```
 
-Everything after onboarding is driven by slash commands — see [The workflow](#the-workflow). To check the pack itself, run `make validate`, `make evals`, and `make audit` (see [Factory self-checks](#factory-self-checks)).
+Everything after onboarding is driven by slash commands — see [The workflow](#the-workflow). To check the pack itself, run `make check` (see [Factory self-checks](#factory-self-checks)).
 
 ## The workflow
 
@@ -71,11 +100,11 @@ Everything after onboarding is driven by slash commands — see [The workflow](#
 11. **Ship** with `/ship <spec_id>`: pre-launch checklist, rollout and rollback plan, PR with evidence, no auto-merge.
 12. Check progress with `/status <spec_id>`, `/status SLICE-<NN>`, `/resume <spec_id>`, or `/registry`.
 
-Canonical planning documents live under `docs/` (`docs/requirements/`, `docs/architecture/`, `docs/specs/`, `docs/glossary.md`, `docs/adr/`). Supporting workflow artifacts live under `artifact/<spec_id>/` (such as `research.md`, `recommendation.md`, `plan.md`, and `worklog.md`) and shared context under `artifact/context/`.
+> **Where things live.** Canonical planning documents live under `docs/` (`docs/requirements/`, `docs/architecture/`, `docs/specs/`, `docs/glossary.md`, `docs/adr/`). Supporting workflow artifacts live under `artifact/<spec_id>/` (such as `research.md`, `recommendation.md`, `plan.md`, and `worklog.md`) and shared context under `artifact/context/`.
 
 ## Commands
 
-26 slash commands, mapped to the lifecycle. Each command names the agent it runs and the skill it follows.
+28 slash commands, mapped to the lifecycle. Each command names the agent it runs and the skill it follows.
 
 | Stage | Command | What it does |
 | --- | --- | --- |
@@ -104,7 +133,7 @@ Canonical planning documents live under `docs/` (`docs/requirements/`, `docs/arc
 
 ## Skills
 
-27 skills, grouped by where they help. Each one is a workflow with steps and checkable gates, not a reference document.
+28 skills, grouped by where they help. Each one is a workflow with steps and checkable gates, not a reference document.
 
 ### Frame — decide what to build
 
@@ -183,7 +212,7 @@ Every skill follows the same shape:
 - The description carries the trigger: what the skill does, when to use it, and an explicit **"Not for ..."** so the wrong skill does not load.
 - Long material lives in `skills/<name>/references/` and is loaded only when needed.
 - Skills are workflows with checkable gates, not advice: evidence vocabularies (PASS / FAIL / BLOCKED / unverified), explicit stop conditions, and anti-rationalization tables.
-- `skills/writing-skills/SKILL.md` is the authoring protocol; `make validate` and `make evals` check the result.
+- The `writing-skills` skill is the authoring protocol; `make validate` and `make evals` check the result.
 
 ## Repository structure
 
@@ -194,9 +223,15 @@ Every skill follows the same shape:
 | `instructions/` | Shared standards for language, architecture, testing, security, documentation, UI, DevOps, and more. |
 | `prompts/` | Reusable prompt templates for spec, slice, review, and design work. |
 | `skills/` | Reusable skill workflows (see [Skills](#skills)). |
-| `scripts/` | Self-check and sync scripts: `validate-skills`, `validate-links`, `evals/run-evals`, `harness-audit`, `design-audit`, `sync-opencode`. |
-| `evals/` | Deterministic routing cases for skills and commands (`evals/cases/*.json`). |
-| `Makefile` | `sync`, `sync-dry-run`, `validate`, `evals`, and `audit` targets. |
+| `scripts/` | Self-check and sync scripts: `validate-skills`, `validate-links`, `evals/run-evals`, `harness-audit`, `design-audit`, `sync-opencode`, and script tests under `scripts/tests/`. |
+| `evals/` | Deterministic routing and pressure cases for skills and commands (`evals/cases/*.json`). |
+| `assets/` | Logo and static assets (`assets/logo.svg`, plus `assets/logo-dark.svg` for dark themes). |
+| `Makefile` | `sync`, `sync-dry-run`, `validate`, `evals`, `test`, `audit`, and `check` targets. |
+| `.github/workflows/check.yml` | CI workflow that runs `validate`, `evals`, `test`, and `audit` on push and pull request. |
+| `docs/adr/` | Architecture Decision Records for the factory's own decisions. |
+| `CHANGELOG.md` | Noteworthy changes to the pack in Keep a Changelog format. |
+| `CONTRIBUTING.md` | How to change the pack, conventions, and checks to run before opening a change. |
+| `artifact/retros/` | Durable retrospective records written by `/retro`. |
 
 ## Onboarding a repository
 
@@ -225,7 +260,7 @@ Start every greenfield or existing project with the planning documents, in order
 - **Existing** projects derive the three documents from the actual code and documentation, with **as-is** behavior clearly separated from confirmed **to-be** intent.
 - At every stage the assistant asks clarifying questions in frontier rounds using the `grilling` skill, recommends answers, and waits for the user before writing. Facts are discovered from the repository; decisions belong to the user.
 
-Resolved questions, answers, decisions, assumptions, open questions, and reviewed sources are recorded in repository-root `work.md` before the stage document is written. See `skills/blueprint/SKILL.md` for the workflow and `skills/blueprint/references/` for the document and `work.md` templates.
+Resolved questions, answers, decisions, assumptions, open questions, and reviewed sources are recorded in repository-root `work.md` before the stage document is written. See the `blueprint` skill and its `references/` for the workflow and the document and `work.md` templates.
 
 After the LLD is approved, create the spec plan with `/spec-plan`, then continue with the specification and delivery workflow.
 
@@ -245,9 +280,9 @@ For a new requirement in an existing repository, start with `/work`:
 | Standalone slice | One vertical demoable journey, 1–8 tickets (target 3–8), no new domain concept or architecture decision | `docs/slices/standalone/SLICE-<NN>.md` | `/plan SLICE-<NN>` then `/tdd SLICE-<NN>` |
 | Spec | Multiple journeys, new domain or architecture decision, new NFR, or an upstream document change | `docs/specs/Spec-<NN>.md` | `/plan <spec_id>` then `/tdd <spec_id>` |
 
-The classification is automatic when unambiguous and confirmed with the user when borderline. The rubric lives in `skills/work-intake/SKILL.md`. Create a standalone slice directly with `/slice <requirement>` when the route is already known. Standalone slices use the same grilling, shared-understanding confirmation, and formal approval gate as specs, and can be planned and implemented through `/plan`, `/tdd`, `/code`, and `/pipeline`.
+The classification is automatic when unambiguous and confirmed with the user when borderline. The rubric lives in the `work-intake` skill. Create a standalone slice directly with `/slice <requirement>` when the route is already known. Standalone slices use the same grilling, shared-understanding confirmation, and formal approval gate as specs, and can be planned and implemented through `/plan`, `/tdd`, `/code`, and `/pipeline`.
 
-Agents can also run the intake without the slash command: asking the `default` or `product` agent to take on a raw requirement makes it load `skills/work-intake/SKILL.md` and follow the same workflow.
+Agents can also run the intake without the slash command: asking the `default` or `product` agent to take on a raw requirement makes it load the `work-intake` skill and follow the same workflow.
 
 ## Quality and learning loop
 
@@ -259,19 +294,23 @@ The factory adds these loops on top of the delivery pipeline:
 | `/review <fixed-point> [spec]` | Independent two-axis review: Standards and Spec, reported separately. |
 | `/diagnose <bug>` | Build a red-capable feedback loop, reproduce, minimize, fix the root cause, add a regression test. |
 | `/restore-futures <scope>` | Audit recent feature work for optionality loss and propose behavior-preserving refactors before the next feature. |
-| `/retro [scope]` | Turn recurring friction into better instructions, checks, and skills. |
+| `/retro [scope]` | Turn recurring friction into better instructions, checks, and skills; durable outcomes are recorded in `artifact/retros/` and checked on the next retro. |
 | `/domain-model <topic>` | Sharpen canonical terms in `docs/glossary.md` and record trade-offs as ADRs in `docs/adr/`. |
 | `/ship <spec_id>` | Run the pre-launch checklist, staged-rollout and rollback plan, and draft the PR with before/after evidence. Asks before any push or PR action and never merges. |
 
-Implementation paths end at `skills/verification-before-completion/SKILL.md`: a claim that work is done, fixed, or passing needs fresh command output reported as PASS, FAIL, or BLOCKED. Project quality bars are recorded in `docs/constraints.md` with `skills/quality-constraints/SKILL.md` guarding them against silent weakening.
+Implementation paths end at the `verification-before-completion` skill: a claim that work is done, fixed, or passing needs fresh command output reported as PASS, FAIL, or BLOCKED. Project quality bars are recorded in `docs/constraints.md` with the `quality-constraints` skill guarding them against silent weakening.
 
 ## Factory self-checks
 
 ```bash
 make validate   # skill frontmatter, name/directory match, triggers, relative links
 make evals      # deterministic skill and command routing cases
+make test       # script tests via node --test (scripts/tests/*.test.mjs)
 make audit      # repo-readiness scorecard; add ARGS="--report" for JSON
+make check      # runs validate, evals, test, and audit
 ```
+
+The CI workflow `.github/workflows/check.yml` runs `make validate`, `make evals`, `make test`, and `make audit` on every push and pull request. The audit scorecard reports readiness and is informational; the other checks are the pass/fail gate. Factory decisions are recorded in `docs/adr/`, and durable retro outcomes live in `artifact/retros/`.
 
 ## Sync to local OpenCode
 
@@ -309,10 +348,12 @@ Keep project-specific tuning, generated artifacts, and local environment files o
 
 ## Contributing
 
-- Run `make validate`, `make evals`, and `make audit` before opening a change; all three must pass.
-- Follow `skills/writing-skills/SKILL.md` when adding or editing a skill or command: the description carries a trigger and a "Not for ...", long material goes into `references/`, and the workflow ends with a checkable gate.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to change the pack, and [CHANGELOG.md](CHANGELOG.md) for notable changes.
+
+- Run `make check` before opening a change; it runs `make validate`, `make evals`, `make test`, and `make audit`, and all must pass.
+- Follow the `writing-skills` skill when adding or editing a skill or command: the description carries a trigger and a "Not for ...", long material goes into `references/`, and the workflow ends with a checkable gate.
 - Keep the skill name equal to its directory name, and add an eval case under `evals/cases/` for every new skill.
-- Update the [Commands](#commands) and [Skills](#skills) tables in this README when you add or remove one.
+- Update the [Commands](#commands) and [Skills](#skills) tables in this README when you add or remove one; record significant decisions in `docs/adr/`.
 
 ## License
 

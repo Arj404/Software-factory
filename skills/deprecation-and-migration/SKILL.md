@@ -22,7 +22,7 @@ Announce at the start: "I'm using the deprecation-and-migration skill to plan th
 
 - Routine bug fixes or additive changes that remove nothing.
 - Greenfield API design. Follow `instructions/api-versioning.instructions.md`.
-- A normal release checklist. Use `skills/shipping-and-launch/SKILL.md`.
+- A normal release checklist. Use the `shipping-and-launch` skill.
 
 ## Rules That Come From Project Instructions
 
@@ -95,7 +95,7 @@ Migrate consumers one at a time, not all at once. For each consumer:
 - **Strangler:** run old and new in parallel, route traffic incrementally (0% → 10% → 50% → 100%), then remove the old path.
 - **Adapter:** keep the old interface while delegating to the new implementation, so consumers migrate on their own schedule.
 - **Feature flag:** choose old or new implementation per consumer or cohort, then remove the flag and the old branch once everyone has moved.
-- Incremental rollouts of either pattern follow `skills/shipping-and-launch/SKILL.md` for monitoring and rollback.
+- Incremental rollouts of either pattern follow the `shipping-and-launch` skill for monitoring and rollback.
 
 ### Versioned API Migration
 
@@ -103,7 +103,7 @@ Migrate consumers one at a time, not all at once. For each consumer:
 2. Keep additive changes in the current version when `instructions/api-versioning.instructions.md` classifies them as non-breaking.
 3. Publish the `vN` → `vN+1` migration guide and the OpenAPI spec for the new version.
 4. Mark old operations and fields `deprecated: true` in the old version's spec and emit the required deprecation headers.
-5. Watch traffic per version with RED metrics (see `skills/observability-and-instrumentation/SKILL.md`) until the old version has zero active consumers.
+5. Watch traffic per version with RED metrics (see the `observability-and-instrumentation` skill) until the old version has zero active consumers.
 6. After the sunset date, return the instructed `410 Gone` response pointing at the migration guide, then remove the old version's code and spec in a later change.
 
 ## 5. Database Schema Migrations (Expand/Contract)

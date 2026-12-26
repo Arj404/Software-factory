@@ -1,0 +1,33 @@
+{
+  "skill_name": "stop-slop",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Remove AI writing patterns and predictable AI tells from this draft",
+        "top_k": 3
+      },
+      {
+        "prompt": "Edit this article prose to eliminate AI slop",
+        "top_k": 3
+      },
+      {
+        "prompt": "Review this UI copy and email for AI filler phrases",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Write a feature specification for team invitations",
+        "owner": "writing-spec"
+      },
+      {
+        "prompt": "Define domain terms in the glossary",
+        "owner": "domain-modeling"
+      },
+      {
+        "prompt": "Grill me about this plan",
+        "owner": "grilling"
+      }
+    ]
+  }
+}

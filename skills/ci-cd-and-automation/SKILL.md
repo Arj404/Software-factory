@@ -1,6 +1,6 @@
 ---
 name: ci-cd-and-automation
-description: Design and maintain CI/CD pipelines that enforce quality gates, map branches to environments, and deploy safely. Use when setting up or changing a build, test, or deployment pipeline, adding automated checks, or debugging CI failures. Not for deciding whether a specific release is ready (use skills/shipping-and-launch/SKILL.md) or for writing application code.
+description: Design and maintain CI/CD pipelines that enforce quality gates, map branches to environments, and deploy safely. Use when setting up or changing a build, test, or deployment pipeline, adding automated checks, or debugging CI failures. Not for deciding whether a specific release is ready (use the `shipping-and-launch` skill) or for writing application code.
 ---
 
 # CI/CD and Automation
@@ -26,8 +26,8 @@ Announce at the start: "I'm using the ci-cd-and-automation skill to set up this 
 
 **Not for:**
 
-- Preparing a release, rollout, or rollback decision. Use `skills/shipping-and-launch/SKILL.md`.
-- Diagnosing an application bug. Use `skills/diagnosing-bugs/SKILL.md`.
+- Preparing a release, rollout, or rollback decision. Use the `shipping-and-launch` skill.
+- Diagnosing an application bug. Use the `diagnosing-bugs` skill.
 - Writing Dockerfiles from scratch without a pipeline need. Follow `instructions/docker.instructions.md`.
 
 ## 1. Gate Ordering
@@ -89,9 +89,9 @@ Choose the strategy already supported by the project; do not invent parallel dep
 
 - **Preview deployments:** one per pull request for manual testing. Tear down when the PR closes.
 - **Feature flags:** decouple deploy from release. Deploy dark, enable gradually, roll back by disabling the flag. Every flag has an owner and an expiry date; remove flags and dead paths after full rollout.
-- **Canary:** send a small share of traffic to the new version and compare error rate, latency, and business metrics against baseline. Advance or roll back using the thresholds in `skills/shipping-and-launch/SKILL.md`.
+- **Canary:** send a small share of traffic to the new version and compare error rate, latency, and business metrics against baseline. Advance or roll back using the thresholds in the `shipping-and-launch` skill.
 - **Blue/green:** keep the previous environment warm and switch traffic; rollback is a traffic switch.
-- **Database migrations:** run as an automated pipeline step per `instructions/devops.instructions.md`, and only in the expand/contract sequence from `skills/deprecation-and-migration/SKILL.md`. Never pair a destructive migration with the code that stops using the old shape in the same deploy.
+- **Database migrations:** run as an automated pipeline step per `instructions/devops.instructions.md`, and only in the expand/contract sequence from the `deprecation-and-migration` skill. Never pair a destructive migration with the code that stops using the old shape in the same deploy.
 - **Health checks:** gate a deploy step on the health endpoint from `instructions/docker.instructions.md`, with retries and a timeout. A step that cannot confirm health fails the deployment.
 
 ## 5. Feed Failures Back Into the Loop
@@ -102,7 +102,7 @@ When CI fails, copy the specific failing output and fix it at the root before pu
 |---|---|
 | Lint or format | Run the repository formatter/linter fix command, commit the result |
 | Type check | Read the error location and fix the type, never suppress it |
-| Unit or integration test | Reproduce locally and follow `skills/diagnosing-bugs/SKILL.md` |
+| Unit or integration test | Reproduce locally and follow the `diagnosing-bugs` skill |
 | Build | Check configuration, dependencies, and pinned versions |
 | Security scan | Upgrade or patch the dependency or image; never dismiss critical or high findings |
 | Flaky test | Fix the flakiness; do not retry it into green |

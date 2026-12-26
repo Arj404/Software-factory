@@ -3,8 +3,9 @@
 //
 // Zero dependencies. Runs deterministic checks over the repository:
 //   - skills frontmatter and command frontmatter
-//   - quality gates present (validators, eval harness, Makefile targets)
+//   - quality gates present (validators, eval harness, Makefile targets, CI, script tests)
 //   - validators and evals currently passing
+//   - learning ledger present (artifact/retros records)
 //
 // Usage:
 //   node scripts/harness-audit.mjs [--format text|json] [--report [path]]
@@ -175,6 +176,10 @@ function buildChecks(rootDir) {
     linksResult.status === 0 ? 'all links resolve' : summarize(linksResult, 'validate-links'),
   );
 
+  const linksScript = path.join(rootDir, 'scripts/validate-links.mjs');
+  const promptsScanned = fs.existsSync(linksScript) && /SCAN_DIRS\s*=\s*\[[^\]]*['"]prompts['"]/.test(fs.readFileSync(linksScript, 'utf8'));
+  add('prompts-validated', 'Structure', 1, 'Link validation scans prompts/', promptsScanned, promptsScanned ? 'prompts included' : 'prompts not scanned');
+
   // --- Quality gates ---
   const hasValidatorSkills = fs.existsSync(path.join(rootDir, 'scripts/validate-skills.mjs'));
   const hasValidatorLinks = fs.existsSync(path.join(rootDir, 'scripts/validate-links.mjs'));
@@ -201,14 +206,30 @@ function buildChecks(rootDir) {
       : summarize(evalsResult, 'run-evals'),
   );
 
+  const ciDir = path.join(rootDir, '.github/workflows');
+  const ciFiles = fs.existsSync(ciDir) ? fs.readdirSync(ciDir).filter((f) => /\.ya?ml$/.test(f)) : [];
+  const ciRunsChecks = ciFiles.some((f) => {
+    const text = fs.readFileSync(path.join(ciDir, f), 'utf8');
+    return /make\s+validate/.test(text) && /make\s+evals/.test(text) && /make\s+test/.test(text);
+  });
+  add('ci-workflow', 'Quality Gates', 2, 'A CI workflow runs validate, evals, and test', ciRunsChecks, ciFiles.length ? ciFiles.join(', ') : 'no workflow files');
+
+  const testsDir = path.join(rootDir, 'scripts/tests');
+  const testFiles = fs.existsSync(testsDir) ? fs.readdirSync(testsDir).filter((f) => /\.test\.(mjs|js)$/.test(f)) : [];
+  add('script-tests-present', 'Quality Gates', 2, 'Script tests exist under scripts/tests', testFiles.length > 0, `${testFiles.length} test files`);
+
+  const retrosDir = path.join(rootDir, 'artifact/retros');
+  const retroFiles = fs.existsSync(retrosDir) ? fs.readdirSync(retrosDir).filter((f) => f.endsWith('.md')) : [];
+  add('retro-ledger', 'Quality Gates', 1, 'At least one retro record exists in artifact/retros', retroFiles.length > 0, `${retroFiles.length} records`);
+
   // --- Makefile ---
   const makefilePath = path.join(rootDir, 'Makefile');
   const makefile = fs.existsSync(makefilePath) ? fs.readFileSync(makefilePath, 'utf8') : '';
-  const targets = ['validate', 'evals', 'audit', 'sync', 'sync-dry-run'];
+  const targets = ['validate', 'evals', 'test', 'check', 'audit', 'sync', 'sync-dry-run'];
   const missingTargets = targets.filter((target) => !new RegExp(`^${target}:`, 'm').test(makefile));
-  add('makefile-targets', 'Makefile', 3, 'Makefile defines validate, evals, audit, sync, sync-dry-run', makefile.length > 0 && missingTargets.length === 0, missingTargets.length ? `missing: ${missingTargets.join(', ')}` : 'all targets present');
-  const helpMissing = ['validate', 'evals', 'audit'].filter((target) => !new RegExp(`make ${target}\\b`).test(makefile));
-  add('makefile-help', 'Makefile', 1, 'Help lists validate, evals, audit targets', makefile.length > 0 && helpMissing.length === 0, helpMissing.length ? `not in help: ${helpMissing.join(', ')}` : 'listed in help');
+  add('makefile-targets', 'Makefile', 3, 'Makefile defines validate, evals, test, check, audit, sync, sync-dry-run', makefile.length > 0 && missingTargets.length === 0, missingTargets.length ? `missing: ${missingTargets.join(', ')}` : 'all targets present');
+  const helpMissing = ['validate', 'evals', 'test', 'check', 'audit'].filter((target) => !new RegExp(`make ${target}\\b`).test(makefile));
+  add('makefile-help', 'Makefile', 1, 'Help lists validate, evals, test, check, audit targets', makefile.length > 0 && helpMissing.length === 0, helpMissing.length ? `not in help: ${helpMissing.join(', ')}` : 'listed in help');
 
   return checks;
 }

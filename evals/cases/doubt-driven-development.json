@@ -1,0 +1,33 @@
+{
+  "skill_name": "doubt-driven-development",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Adversarially check my confident claim about this risky auth change",
+        "top_k": 3
+      },
+      {
+        "prompt": "Give this high-stakes production deploy decision a fresh-context check",
+        "top_k": 3
+      },
+      {
+        "prompt": "Stress-test this non-trivial decision before it stands",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Review this pull request against the spec",
+        "owner": "code-review"
+      },
+      {
+        "prompt": "Grill me about this plan",
+        "owner": "grilling"
+      },
+      {
+        "prompt": "Write a failing test before fixing this bug",
+        "owner": "tdd"
+      }
+    ]
+  }
+}

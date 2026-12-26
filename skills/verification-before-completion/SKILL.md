@@ -52,7 +52,7 @@ Use the project's own recorded commands (`docs/constraints.md`, `AGENTS.md`, `RE
 Only mark a check `NOT APPLICABLE` when the change genuinely cannot affect it, and say why. "Nothing to check" is not a reason.
 
 - For a bug fix, rerun the reproduction that failed before the fix and confirm it passes now.
-- For a new test, confirm it fails without the fix (red-green) when the environment allows it; see `skills/tdd/SKILL.md`.
+- For a new test, confirm it fails without the fix (red-green) when the environment allows it; see the `tdd` skill.
 - For a report-reading gate, a scanner error or unreadable report is `FAIL` or `BLOCKED`, never `PASS`.
 
 ## Report Format

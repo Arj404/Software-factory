@@ -1,0 +1,33 @@
+{
+  "skill_name": "quality-constraints",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Set up docs/constraints.md and a diff-scoped floor guard for quality",
+        "top_k": 3
+      },
+      {
+        "prompt": "Define coverage and performance constraints for the project",
+        "top_k": 3
+      },
+      {
+        "prompt": "Stop agents from skipping tests and silencing checks with a floor guard",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Review this branch against our standards",
+        "owner": "code-review"
+      },
+      {
+        "prompt": "Verify the work is complete with fresh command evidence",
+        "owner": "verification-before-completion"
+      },
+      {
+        "prompt": "Write a failing test before fixing this bug",
+        "owner": "tdd"
+      }
+    ]
+  }
+}

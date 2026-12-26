@@ -23,7 +23,7 @@ Follow these shared standards:
 
 At the start of each plan request, announce: "I'm using the writing-plans skill to create the implementation plan."
 
-Read and follow [`skills/writing-plans/SKILL.md`](../skills/writing-plans/SKILL.md) as the single source of truth for plan scope checks, file mapping, task structure and granularity, concrete implementation and test detail, output location, self-review, and execution handoff. Save plans to the skill's default location unless the user specifies a different location. Do not reproduce or override the skill's plan format in this prompt.
+Read and follow the `writing-plans` skill as the single source of truth for plan scope checks, file mapping, task structure and granularity, concrete implementation and test detail, output location, self-review, and execution handoff. Save plans to the skill's default location unless the user specifies a different location. Do not reproduce or override the skill's plan format in this prompt.
 
 ## Rules
 

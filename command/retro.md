@@ -4,7 +4,7 @@ description: Retrospect on a session and turn friction into concrete factory imp
 
 Run a retrospective for: `$ARGUMENTS`
 
-- Load and follow `skills/retro/SKILL.md`.
+- Load and follow the `retro` skill.
 - If `$ARGUMENTS` is empty, use the current session. Otherwise treat it as the session, diff, PR, or scope to review.
 - Inspect the repository's existing checks before recommending new ones.
 - Look for improvements in navigation, automated checks, coding standards, global instructions, tool economy, information access, and no-op instructions.

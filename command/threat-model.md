@@ -4,7 +4,7 @@ description: Draft or update the repository threat model in docs/threat-model.md
 
 Draft or update the repository threat model: `$ARGUMENTS`
 
-- Load and follow `skills/security-audit/references/threat-model.md`.
+- Load and follow the `security-audit` skill's `references/threat-model.md`.
 - Read the repository first; facts come from the repo.
 - Write one file, `docs/threat-model.md` (or update it in place when it exists and the user asked).
 - Mark assumed statements `(assumed)`.

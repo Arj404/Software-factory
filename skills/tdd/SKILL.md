@@ -33,7 +33,7 @@ Refactoring is not part of the red → green loop. Keep behavior-preserving clea
 
 ## Bug Fixes
 
-For a bug, first write a test or other runnable loop that reproduces the reported failure and goes red for the right reason. Minimize the reproduction, fix the root cause, rerun the test, and keep the regression test. See `skills/diagnosing-bugs/SKILL.md` when the reproduction is hard to build.
+For a bug, first write a test or other runnable loop that reproduces the reported failure and goes red for the right reason. Minimize the reproduction, fix the root cause, rerun the test, and keep the regression test. See the `diagnosing-bugs` skill when the reproduction is hard to build.
 
 ## Project Standards
 

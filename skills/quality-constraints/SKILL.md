@@ -26,7 +26,7 @@ Report what you found in two lines, then ask only what is left. If `docs/constra
 
 ## 2. Interview With Defaults
 
-Use the `question` tool one question at a time, following `skills/grilling/SKILL.md`. Every question has a recommended default so "I don't know" still produces a working config. Stop at four questions; a longer intake produces a config nobody understands.
+Use the `question` tool one question at a time, following the `grilling` skill. Every question has a recommended default so "I don't know" still produces a working config. Stop at four questions; a longer intake produces a config nobody understands.
 
 1. **Beyond the floor, which dimensions do you want enforced?** (a) coverage on new code, (b) security scanning, (c) performance budgets, (d) accessibility, (e) architecture boundaries. Default: (a) and (b). State the cost: (c) and (d) need a running URL, (e) needs a rules file.
 2. **When a check fails mid-task, should it block or warn?** Default: block on the floor, warn on the rest for the first two weeks.

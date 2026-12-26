@@ -1,0 +1,33 @@
+{
+  "skill_name": "grilling",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Grill me relentlessly about this plan and idea",
+        "top_k": 3
+      },
+      {
+        "prompt": "Stress-test my thinking on this decision",
+        "top_k": 3
+      },
+      {
+        "prompt": "Stress-test this idea with a grill interview",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Define the domain terms in the glossary",
+        "owner": "domain-modeling"
+      },
+      {
+        "prompt": "Write a feature specification for team invitations",
+        "owner": "writing-spec"
+      },
+      {
+        "prompt": "Diagnose why this endpoint throws a 500 error",
+        "owner": "diagnosing-bugs"
+      }
+    ]
+  }
+}

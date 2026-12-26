@@ -45,4 +45,4 @@ The session is done when the frontier is empty: every branch of the design tree 
 
 Before moving forward after the user confirms shared understanding, update repository-root `work.md` (create it when absent). Capture the date, the questions asked, the user's answers, the resulting decisions, any assumptions, remaining open questions, and the sources reviewed. Do not record unanswered questions as settled decisions. When the workflow has a dedicated template for `work.md`, follow it.
 
-When a question settles domain vocabulary or an architectural choice, also follow `skills/domain-modeling/SKILL.md`: update `docs/glossary.md` for settled terms and offer an ADR in `docs/adr/` when the decision is hard to reverse, surprising without context, and the result of a real trade-off.
+When a question settles domain vocabulary or an architectural choice, also follow the `domain-modeling` skill: update `docs/glossary.md` for settled terms and offer an ADR in `docs/adr/` when the decision is hard to reverse, surprising without context, and the result of a real trade-off.

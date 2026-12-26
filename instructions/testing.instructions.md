@@ -15,7 +15,7 @@ applyTo: "**"
 
 ## Test Design
 
-- Use the `skills/tdd/SKILL.md` workflow for behavioral changes: write the failing test first, then the smallest implementation that passes it.
+- Use the `tdd` skill workflow for behavioral changes: write the failing test first, then the smallest implementation that passes it.
 - Each test MUST be isolated and independent; no shared mutable state between tests.
 - Follow the Arrange-Act-Assert (AAA) pattern for clarity.
 - Test through public interfaces and agreed seams, not private implementation details.
