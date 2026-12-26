@@ -14,7 +14,7 @@
   <img alt="28 commands" src="https://img.shields.io/badge/commands-28-0f172a?style=flat-square">
   <img alt="28 skills" src="https://img.shields.io/badge/skills-28-0f172a?style=flat-square">
   <img alt="21 standards" src="https://img.shields.io/badge/standards-21-0f172a?style=flat-square">
-  <img alt="GPL-3.0 license" src="https://img.shields.io/badge/license-GPL--3.0-0f172a?style=flat-square">
+  <img alt="Apache-2.0 license" src="https://img.shields.io/badge/license-Apache--2.0-0f172a?style=flat-square">
   <img alt="make check" src="https://img.shields.io/badge/checks-make%20check-166534?style=flat-square">
 </p>
 
@@ -357,4 +357,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for how to change the pack, and [CHANGELO
 
 ## License
 
-GPL-3.0. See [LICENSE](LICENSE).
+Apache-2.0. See [LICENSE](LICENSE).

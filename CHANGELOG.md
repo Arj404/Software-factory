@@ -23,6 +23,7 @@ All notable changes to this repository are recorded here. The format follows
 
 ### Changed
 
+- Licence changed from GPL-3.0 to Apache-2.0 for all releases from 2026-12-26; see `docs/adr/0004-apache-2-0-license.md`.
 - README restructured around the lifecycle, commands, skills, and factory self-checks, with a centered hero (logo, badges, quick links) and a consistent section flow.
 - Skill and command references standardised on skill names instead of repository paths.
 - Review instructions reinforced risk-tiered review depth and test coverage expectations.
